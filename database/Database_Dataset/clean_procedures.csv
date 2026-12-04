@@ -1,0 +1,201 @@
+﻿DATE,PATIENT,ENCOUNTER,CODE,DESCRIPTION,BASE_COST,REASONCODE,REASONDESCRIPTION
+2011-04-30T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,6aa37300-d1b4-48e7-a2f8-5e0f70f48f38,169553002,Insertion of subcutaneous contraceptive,14896.56,,
+2010-07-27T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,dae2b7cb-1316-4b78-954f-fa610a6c6d0e,430193006,Medication Reconciliation (procedure),726.51,,
+2010-11-20T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,7ff86631-0378-4bfc-92ce-1edd697eb18e,430193006,Medication Reconciliation (procedure),788.5,,
+2011-02-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,b8f76eba-7795-4dcd-a544-f27ac2ef3d46,117015009,Throat culture (procedure),2070.44,195662009.0,Acute viral pharyngitis (disorder)
+2011-04-19T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,640837d9-845a-433c-9fad-47426664a69d,117015009,Throat culture (procedure),2479.39,195662009.0,Acute viral pharyngitis (disorder)
+2011-11-26T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,1923c698-accd-4d70-ba09-e1938f6e96d1,430193006,Medication Reconciliation (procedure),274.69,,
+2012-01-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,16300c56-a035-4126-a656-68c093da6dfc,269911007,Sputum examination (procedure),4968.02,10509002.0,Acute bronchitis (disorder)
+2012-01-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,16300c56-a035-4126-a656-68c093da6dfc,430193006,Medication Reconciliation (procedure),941.49,,
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,430193006,Medication Reconciliation (procedure),551.78,,
+2013-04-23T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,e228c87b-b64e-4e3e-a40c-d93fc0360d45,65200003,Insertion of intrauterine contraceptive device,8726.45,,
+2013-05-19T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d18adaa5-dd48-4481-a6f6-72dd928198f2,301807007,Removal of subcutaneous contraceptive,12914.35,,
+2013-05-19T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d18adaa5-dd48-4481-a6f6-72dd928198f2,169553002,Insertion of subcutaneous contraceptive,15645.91,,
+2014-04-23T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,9cd4cb2c-458b-401c-836d-d600e7b480c3,169553002,Insertion of subcutaneous contraceptive,10637.88,,
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,430193006,Medication Reconciliation (procedure),416.69,,
+2017-05-21T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,046399ee-09e9-41ec-b74e-12ca57252f7c,301807007,Removal of subcutaneous contraceptive,8631.76,,
+2017-01-09T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,4607e1a1-f2bb-42c8-a2fd-8709331a935d,430193006,Medication Reconciliation (procedure),585.69,,
+2017-05-21T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,046399ee-09e9-41ec-b74e-12ca57252f7c,169553002,Insertion of subcutaneous contraceptive,11556.96,,
+2017-01-22T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,4ec8d55b-05fc-42a5-bfa3-1e233874a362,288086009,Suture open wound,11354.55,284551006.0,Laceration of foot
+2018-06-03T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,397988ab-1f49-4ebd-b3b3-d970b266a5c8,430193006,Medication Reconciliation (procedure),620.16,,
+2020-03-22T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,19e04f6c-8a80-4901-aa20-54ec7da8cced,76601001,Intramuscular injection,3001.57,,
+2013-12-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,12a8ece0-878e-4ef8-94fa-f47d930176ba,430193006,Medication Reconciliation (procedure),568.06,,
+2017-08-08T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,99953577-4f3c-4098-bd0c-d59a7ba1edb3,430193006,Medication Reconciliation (procedure),610.08,,
+2019-04-23T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,27ff7518-6d93-4308-8a1d-d2dfb02c0c58,269911007,Sputum examination (procedure),6805.0,10509002.0,Acute bronchitis (disorder)
+2019-05-07T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,35ad487a-3e5b-44ad-9e04-6b628bdac9bb,430193006,Medication Reconciliation (procedure),706.32,,
+2017-07-28T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,581cace6-0cfb-44ac-a87d-e93b52ea6f06,430193006,Medication Reconciliation (procedure),591.49,,
+2017-11-03T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,4141a561-46c8-47b3-8847-514ffd9351c8,430193006,Medication Reconciliation (procedure),415.81,,
+2010-12-04T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,2b9bc881-cce7-473a-a074-9b78e07872a2,430193006,Medication Reconciliation (procedure),495.29,,
+2014-12-27T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,435c2ebc-a6c2-4fb2-b935-7d7c31999f1c,430193006,Medication Reconciliation (procedure),634.15,,
+2018-04-06T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,8b5418c3-ef4e-40e9-9929-af9041ad4a7d,430193006,Medication Reconciliation (procedure),487.43,,
+2017-10-31T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,b0e64c9c-26f9-404d-a60d-b75997a4e072,23426006,Measurement of respiratory function (procedure),516.65,10509002.0,Acute bronchitis (disorder)
+2019-12-05T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,52825d9e-3116-44cd-813d-ce1178f4b401,23426006,Measurement of respiratory function (procedure),516.65,10509002.0,Acute bronchitis (disorder)
+2019-12-14T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,4e7ba794-f67c-45a1-ab6c-29df969ffd98,430193006,Medication Reconciliation (procedure),797.63,,
+2019-07-05T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,ffc9e147-4995-4051-8fad-00b5acfea681,430193006,Medication Reconciliation (procedure),558.71,,
+2019-05-15T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,c0e77238-8dba-4f59-aef0-3067164c611a,430193006,Medication Reconciliation (procedure),606.38,,
+2019-10-23T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,b1db8760-cdd7-4bb5-ab4e-8e5f1438dc84,430193006,Medication Reconciliation (procedure),609.32,,
+2020-01-22T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,9d95e547-6c40-46f5-94ad-38768b376d64,430193006,Medication Reconciliation (procedure),641.54,,
+2020-04-22T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,159f1f28-aaf4-4044-ae62-80cd5ce64603,430193006,Medication Reconciliation (procedure),430.72,,
+2010-05-22T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,f249d644-2620-45d7-8838-5177dd08d749,430193006,Medication Reconciliation (procedure),662.2,,
+2013-03-02T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,cadd34fb-1900-4437-851b-02235ecc8b8c,301807007,Removal of subcutaneous contraceptive,10506.4,,
+2013-03-02T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,cadd34fb-1900-4437-851b-02235ecc8b8c,169553002,Insertion of subcutaneous contraceptive,15544.98,,
+2014-07-08T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,3a36836d-da25-4e73-808b-972b669b7e4e,1225002,Upper arm X-ray,516.65,,
+2014-07-08T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,3a36836d-da25-4e73-808b-972b669b7e4e,274474001,Bone immobilization,516.65,65966004.0,Fracture of forearm
+2015-01-17T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,b781479b-ce56-4f36-b02f-0555014450e0,76601001,Intramuscular injection,3244.03,,
+2016-03-20T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,d870177c-5819-4ca7-b802-545ef9ba5f11,65546002,Extraction of wisdom tooth,18674.87,,
+2017-03-04T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,500713de-24c4-440f-a0c9-eec6a1419068,301807007,Removal of subcutaneous contraceptive,6036.75,,
+2017-03-04T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,500713de-24c4-440f-a0c9-eec6a1419068,169553002,Insertion of subcutaneous contraceptive,15890.35,,
+2018-03-31T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,4cbf6a35-7fab-43ae-a193-7d6a60df9b01,301807007,Removal of subcutaneous contraceptive,11856.32,,
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,252160004,Standard pregnancy test,10233.8,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,169230002,Ultrasound scan for fetal viability,10885.69,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,274804006,Evaluation of uterine fundal height,7114.31,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,225158009,Auscultation of the fetal heart,7210.07,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,44608003,Blood typing  RH typing,3477.98,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,104091002,Hemoglobin / Hematocrit / Platelet count,1857.76,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,47758006,Hepatitis B Surface Antigen Measurement,2094.5,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,31676001,Human immunodeficiency virus antigen test,3211.97,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,310861008,Chlamydia antigen test,2144.86,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,165829005,Gonorrhea infection test,1753.2,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,269828009,Syphilis infection test,2614.14,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,117010004,Urine culture,3210.78,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,90226004,Cytopathology procedure  preparation of smear  genital source,1708.07,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,395123002,Urine screening test for diabetes,1758.98,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,104375008,Hepatitis C antibody test,3478.21,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,169690007,Rubella screening,1988.13,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,104326007,Measurement of Varicella-zoster virus antibody,1946.54,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,28163009,Skin test for tuberculosis,2412.56,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,167271000,Urine protein test,2440.76,72892002.0,Normal pregnancy
+2018-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,42cf4e99-a963-4fcc-a3c6-17bcc82876c1,5880005,Physical examination of mother,516.65,72892002.0,Normal pregnancy
+2018-06-23T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,7ce7b5b3-b167-421a-8149-b5d94eb71639,274804006,Evaluation of uterine fundal height,5746.4,72892002.0,Normal pregnancy
+2018-06-23T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,7ce7b5b3-b167-421a-8149-b5d94eb71639,225158009,Auscultation of the fetal heart,8935.66,72892002.0,Normal pregnancy
+2018-06-23T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,7ce7b5b3-b167-421a-8149-b5d94eb71639,443529005,Screening for chromosomal aneuploidy in prenatal amniotic fluid,2587.62,72892002.0,Normal pregnancy
+2018-07-21T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,1dffddbc-860c-4a94-a7bf-7479323b5920,271442007,Fetal anatomy study,516.65,72892002.0,Normal pregnancy
+2018-07-21T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,1dffddbc-860c-4a94-a7bf-7479323b5920,275833003,Alpha-fetoprotein test,1383.33,72892002.0,Normal pregnancy
+2018-07-21T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,1dffddbc-860c-4a94-a7bf-7479323b5920,274804006,Evaluation of uterine fundal height,3696.39,72892002.0,Normal pregnancy
+2018-07-21T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,1dffddbc-860c-4a94-a7bf-7479323b5920,225158009,Auscultation of the fetal heart,4962.96,72892002.0,Normal pregnancy
+2018-08-18T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,155853d5-1224-432c-a878-d8331fd67347,274804006,Evaluation of uterine fundal height,5225.03,72892002.0,Normal pregnancy
+2018-08-18T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,155853d5-1224-432c-a878-d8331fd67347,225158009,Auscultation of the fetal heart,5725.73,72892002.0,Normal pregnancy
+2018-09-15T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,7af0601a-39ea-493b-9ba6-d38f39460192,274804006,Evaluation of uterine fundal height,10276.52,72892002.0,Normal pregnancy
+2018-09-15T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,7af0601a-39ea-493b-9ba6-d38f39460192,225158009,Auscultation of the fetal heart,5534.97,72892002.0,Normal pregnancy
+2018-10-13T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,34e13771-f33f-4b99-bf49-2fbbdaf65dea,104091002,Hemoglobin / Hematocrit / Platelet count,2401.82,72892002.0,Normal pregnancy
+2018-10-13T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,34e13771-f33f-4b99-bf49-2fbbdaf65dea,399014008,Vaccination for diphtheria  pertussis  and tetanus,1975.6,72892002.0,Normal pregnancy
+2018-10-13T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,34e13771-f33f-4b99-bf49-2fbbdaf65dea,268556000,Urine screening for glucose,3321.47,72892002.0,Normal pregnancy
+2018-10-13T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,34e13771-f33f-4b99-bf49-2fbbdaf65dea,274804006,Evaluation of uterine fundal height,7537.52,72892002.0,Normal pregnancy
+2018-10-13T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,34e13771-f33f-4b99-bf49-2fbbdaf65dea,225158009,Auscultation of the fetal heart,5390.42,72892002.0,Normal pregnancy
+2018-11-10T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,58b1f3ce-c76b-451e-a3e3-158668b56d0e,274804006,Evaluation of uterine fundal height,6957.9,72892002.0,Normal pregnancy
+2018-11-10T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,58b1f3ce-c76b-451e-a3e3-158668b56d0e,225158009,Auscultation of the fetal heart,8790.32,72892002.0,Normal pregnancy
+2018-12-08T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,bad7395e-4bae-4bfd-a774-dfad39344c43,118001005,Streptococcus pneumoniae group B antigen test,1742.97,72892002.0,Normal pregnancy
+2018-12-08T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,bad7395e-4bae-4bfd-a774-dfad39344c43,274804006,Evaluation of uterine fundal height,7894.96,72892002.0,Normal pregnancy
+2018-12-08T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,bad7395e-4bae-4bfd-a774-dfad39344c43,225158009,Auscultation of the fetal heart,7124.37,72892002.0,Normal pregnancy
+2018-12-22T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,dbd2703f-052f-4a27-9b5a-664f947df99d,274804006,Evaluation of uterine fundal height,6940.43,72892002.0,Normal pregnancy
+2018-12-22T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,dbd2703f-052f-4a27-9b5a-664f947df99d,225158009,Auscultation of the fetal heart,5907.41,72892002.0,Normal pregnancy
+2018-12-29T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,a750e1f4-a18f-40ac-9909-b60c9428fc1c,274804006,Evaluation of uterine fundal height,5263.99,72892002.0,Normal pregnancy
+2018-12-29T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,a750e1f4-a18f-40ac-9909-b60c9428fc1c,225158009,Auscultation of the fetal heart,8532.41,72892002.0,Normal pregnancy
+2019-01-05T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,337fec3d-21f1-413c-b1e5-cbf8c5908cf2,18946005,Epidural anesthesia,1673.18,72892002.0,Normal pregnancy
+2019-01-05T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,337fec3d-21f1-413c-b1e5-cbf8c5908cf2,66348005,Childbirth,516.65,72892002.0,Normal pregnancy
+2019-02-16T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,5f19440a-c403-4d99-9f5b-63099fa95adc,5880005,Physical examination following birth,516.65,,
+2019-02-16T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,5f19440a-c403-4d99-9f5b-63099fa95adc,171207006,Depression screening,516.65,,
+2016-07-04T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,be9f81ca-bf30-444e-afe9-a0e2aab9d4b0,430193006,Medication Reconciliation (procedure),818.77,,
+2016-08-08T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,a197850e-2b82-49f6-a6f0-bd38e5216afe,430193006,Medication Reconciliation (procedure),449.74,,
+2017-03-02T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,ea72d7e2-12ea-4310-83fe-d86549855cfb,117015009,Throat culture (procedure),2476.07,195662009.0,Acute viral pharyngitis (disorder)
+2017-03-13T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,c862f2c1-00ec-42a6-9973-8d736012bad3,430193006,Medication Reconciliation (procedure),362.44,,
+2017-06-12T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,6ced0eed-578c-4ddd-b5ce-fb7c971c7821,430193006,Medication Reconciliation (procedure),579.47,,
+2018-12-10T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,7d3b3e5a-0d42-448f-94fe-57085c3cf9d1,430193006,Medication Reconciliation (procedure),875.01,,
+2019-12-09T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,1faca622-cd1c-4dcb-98dc-4d642169d01c,430193006,Medication Reconciliation (procedure),571.63,,
+2010-12-05T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,28ccd3b4-37e8-4298-996b-defb9ae4b190,430193006,Medication Reconciliation (procedure),559.36,,
+2012-01-28T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,ede20e08-2815-4869-a208-0b4e0868a388,269911007,Sputum examination (procedure),8444.7,10509002.0,Acute bronchitis (disorder)
+2012-12-16T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,29807602-a6fc-4cb6-9f91-1040aa3b4b7d,430193006,Medication Reconciliation (procedure),614.27,,
+2013-12-22T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,fff6ffb6-ea12-4a67-b7cb-93a401048fab,430193006,Medication Reconciliation (procedure),575.72,,
+2014-12-28T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,4dbe2f2f-902a-479d-851d-4303d1fa9978,430193006,Medication Reconciliation (procedure),709.41,,
+2017-01-08T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,5dbaf623-cd69-4b57-a210-e8d66c618110,430193006,Medication Reconciliation (procedure),783.21,,
+2010-06-30T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,1d378115-4a1d-4b1b-9279-99ba9f2c30e2,76601001,Intramuscular injection,2735.98,,
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,252160004,Standard pregnancy test,5258.12,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,169230002,Ultrasound scan for fetal viability,7594.18,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,274804006,Evaluation of uterine fundal height,5737.94,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,225158009,Auscultation of the fetal heart,4869.67,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,44608003,Blood typing  RH typing,1990.16,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,104091002,Hemoglobin / Hematocrit / Platelet count,2236.6,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,47758006,Hepatitis B Surface Antigen Measurement,2393.88,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,31676001,Human immunodeficiency virus antigen test,2495.11,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,310861008,Chlamydia antigen test,2531.66,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,165829005,Gonorrhea infection test,2051.65,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,269828009,Syphilis infection test,2709.64,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,117010004,Urine culture,2803.65,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,90226004,Cytopathology procedure  preparation of smear  genital source,3150.62,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,395123002,Urine screening test for diabetes,2298.0,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,104375008,Hepatitis C antibody test,1515.46,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,169690007,Rubella screening,2551.55,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,104326007,Measurement of Varicella-zoster virus antibody,3118.86,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,28163009,Skin test for tuberculosis,3479.22,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,167271000,Urine protein test,3212.8,72892002.0,Normal pregnancy
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,910cf468-36e3-4468-9606-13d2b70c19ef,5880005,Physical examination of mother,516.65,72892002.0,Normal pregnancy
+2010-09-29T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,41e0630d-3743-4224-994f-9bfbeaf28a93,274804006,Evaluation of uterine fundal height,3794.92,72892002.0,Normal pregnancy
+2010-09-29T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,41e0630d-3743-4224-994f-9bfbeaf28a93,225158009,Auscultation of the fetal heart,5818.33,72892002.0,Normal pregnancy
+2010-09-29T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,41e0630d-3743-4224-994f-9bfbeaf28a93,443529005,Screening for chromosomal aneuploidy in prenatal amniotic fluid,2283.73,72892002.0,Normal pregnancy
+2010-10-27T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,10cb2a6a-4eb5-407a-bb3c-65f15a7c8dfe,271442007,Fetal anatomy study,516.65,72892002.0,Normal pregnancy
+2010-10-27T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,10cb2a6a-4eb5-407a-bb3c-65f15a7c8dfe,275833003,Alpha-fetoprotein test,1887.41,72892002.0,Normal pregnancy
+2010-10-27T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,10cb2a6a-4eb5-407a-bb3c-65f15a7c8dfe,274804006,Evaluation of uterine fundal height,6895.95,72892002.0,Normal pregnancy
+2010-10-27T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,10cb2a6a-4eb5-407a-bb3c-65f15a7c8dfe,225158009,Auscultation of the fetal heart,7210.48,72892002.0,Normal pregnancy
+2010-11-24T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,42f7c9b4-cf88-428a-9ec8-5992308eda19,274804006,Evaluation of uterine fundal height,9002.43,72892002.0,Normal pregnancy
+2010-11-24T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,42f7c9b4-cf88-428a-9ec8-5992308eda19,225158009,Auscultation of the fetal heart,7012.03,72892002.0,Normal pregnancy
+2010-12-22T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,66845cb9-cdf2-47e0-82b6-e22d579505d1,274804006,Evaluation of uterine fundal height,5296.77,72892002.0,Normal pregnancy
+2010-12-22T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,66845cb9-cdf2-47e0-82b6-e22d579505d1,225158009,Auscultation of the fetal heart,7486.09,72892002.0,Normal pregnancy
+2011-01-19T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,54e7db2b-97bf-4361-a1bf-d7db605c319f,104091002,Hemoglobin / Hematocrit / Platelet count,3338.99,72892002.0,Normal pregnancy
+2011-01-19T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,54e7db2b-97bf-4361-a1bf-d7db605c319f,399014008,Vaccination for diphtheria  pertussis  and tetanus,2345.95,72892002.0,Normal pregnancy
+2011-01-19T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,54e7db2b-97bf-4361-a1bf-d7db605c319f,268556000,Urine screening for glucose,1409.21,72892002.0,Normal pregnancy
+2011-01-19T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,54e7db2b-97bf-4361-a1bf-d7db605c319f,274804006,Evaluation of uterine fundal height,9956.63,72892002.0,Normal pregnancy
+2011-01-19T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,54e7db2b-97bf-4361-a1bf-d7db605c319f,225158009,Auscultation of the fetal heart,7061.29,72892002.0,Normal pregnancy
+2011-02-16T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,a5e8988b-9285-49c1-bacc-391c27d58a52,274804006,Evaluation of uterine fundal height,4341.2,72892002.0,Normal pregnancy
+2011-02-16T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,a5e8988b-9285-49c1-bacc-391c27d58a52,225158009,Auscultation of the fetal heart,4359.5,72892002.0,Normal pregnancy
+2011-03-16T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,296e421b-4510-471a-84cc-2d5f317db052,118001005,Streptococcus pneumoniae group B antigen test,1685.18,72892002.0,Normal pregnancy
+2011-03-16T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,296e421b-4510-471a-84cc-2d5f317db052,274804006,Evaluation of uterine fundal height,5747.64,72892002.0,Normal pregnancy
+2011-03-16T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,296e421b-4510-471a-84cc-2d5f317db052,225158009,Auscultation of the fetal heart,7297.17,72892002.0,Normal pregnancy
+2011-03-30T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,e132c9a5-95fd-4818-9bbc-dc8d2644e0d3,85548006,Episiotomy,7616.01,72892002.0,Normal pregnancy
+2011-03-30T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,e132c9a5-95fd-4818-9bbc-dc8d2644e0d3,11466000,Cesarean section,5791.59,72892002.0,Normal pregnancy
+2011-05-11T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,fb2afd19-4b37-4997-9488-8a1f167ed19b,5880005,Physical examination following birth,516.65,,
+2011-05-11T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,fb2afd19-4b37-4997-9488-8a1f167ed19b,171207006,Depression screening,516.65,,
+2015-08-19T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,b501f7fb-039b-436a-8641-e8799c4a36e2,252160004,Standard pregnancy test,8290.41,72892002.0,Normal pregnancy
+2015-08-19T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,b501f7fb-039b-436a-8641-e8799c4a36e2,169230002,Ultrasound scan for fetal viability,16019.58,72892002.0,Normal pregnancy
+2015-08-26T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,0e1a967d-9454-4e26-8483-c0ac8138f43c,10383002,Counseling for termination of pregnancy,516.65,72892002.0,Normal pregnancy
+2015-08-26T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,0e1a967d-9454-4e26-8483-c0ac8138f43c,714812005,Induced termination of pregnancy,10784.79,72892002.0,Normal pregnancy
+2015-09-09T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,5188f1bc-ed10-40e0-977b-f4b8c5a968ff,386394001,Pregnancy termination care,516.65,72892002.0,Normal pregnancy
+2015-09-09T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,5188f1bc-ed10-40e0-977b-f4b8c5a968ff,5880005,Physical exam following abortion,516.65,72892002.0,Normal pregnancy
+2015-09-09T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,5188f1bc-ed10-40e0-977b-f4b8c5a968ff,171207006,Depression screening,516.65,72892002.0,Normal pregnancy
+2017-07-31T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,8d7039da-c1d6-4656-91fd-fbe7f7875c64,117015009,Throat culture (procedure),1814.95,43878008.0,Streptococcal sore throat (disorder)
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,252160004,Standard pregnancy test,7439.1,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,169230002,Ultrasound scan for fetal viability,16927.41,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,274804006,Evaluation of uterine fundal height,5837.66,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,225158009,Auscultation of the fetal heart,10006.56,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,44608003,Blood typing  RH typing,3728.89,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,104091002,Hemoglobin / Hematocrit / Platelet count,2893.59,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,47758006,Hepatitis B Surface Antigen Measurement,2760.38,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,31676001,Human immunodeficiency virus antigen test,2094.6,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,310861008,Chlamydia antigen test,2078.01,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,165829005,Gonorrhea infection test,1487.05,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,269828009,Syphilis infection test,3081.35,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,117010004,Urine culture,2482.24,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,90226004,Cytopathology procedure  preparation of smear  genital source,1928.83,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,395123002,Urine screening test for diabetes,2471.01,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,104375008,Hepatitis C antibody test,2067.71,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,169690007,Rubella screening,2097.68,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,104326007,Measurement of Varicella-zoster virus antibody,1379.87,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,28163009,Skin test for tuberculosis,2816.91,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,167271000,Urine protein test,2927.77,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2f998592-fdec-484a-a032-ab757e0a5106,5880005,Physical examination of mother,516.65,72892002.0,Normal pregnancy
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,c858833a-4fab-403a-9cbf-84875cfbe41f,14768001,Peripheral blood smear interpretation,516.65,,
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,c858833a-4fab-403a-9cbf-84875cfbe41f,415300000,Review of systems (procedure),516.65,,
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,c858833a-4fab-403a-9cbf-84875cfbe41f,430193006,Medication Reconciliation (procedure),622.76,,
+2017-09-13T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,c858833a-4fab-403a-9cbf-84875cfbe41f,162676008,Brief general examination (procedure),516.65,,
+2017-10-11T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2db2f412-7e3a-4e4b-a811-b2a45a9fedd2,274804006,Evaluation of uterine fundal height,6256.55,72892002.0,Normal pregnancy
+2017-10-11T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2db2f412-7e3a-4e4b-a811-b2a45a9fedd2,225158009,Auscultation of the fetal heart,4042.89,72892002.0,Normal pregnancy
+2017-10-11T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,2db2f412-7e3a-4e4b-a811-b2a45a9fedd2,443529005,Screening for chromosomal aneuploidy in prenatal amniotic fluid,3067.45,72892002.0,Normal pregnancy
+2017-11-08T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,9dc6ffc1-f585-46d7-b6e1-bba23c34ec67,271442007,Fetal anatomy study,516.65,72892002.0,Normal pregnancy
+2017-11-08T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,9dc6ffc1-f585-46d7-b6e1-bba23c34ec67,275833003,Alpha-fetoprotein test,2872.25,72892002.0,Normal pregnancy
+2017-11-08T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,9dc6ffc1-f585-46d7-b6e1-bba23c34ec67,274804006,Evaluation of uterine fundal height,10479.56,72892002.0,Normal pregnancy
+2017-11-08T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,9dc6ffc1-f585-46d7-b6e1-bba23c34ec67,225158009,Auscultation of the fetal heart,4595.82,72892002.0,Normal pregnancy
+2017-12-06T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,d877bc0d-4c20-421c-a1eb-f8ef54831a1b,274804006,Evaluation of uterine fundal height,5796.43,72892002.0,Normal pregnancy
+2017-12-06T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,d877bc0d-4c20-421c-a1eb-f8ef54831a1b,225158009,Auscultation of the fetal heart,8291.62,72892002.0,Normal pregnancy
+2018-01-03T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,4649f257-ee99-4616-a28f-223983d1f781,274804006,Evaluation of uterine fundal height,6164.72,72892002.0,Normal pregnancy
+2018-01-03T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,4649f257-ee99-4616-a28f-223983d1f781,225158009,Auscultation of the fetal heart,6048.27,72892002.0,Normal pregnancy
+2018-01-31T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,6b269fea-241c-4e09-b08a-d5cc59ec5975,104091002,Hemoglobin / Hematocrit / Platelet count,1800.07,72892002.0,Normal pregnancy
+2018-01-31T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,6b269fea-241c-4e09-b08a-d5cc59ec5975,399014008,Vaccination for diphtheria  pertussis  and tetanus,3808.17,72892002.0,Normal pregnancy

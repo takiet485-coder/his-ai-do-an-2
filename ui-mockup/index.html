@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI HIS — Phần mềm Quản lý Hồ sơ Bệnh án Điện tử tích hợp AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR (#1B365D) ==================== -->
+    <aside class="sidebar" aria-label="Thanh điều hướng chính">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20" />
+            <rect x="4" y="4" width="16" height="16" rx="4" opacity="0.28" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">MedAI <span>HIS</span></div>
+          <div class="brand-sub">HSBAĐT tích hợp AI</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">Điều hướng hệ thống</div>
+      <nav class="sidebar-nav">
+        <button class="nav-item" data-screen="login" type="button">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+              <polyline points="10 17 15 12 10 7" />
+              <line x1="15" y1="12" x2="3" y2="12" />
+            </svg>
+          </span>
+          <span class="nav-label">Đăng nhập &amp; RBAC</span>
+          <span class="nav-pill">8 vai trò</span>
+        </button>
+
+        <button class="nav-item" data-screen="dashboard" type="button">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="1.5" />
+              <rect x="14" y="3" width="7" height="5" rx="1.5" />
+              <rect x="14" y="12" width="7" height="9" rx="1.5" />
+              <rect x="3" y="16" width="7" height="5" rx="1.5" />
+            </svg>
+          </span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-screen="reception" type="button">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <line x1="19" y1="8" x2="19" y2="14" />
+              <line x1="22" y1="11" x2="16" y2="11" />
+            </svg>
+          </span>
+          <span class="nav-label">Tiếp đón &amp; Bệnh nhân</span>
+        </button>
+
+        <button class="nav-item active" data-screen="encounter" type="button">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+              <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+              <circle cx="20" cy="10" r="2" />
+            </svg>
+          </span>
+          <span class="nav-label">Khám bệnh &amp; Kê đơn</span>
+          <span class="nav-dot" title="Đợt khám đang mở"></span>
+        </button>
+
+        <button class="nav-item" data-screen="emr" type="button">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <path d="m9 15 2 2 4-4" />
+            </svg>
+          </span>
+          <span class="nav-label">HSBAĐT &amp; Ký số</span>
+          <span class="nav-badge" id="sidebarEmrBadge">Chờ ký</span>
+        </button>
+
+        <button class="nav-item" data-screen="admin" type="button">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M12 8v4" />
+              <path d="M12 16h.01" />
+            </svg>
+          </span>
+          <span class="nav-label">Quản trị &amp; Nhật ký</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-ai-status">
+        <div class="ai-status-dot"></div>
+        <div>
+          <div class="ai-status-title">Trợ lý AI Lâm sàng</div>
+          <div class="ai-status-sub">Chế độ Pseudo-ID • Sẵn sàng</div>
+        </div>
+      </div>
+
+      <div class="sidebar-user" id="sidebarUserCard">
+        <div class="user-avatar" id="sidebarUserAvatar">TQ</div>
+        <div class="user-meta">
+          <div class="user-name" id="sidebarUserName">BS. Trần Minh Quang</div>
+          <div class="user-role" id="sidebarUserRole">Bác sĩ Nội tổng quát</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <div class="main-wrapper">
+      <!-- Top Utility Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="hospital-tag">BV Đa khoa Quốc tế MedAI</span>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-breadcrumb" id="topbarBreadcrumb">Khám bệnh &amp; Kê đơn thuốc</span>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-chip">
+            <span class="dot-live"></span>
+            Ca trực sáng • 03/12/2026
+          </div>
+          <div class="topbar-chip role-chip" id="topbarRoleChip">Vai trò: Bác sĩ khám bệnh</div>
+        </div>
+      </header>
+
+      <!-- ==================== SCREEN 1: ĐĂNG NHẬP & RBAC ==================== -->
+      <section class="screen" id="screen-login" aria-labelledby="loginTitle">
+        <div class="screen-scroll">
+          <div class="screen-header">
+            <div>
+              <h1 class="screen-title" id="loginTitle">Đăng nhập Hệ thống &amp; Phân quyền 8 vai trò (RBAC)</h1>
+              <p class="screen-subtitle">Kiểm soát truy cập theo vai trò tuân thủ Thông tư 46/2018/TT-BYT và bảo vệ dữ liệu y tế cá nhân.</p>
+            </div>
+            <span class="badge badge-navy">Mô phỏng xác thực phiên</span>
+          </div>
+
+          <div class="login-grid">
+            <!-- Form đăng nhập -->
+            <div class="card login-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Đăng nhập tài khoản nhân viên y tế</h2>
+                  <p class="card-desc">Chọn nhanh vai trò bên phải hoặc nhập thông tin tài khoản để kiểm thử phân quyền.</p>
+                </div>
+              </div>
+              <form id="loginForm" class="form-stack">
+                <div class="form-group">
+                  <label class="form-label" for="loginUsername">Tên đăng nhập / Mã nhân viên</label>
+                  <input id="loginUsername" class="form-input" type="text" value="bs.tranminhquang" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="loginPassword">Mật khẩu</label>
+                  <input id="loginPassword" class="form-input" type="password" value="••••••••••••" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="loginRoleSelect">Vai trò RBAC áp dụng (8 vai trò)</label>
+                  <select id="loginRoleSelect" class="form-select">
+                    <option value="doctor" selected>1. Bác sĩ khám bệnh — Khám, ICD-10, Kê đơn, Duyệt AI, Ký số</option>
+                    <option value="nurse">2. Điều dưỡng — Sinh hiệu, Phiếu chăm sóc, Thực hiện y lệnh</option>
+                    <option value="receptionist">3. Lễ tân / Tiếp đón — Tra cứu CCCD/BHYT, Khai báo dị ứng</option>
+                    <option value="lab">4. Kỹ thuật viên CLS — Xét nghiệm, CĐHA, Trả kết quả</option>
+                    <option value="pharmacist">5. Dược sĩ lâm sàng — Duyệt đơn, Rà soát tương tác AI</option>
+                    <option value="cashier">6. Thu ngân / Viện phí — BHYT, Tạm ứng, Thanh toán</option>
+                    <option value="khth">7. Kế hoạch tổng hợp — Kiểm duyệt &amp; Lưu trữ HSBAĐT</option>
+                    <option value="admin">8. Quản trị hệ thống — RBAC, Nhật ký AI/Truy cập, Backup</option>
+                  </select>
+                </div>
+
+                <div class="security-note">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  <div>
+                    <strong>Bảo mật &amp; Kiểm toán:</strong> Mọi lượt đăng nhập, truy cập HSBAĐT và quyết định xác nhận/từ chối gợi ý AI đều được ghi nhận tự động vào <code>NhatKyTruyCap</code> và <code>NhatKyAI</code>.
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-lg">Đăng nhập &amp; Vào màn hình làm việc</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Ma trận 8 vai trò RBAC -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Ma trận Phân quyền 8 Vai trò (RBAC)</h2>
+                  <p class="card-desc">Bấm vào từng vai trò để áp dụng nhanh phiên làm việc thử nghiệm.</p>
+                </div>
+                <span class="badge badge-teal">8 vai trò chuẩn HIS</span>
+              </div>
+              <div class="rbac-grid" id="rbacGrid">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: DASHBOARD TỔNG QUAN ==================== -->
+      <section class="screen" id="screen-dashboard" aria-labelledby="dashboardTitle">
+        <div class="screen-scroll">
+          <div class="screen-header">
+            <div>
+              <h1 class="screen-title" id="dashboardTitle">Dashboard Tổng quan Lâm sàng &amp; Vận hành</h1>
+              <p class="screen-subtitle">Theo dõi nhanh công suất khám chữa bệnh, tiến độ ký số HSBAĐT và hiệu quả Trợ lý AI.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-outline" type="button" data-go-screen="reception">+ Tiếp đón bệnh nhân</button>
+              <button class="btn btn-primary" type="button" data-go-screen="encounter">Mở đợt khám #ENC-1005</button>
+            </div>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Lượt khám hôm nay</span>
+                <span class="kpi-icon kpi-navy">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value">148</div>
+              <div class="kpi-meta"><span class="trend-up">+12%</span> so với hôm qua • 24 đang chờ</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Bệnh nhân nội trú</span>
+                <span class="kpi-icon kpi-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value">62 <span class="kpi-unit">/ 80 giường</span></div>
+              <div class="kpi-meta">Công suất giường: <strong>77.5%</strong> • 4 ca xuất viện</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">HSBA chờ ký số</span>
+                <span class="kpi-icon kpi-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpiPendingSign">19</div>
+              <div class="kpi-meta"><span class="text-warning">5 hồ sơ</span> cần hoàn tất ký số trước 17:00</div>
+            </div>
+
+            <div class="kpi-card kpi-card-ai">
+              <div class="kpi-top">
+                <span class="kpi-label">Gợi ý AI đã xác nhận</span>
+                <span class="kpi-icon kpi-teal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpiAiConfirmedRate">86%</div>
+              <div class="kpi-meta" id="kpiAiConfirmedCount"><strong>43 / 50</strong> phiên hỗ trợ bác sĩ xác nhận</div>
+            </div>
+          </div>
+
+          <div class="dashboard-bottom-grid">
+            <!-- Bảng bệnh nhân chờ khám -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Danh sách Bệnh nhân chờ khám — Phòng khám Nội tổng quát 204</h2>
+                  <p class="card-desc">Bấm "Vào khám" để mở màn hình Khám bệnh &amp; Kê đơn tích hợp AI.</p>
+                </div>
+                <div class="filter-bar">
+                  <select id="dashStatusFilter" class="form-select form-select-sm">
+                    <option value="all">Tất cả trạng thái</option>
+                    <option value="Đang khám">Đang khám</option>
+                    <option value="Chờ khám">Chờ khám</option>
+                    <option value="Chờ kết quả CLS">Chờ kết quả CLS</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Mã đợt khám</th>
+                      <th>Bệnh nhân</th>
+                      <th>Lý do đến khám</th>
+                      <th>Cảnh báo dị ứng</th>
+                      <th>Trạng thái</th>
+                      <th class="text-right">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboardQueueBody">
+                    <!-- Rendered by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Hiệu quả AI & Nhắc việc -->
+            <div class="card ai-summary-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Tóm tắt Trợ lý AI hôm nay</h2>
+                  <p class="card-desc">Giám sát an toàn người bệnh theo thời gian thực</p>
+                </div>
+                <span class="badge badge-teal">AI Active</span>
+              </div>
+              <div class="metric-list">
+                <div class="metric-row">
+                  <span>Cảnh báo tương tác thuốc đã phát hiện</span>
+                  <strong class="text-danger">6 cảnh báo cao</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Độ khớp Top-3 gợi ý mã ICD-10</span>
+                  <strong class="text-teal">92.4%</strong>
+                </div>
+                <div class="metric-row">
+                  <span>HSBAĐT được AI kiểm tra đầy đủ</span>
+                  <strong>34 hồ sơ</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Dữ liệu khử định danh (Pseudo-ID)</span>
+                  <strong class="text-success">100% tuân thủ</strong>
+                </div>
+              </div>
+              <div class="mini-alert-box">
+                <strong>Cần chú ý ngay:</strong> Đợt khám <code>#ENC-1005</code> (Nguyễn Văn An) đang có cảnh báo tương tác mức độ <strong>CAO</strong> giữa Warfarin và Aspirin.
+                <button class="btn-link" type="button" data-go-screen="encounter">Xem chi tiết &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: TIẾP ĐÓN & BỆNH NHÂN ==================== -->
+      <section class="screen" id="screen-reception" aria-labelledby="receptionTitle">
+        <div class="screen-scroll">
+          <div class="screen-header">
+            <div>
+              <h1 class="screen-title" id="receptionTitle">Tiếp đón &amp; Quản lý Thông tin Bệnh nhân</h1>
+              <p class="screen-subtitle">Tra cứu nhanh bằng CCCD gắn chip / thẻ BHYT, cập nhật hành chính và khai báo tiền sử dị ứng bắt buộc.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-outline" type="button" id="btnSimulateQr">Quét QR BHYT (Giả lập)</button>
+              <button class="btn btn-primary" type="button" id="btnSavePatient">Lưu hồ sơ &amp; Đồng bộ đợt khám</button>
+            </div>
+          </div>
+
+          <!-- Search CCCD Bar -->
+          <div class="card search-cccd-card">
+            <div class="cccd-search-row">
+              <div class="cccd-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="cccdSearchInput" class="form-input" type="text" value="001062018492" placeholder="Nhập số CCCD (12 số), Mã BN hoặc Số thẻ BHYT..." />
+              </div>
+              <button class="btn btn-primary" type="button" id="btnSearchCccd">Tra cứu CCCD</button>
+              <div class="quick-cccd-chips">
+                <span>Mẫu nhanh:</span>
+                <button type="button" class="chip-btn" data-cccd="001062018492">001062018492 (Nguyễn Văn An)</button>
+                <button type="button" class="chip-btn" data-cccd="079188024511">079188024511 (Trần Thị Mai)</button>
+                <button type="button" class="chip-btn" data-cccd="036075009128">036075009128 (Lê Hoàng Phúc)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="reception-grid">
+            <!-- Thông tin hành chính -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Thông tin Hành chính &amp; Bảo hiểm Y tế</h2>
+                  <p class="card-desc">Mã bệnh nhân: <strong id="recPatientId">BN-2026-0842</strong> • Đợt khám liên kết: <strong>#ENC-1005</strong></p>
+                </div>
+                <span class="badge badge-success">Thẻ BHYT hợp lệ (80%)</span>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="recFullName">Họ và tên bệnh nhân</label>
+                  <input id="recFullName" class="form-input" type="text" value="Nguyễn Văn An" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recCccd">Số CCCD</label>
+                  <input id="recCccd" class="form-input" type="text" value="001062018492" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recDob">Ngày sinh</label>
+                  <input id="recDob" class="form-input" type="text" value="15/04/1962 (64 tuổi)" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recGender">Giới tính</label>
+                  <select id="recGender" class="form-select">
+                    <option value="Nam" selected>Nam</option>
+                    <option value="Nữ">Nữ</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recBhyt">Số thẻ BHYT</label>
+                  <input id="recBhyt" class="form-input" type="text" value="DN4010123456789" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recPhone">Số điện thoại</label>
+                  <input id="recPhone" class="form-input" type="text" value="0912 458 790" />
+                </div>
+                <div class="form-group col-span-2">
+                  <label class="form-label" for="recAddress">Địa chỉ thường trú</label>
+                  <input id="recAddress" class="form-input" type="text" value="Số 42 Phố Láng Hạ, Quận Đống Đa, TP. Hà Nội" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recClinic">Phòng khám chỉ định</label>
+                  <select id="recClinic" class="form-select">
+                    <option selected>Phòng 204 — Nội tổng quát</option>
+                    <option>Phòng 208 — Tim mạch</option>
+                    <option>Phòng 112 — Hô hấp</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recEmergency">Người liên hệ khẩn cấp</label>
+                  <input id="recEmergency" class="form-input" type="text" value="Nguyễn Minh Tuấn (Con trai) - 0988 120 334" />
+                </div>
+                <div class="form-group col-span-2">
+                  <label class="form-label" for="recHistory">Tiền sử bệnh lý nền</label>
+                  <input id="recHistory" class="form-input" type="text" value="Rung nhĩ mạn tính (đang dùng Warfarin 5mg/ngày), Tăng huyết áp độ 2" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Khai báo Tiền sử Dị ứng (Màu cam nổi bật) -->
+            <div class="card allergy-card">
+              <div class="allergy-card-header">
+                <div class="allergy-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="allergy-title">Khai báo Tiền sử Dị ứng (Bắt buộc)</h2>
+                  <p class="allergy-desc">Thông tin dị ứng được ghim cảnh báo màu cam xuyên suốt quá trình khám bệnh, kê đơn và kiểm tra an toàn thuốc AI.</p>
+                </div>
+              </div>
+
+              <div class="allergy-list-block">
+                <div class="allergy-list-title">Danh sách dị ứng đã ghi nhận</div>
+                <div id="receptionAllergyList" class="allergy-tags-stack">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+
+              <div class="allergy-add-form">
+                <div class="allergy-list-title">Thêm khai báo dị ứng mới</div>
+                <div class="form-group">
+                  <label class="form-label" for="newAllergyName">Tên thuốc / Dị nguyên</label>
+                  <input id="newAllergyName" class="form-input" type="text" placeholder="VD: Penicillin, Ibuprofen, Hải sản..." />
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="newAllergySeverity">Mức độ phản ứng</label>
+                    <select id="newAllergySeverity" class="form-select">
+                      <option value="Nặng">Nặng (Phản vệ / Khó thở)</option>
+                      <option value="Trung bình">Trung bình (Phát ban / Mề đay)</option>
+                      <option value="Nhẹ">Nhẹ (Ngứa / Buồn nôn)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newAllergyReaction">Biểu hiện</label>
+                    <input id="newAllergyReaction" class="form-input" type="text" placeholder="VD: Phát ban toàn thân" />
+                  </div>
+                </div>
+                <button type="button" class="btn btn-orange" id="btnAddAllergy">+ Thêm vào Tiền sử Dị ứng</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: KHÁM BỆNH & KÊ ĐƠN (70% / 30%) ==================== -->
+      <section class="screen active" id="screen-encounter" aria-labelledby="encounterTitle">
+        <div class="encounter-layout">
+          <!-- LEFT 70%: KHU VỰC CHÍNH -->
+          <div class="encounter-main">
+            <!-- Header đợt khám & Thông tin bệnh nhân + Cảnh báo dị ứng cam -->
+            <div class="encounter-header-card">
+              <div class="encounter-title-row">
+                <div>
+                  <h1 class="encounter-title" id="encounterTitle">Khám bệnh &amp; Kê đơn thuốc - Đợt khám #ENC-1005</h1>
+                  <div class="encounter-sub">Phòng 204 - Nội tổng quát • Bác sĩ điều trị: BS. Trần Minh Quang • Thời gian: 03/12/2026 09:15</div>
+                </div>
+                <div class="encounter-header-actions">
+                  <span class="badge badge-navy" id="encounterStatusBadge">Đang khám</span>
+                  <button class="btn btn-outline btn-sm" type="button" data-go-screen="emr">Xem &amp; Ký HSBAĐT &rarr;</button>
+                </div>
+              </div>
+
+              <div class="patient-strip">
+                <div class="patient-strip-info">
+                  <div class="patient-avatar">NA</div>
+                  <div>
+                    <div class="patient-name-line">
+                      <strong id="encPatientName">Nguyễn Văn An</strong>
+                      <span class="patient-meta-pill">Nam • 64 tuổi</span>
+                      <span class="patient-meta-pill">Mã BN: BN-2026-0842</span>
+                      <span class="patient-meta-pill">BHYT: DN4010123456789</span>
+                    </div>
+                    <div class="patient-history-line">
+                      Tiền sử: <span id="encPatientHistory">Rung nhĩ mạn tính (đang dùng Warfarin 5mg/ngày), Tăng huyết áp độ 2</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Thẻ cảnh báo màu cam: Dị ứng Amoxicillin -->
+                <div class="allergy-banner-chip" id="encAllergyChip" role="alert">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                  <span id="encAllergyText">Dị ứng: Amoxicillin</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Tabs Navigation -->
+            <div class="tabs-bar" role="tablist" aria-label="Các phân mục khám bệnh">
+              <button class="tab-btn active" role="tab" aria-selected="true" data-tab="vitals" type="button">
+                1. Sinh hiệu &amp; Triệu chứng
+              </button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="labs" type="button">
+                2. Cận lâm sàng
+                <span class="tab-count">4</span>
+              </button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="icd" type="button">
+                3. Chẩn đoán ICD-10
+                <span class="tab-count" id="tabIcdCount">1</span>
+              </button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="rx" type="button">
+                4. Kê đơn thuốc
+                <span class="tab-count tab-count-danger" id="tabRxCount">2</span>
+              </button>
+            </div>
+
+            <!-- TAB 1: SINH HIỆU & TRIỆU CHỨNG (+ Tóm tắt nhanh ICD-10 & Đơn thuốc đang kê chuẩn màn 1440x900) -->
+            <div class="tab-panel active" id="tab-vitals">
+              <!-- Sinh hiệu ngang gọn -->
+              <div class="vitals-strip">
+                <div class="vital-box vital-warn">
+                  <span class="vital-label">Nhiệt độ</span>
+                  <div class="vital-val">38.6 <small>°C</small></div>
+                </div>
+                <div class="vital-box">
+                  <span class="vital-label">Huyết áp</span>
+                  <div class="vital-val">138/84 <small>mmHg</small></div>
+                </div>
+                <div class="vital-box">
+                  <span class="vital-label">Mạch</span>
+                  <div class="vital-val">94 <small>l/p</small></div>
+                </div>
+                <div class="vital-box vital-warn">
+                  <span class="vital-label">SpO₂</span>
+                  <div class="vital-val">94 <small>%</small></div>
+                </div>
+                <div class="vital-box">
+                  <span class="vital-label">Nhịp thở</span>
+                  <div class="vital-val">22 <small>l/p</small></div>
+                </div>
+              </div>
+
+              <!-- Form nhập triệu chứng -->
+              <div class="card compact-card">
+                <div class="card-header-sm">
+                  <h2 class="section-h2">Ghi nhận Triệu chứng &amp; Khám lâm sàng</h2>
+                  <span class="text-xs text-muted">Tự động phân tích gợi ý ICD-10 bằng AI</span>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="symptomChief">Triệu chứng cơ năng &amp; Bệnh sử</label>
+                    <textarea id="symptomChief" class="form-textarea" rows="2">Sốt cao 38.6°C liên tục 3 ngày, ho khạc đờm vàng đục, đau tức ngực phải khi hít sâu, khó thở nhẹ khi gắng sức.</textarea>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="symptomExam">Khám thực thể hô hấp &amp; tim mạch</label>
+                    <textarea id="symptomExam" class="form-textarea" rows="2">Bệnh nhân tỉnh, tiếp xúc tốt. Nghe phổi có ran ẩm, ran nổ đáy phổi phải. Tim nhịp không đều ~94 ck/p (rung nhĩ cũ).</textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ô chọn mã ICD-10 (Hiển thị đồng bộ ngay trên màn hình chính) -->
+              <div class="card compact-card">
+                <div class="card-header-sm">
+                  <h2 class="section-h2">Chẩn đoán ICD-10 (Đồng bộ với Trợ lý AI)</h2>
+                  <button class="btn-link" type="button" data-switch-tab="icd">Mở chi tiết tab Chẩn đoán &rarr;</button>
+                </div>
+                <div class="icd-selector-row">
+                  <select id="quickIcdSelect" class="form-select">
+                    <option value="">-- Chọn hoặc tìm mã bệnh ICD-10 --</option>
+                    <option value="J18.9|Viêm phổi, không đặc hiệu">J18.9 — Viêm phổi, không đặc hiệu</option>
+                    <option value="J20.9|Viêm phế quản cấp, không đặc hiệu">J20.9 — Viêm phế quản cấp, không đặc hiệu</option>
+                    <option value="J06.9|Nhiễm khuẩn đường hô hấp trên cấp">J06.9 — Nhiễm khuẩn đường hô hấp trên cấp</option>
+                    <option value="I48.9|Rung nhĩ và cuồng nhĩ, không đặc hiệu">I48.9 — Rung nhĩ và cuồng nhĩ, không đặc hiệu</option>
+                    <option value="I10|Bệnh tăng huyết áp vô căn (nguyên phát)">I10 — Bệnh tăng huyết áp vô căn</option>
+                  </select>
+                  <button class="btn btn-outline btn-sm" type="button" id="btnAddQuickIcd">+ Thêm mã ICD-10</button>
+                </div>
+                <div class="selected-icd-list" id="quickSelectedIcdList">
+                  <!-- Rendered by JS -->
+                </div>
+                <div class="ai-confirmed-banner hidden" id="recordAiConfirmedNote">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span id="recordAiConfirmedText">Bác sĩ đã xác nhận áp dụng gợi ý AI vào hồ sơ bệnh án #ENC-1005.</span>
+                </div>
+              </div>
+
+              <!-- Bảng danh sách thuốc đang kê (Coumadin 5mg, Aspirin 81mg) -->
+              <div class="card compact-card">
+                <div class="card-header-sm">
+                  <div class="rx-title-group">
+                    <h2 class="section-h2">Danh sách Thuốc đang kê đơn</h2>
+                    <span class="badge badge-danger" id="quickRxAlertBadge">1 tương tác mức độ CAO</span>
+                  </div>
+                  <button class="btn-link" type="button" data-switch-tab="rx">Quản lý đơn thuốc đầy đủ &rarr;</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table compact-table">
+                    <thead>
+                      <tr>
+                        <th>Tên thuốc &amp; Hoạt chất</th>
+                        <th>Hàm lượng</th>
+                        <th>Liều dùng &amp; Đường dùng</th>
+                        <th>Số ngày</th>
+                        <th>Cảnh báo an toàn</th>
+                      </tr>
+                    </thead>
+                    <tbody id="quickRxTableBody">
+                      <!-- Rendered by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: CẬN LÂM SÀNG -->
+            <div class="tab-panel" id="tab-labs">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Kết quả Xét nghiệm &amp; Chẩn đoán hình ảnh</h2>
+                    <p class="card-desc">Dữ liệu cận lâm sàng của đợt khám #ENC-1005 được AI sử dụng làm bằng chứng gợi ý chẩn đoán.</p>
+                  </div>
+                  <button class="btn btn-outline btn-sm" type="button" id="btnOrderMoreLab">+ Chỉ định thêm CLS</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Chỉ định CLS</th>
+                        <th>Kết quả</th>
+                        <th>Khoảng tham chiếu</th>
+                        <th>Đánh giá</th>
+                        <th>Thời gian trả</th>
+                      </tr>
+                    </thead>
+                    <tbody id="labsTableBody">
+                      <tr>
+                        <td><strong>Công thức máu — Bạch cầu (WBC)</strong></td>
+                        <td class="text-danger"><strong>14.2 G/L</strong></td>
+                        <td>4.0 – 10.0 G/L</td>
+                        <td><span class="badge badge-danger">Tăng cao</span></td>
+                        <td>03/12/2026 09:42</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Định lượng CRP (C-Reactive Protein)</strong></td>
+                        <td class="text-danger"><strong>68.4 mg/L</strong></td>
+                        <td>&lt; 5.0 mg/L</td>
+                        <td><span class="badge badge-danger">Viêm cấp</span></td>
+                        <td>03/12/2026 09:45</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Đông máu cơ bản — Chỉ số INR</strong></td>
+                        <td class="text-warning"><strong>2.8</strong></td>
+                        <td>2.0 – 3.0 (điều trị Warfarin)</td>
+                        <td><span class="badge badge-warning">Cận trên</span></td>
+                        <td>03/12/2026 09:45</td>
+                      </tr>
+                      <tr>
+                        <td><strong>X-Quang ngực thẳng (KTS)</strong></td>
+                        <td><strong>Đám mờ không đồng nhất đáy phổi phải</strong></td>
+                        <td>Nhu mô phổi sáng đều</td>
+                        <td><span class="badge badge-danger">Bất thường</span></td>
+                        <td>03/12/2026 09:50</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: CHẨN ĐOÁN ICD-10 -->
+            <div class="tab-panel" id="tab-icd">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Quản lý Chẩn đoán ICD-10 — Đợt khám #ENC-1005</h2>
+                    <p class="card-desc">Bác sĩ có thể chọn thủ công hoặc bấm "Áp dụng" trực tiếp từ thẻ AI Gợi ý ICD-10 bên phải.</p>
+                  </div>
+                </div>
+                <div class="icd-selector-row">
+                  <select id="fullIcdSelect" class="form-select">
+                    <option value="">-- Chọn mã ICD-10 bổ sung --</option>
+                    <option value="J18.9|Viêm phổi, không đặc hiệu">J18.9 — Viêm phổi, không đặc hiệu</option>
+                    <option value="J20.9|Viêm phế quản cấp, không đặc hiệu">J20.9 — Viêm phế quản cấp, không đặc hiệu</option>
+                    <option value="J06.9|Nhiễm khuẩn đường hô hấp trên cấp">J06.9 — Nhiễm khuẩn đường hô hấp trên cấp</option>
+                    <option value="I48.9|Rung nhĩ và cuồng nhĩ, không đặc hiệu">I48.9 — Rung nhĩ và cuồng nhĩ, không đặc hiệu</option>
+                    <option value="I10|Bệnh tăng huyết áp vô căn (nguyên phát)">I10 — Bệnh tăng huyết áp vô căn</option>
+                  </select>
+                  <button class="btn btn-primary btn-sm" type="button" id="btnAddFullIcd">+ Thêm chẩn đoán</button>
+                </div>
+                <div class="selected-icd-list mt-12" id="fullSelectedIcdList">
+                  <!-- Rendered by JS -->
+                </div>
+                <div class="form-group mt-16">
+                  <label class="form-label" for="clinicalConclusion">Biện luận &amp; Kế hoạch điều trị của bác sĩ</label>
+                  <textarea id="clinicalConclusion" class="form-textarea" rows="3">Bệnh nhân nam 64 tuổi, sốt cao, ho đờm vàng, ran ẩm đáy phổi phải, WBC 14.2 G/L, CRP 68.4 mg/L, X-Quang mờ đáy phổi phải. Hướng tới viêm phổi cộng đồng. Cần tránh nhóm Penicillin/Amoxicillin do tiền sử dị ứng nặng và rà soát lại chỉ định dùng Aspirin cùng Coumadin.</textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 4: KÊ ĐƠN THUỐC -->
+            <div class="tab-panel" id="tab-rx">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Kê đơn thuốc &amp; Kiểm tra An toàn Dược lâm sàng</h2>
+                    <p class="card-desc">Hệ thống tự động kiểm tra tương tác thuốc và đối chiếu tiền sử dị ứng (Amoxicillin).</p>
+                  </div>
+                </div>
+
+                <div class="rx-add-bar">
+                  <select id="rxAddSelect" class="form-select">
+                    <option value="">-- Thêm thuốc vào đơn (thử chọn Amoxicillin để kiểm tra chặn dị ứng) --</option>
+                    <option value="Azithromycin 500mg|Azithromycin|1 viên/ngày (uống trước ăn 1h)|5 ngày">Azithromycin 500mg (Kháng sinh nhóm Macrolid — An toàn với dị ứng Amoxicillin)</option>
+                    <option value="Paracetamol 500mg|Paracetamol|1 viên khi sốt &gt; 38.5°C (tối đa 4v/ngày)|5 ngày">Paracetamol 500mg (Hạ sốt, giảm đau)</option>
+                    <option value="Amoxicillin 500mg|Amoxicillin|1 viên x 3 lần/ngày|7 ngày">Amoxicillin 500mg (Thử nghiệm cảnh báo dị ứng!)</option>
+                    <option value="Aspirin 81mg|Acid acetylsalicylic|1 viên/ngày (uống sáng sau ăn)|30 ngày">Aspirin 81mg (Chống kết tập tiểu cầu)</option>
+                  </select>
+                  <button class="btn btn-primary btn-sm" type="button" id="btnAddRx">+ Thêm thuốc</button>
+                </div>
+
+                <div class="table-wrap mt-12">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Tên thuốc</th>
+                        <th>Hoạt chất</th>
+                        <th>Liều dùng</th>
+                        <th>Thời gian</th>
+                        <th>Kiểm tra AI</th>
+                        <th class="text-right">Thao tác</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fullRxTableBody">
+                      <!-- Rendered by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT 30%: KHUNG TRỢ LÝ AI (#F0FDFA, viền #0F766E) -->
+          <aside class="ai-panel" aria-label="Khung Trợ lý AI Lâm sàng">
+            <div class="ai-panel-header">
+              <div class="ai-title-wrap">
+                <div class="ai-spark-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="ai-panel-title">Trợ lý AI Lâm sàng</h2>
+                  <div class="ai-panel-sub">Ẩn danh hóa: <code>PID-8492A</code></div>
+                </div>
+              </div>
+              <span class="ai-live-badge">v2.4</span>
+            </div>
+
+            <!-- Banner cảnh báo nền vàng trên cùng -->
+            <div class="ai-disclaimer-banner" role="note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span>Nội dung gợi ý từ AI — Cần bác sĩ kiểm chứng</span>
+            </div>
+
+            <div class="ai-panel-body">
+              <!-- THẺ 1: AI Gợi ý ICD-10 (Top 3) -->
+              <div class="ai-card">
+                <div class="ai-card-head">
+                  <span class="ai-card-tag">AI Gợi ý ICD-10 (Top 3)</span>
+                  <span class="ai-confidence-hint">Dựa trên triệu chứng &amp; CLS</span>
+                </div>
+                <div class="icd-suggest-list" id="aiIcdSuggestList">
+                  <!-- Rendered by JS: J18.9 91%, J20.9 74%, J06.9 52% -->
+                </div>
+              </div>
+
+              <!-- THẺ 2: AI Cảnh báo an toàn thuốc (viền đỏ #DC2626) -->
+              <div class="ai-card ai-drug-alert-card" id="aiDrugAlertCard" role="alert">
+                <div class="drug-alert-top">
+                  <span class="drug-alert-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                      <line x1="12" y1="9" x2="12" y2="13" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    AI Cảnh báo an toàn thuốc
+                  </span>
+                </div>
+                <h3 class="drug-alert-headline" id="drugAlertHeadline">
+                  CẢNH BÁO CAO: Tương tác Warfarin + Aspirin — Tăng nguy cơ xuất huyết nghiêm trọng
+                </h3>
+                <p class="drug-alert-body" id="drugAlertBody">
+                  <strong>Coumadin 5mg (Warfarin)</strong> dùng đồng thời với <strong>Aspirin 81mg</strong> làm tăng nguy cơ xuất huyết tiêu hóa và nội sọ (INR hiện tại: 2.8). Khuyến nghị rà soát ngừng Aspirin hoặc theo dõi sát INR.
+                </p>
+                <div class="drug-alert-allergy-note">
+                  Bộ lọc dị ứng đang bật: <strong>Chặn nhóm Amoxicillin / Beta-lactam</strong>.
+                </div>
+              </div>
+
+              <!-- Trạng thái quyết định của bác sĩ -->
+              <div class="ai-decision-status hidden" id="aiDecisionStatusBox"></div>
+            </div>
+
+            <!-- 2 nút hành động dưới cùng -->
+            <div class="ai-panel-footer">
+              <button class="btn btn-confirm" type="button" id="btnAiConfirm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                Xác nhận áp dụng
+              </button>
+              <button class="btn btn-reject" type="button" id="btnAiReject">
+                Từ chối
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 5: CHI TIẾT & KÝ SỐ HSBAĐT ==================== -->
+      <section class="screen" id="screen-emr" aria-labelledby="emrTitle">
+        <div class="screen-scroll">
+          <div class="screen-header">
+            <div>
+              <h1 class="screen-title" id="emrTitle">Chi tiết &amp; Ký số Hồ sơ Bệnh án Điện tử (HSBAĐT)</h1>
+              <p class="screen-subtitle">Mã hồ sơ: <strong>HSBA-2026-1005</strong> • Đợt khám #ENC-1005 • Chuẩn lưu trữ XML/PDF ký số</p>
+            </div>
+            <div class="header-actions">
+              <span class="badge badge-warning" id="emrLockStatusBadge">Trạng thái: Chờ ký số</span>
+            </div>
+          </div>
+
+          <!-- Action toolbar with 3 required buttons -->
+          <div class="emr-toolbar">
+            <button class="btn btn-teal" type="button" id="btnAiCheckComplete">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              AI Kiểm tra đầy đủ
+            </button>
+            <button class="btn btn-teal-outline" type="button" id="btnAiSummarizeEmr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              AI Tóm tắt bệnh án
+            </button>
+            <button class="btn btn-confirm" type="button" id="btnOpenSignModal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Ký số thử nghiệm &amp; Khóa hồ sơ
+            </button>
+          </div>
+
+          <div class="emr-layout-grid">
+            <!-- Hồ sơ bệnh án điện tử chi tiết -->
+            <div class="card emr-document">
+              <div class="emr-doc-header">
+                <div>
+                  <div class="emr-doc-org">SỞ Y TẾ TP. HÀ NỘI • BỆNH VIỆN ĐA KHOA QUỐC TẾ MEDAI</div>
+                  <h2 class="emr-doc-title">BỆNH ÁN KHÁM BỆNH NGOẠI TRÚ ĐIỆN TỬ</h2>
+                </div>
+                <div class="emr-doc-code">
+                  <div>Số lưu trữ: <strong>HSBA-2026-1005</strong></div>
+                  <div>Mã BN: <strong>BN-2026-0842</strong></div>
+                </div>
+              </div>
+
+              <div class="emr-section">
+                <h3>I. Hành chính &amp; Cảnh báo an toàn</h3>
+                <div class="emr-kv-grid">
+                  <div><span>Họ và tên:</span> <strong id="emrPatientName">Nguyễn Văn An</strong></div>
+                  <div><span>Giới / Tuổi:</span> <strong>Nam • 64 tuổi (15/04/1962)</strong></div>
+                  <div><span>Số CCCD:</span> <strong>001062018492</strong></div>
+                  <div><span>Số thẻ BHYT:</span> <strong>DN4010123456789</strong></div>
+                </div>
+                <div class="emr-allergy-line">
+                  <strong>Tiền sử dị ứng:</strong> <span id="emrAllergyValue">Amoxicillin (Nặng — Phát ban toàn thân, khó thở)</span>
+                </div>
+              </div>
+
+              <div class="emr-section">
+                <h3>II. Sinh hiệu &amp; Diễn biến lâm sàng</h3>
+                <p><strong>Sinh hiệu:</strong> Nhiệt độ 38.6°C • Huyết áp 138/84 mmHg • Mạch 94 l/p • SpO₂ 94% • Nhịp thở 22 l/p.</p>
+                <p id="emrSymptomsText"><strong>Triệu chứng &amp; Khám:</strong> Sốt cao 38.6°C liên tục 3 ngày, ho khạc đờm vàng đục, đau tức ngực phải, nghe phổi có ran ẩm, ran nổ đáy phổi phải.</p>
+                <p><strong>Cận lâm sàng nổi bật:</strong> WBC 14.2 G/L (Tăng), CRP 68.4 mg/L (Tăng), INR 2.8, X-Quang ngực thẳng có đám mờ không đồng nhất đáy phổi phải.</p>
+              </div>
+
+              <div class="emr-section">
+                <h3>III. Chẩn đoán xác định (ICD-10) &amp; Đơn thuốc</h3>
+                <div class="emr-icd-summary" id="emrIcdSummary">
+                  <!-- Synced by JS -->
+                </div>
+                <div class="emr-rx-summary mt-8" id="emrRxSummary">
+                  <!-- Synced by JS -->
+                </div>
+              </div>
+
+              <!-- Dấu ký số sau khi ký -->
+              <div class="digital-signature-stamp hidden" id="emrSignatureStamp">
+                <div class="stamp-badge">ĐÃ KÝ SỐ &amp; KHÓA HỒ SƠ</div>
+                <div class="stamp-details">
+                  <div><strong>Người ký:</strong> BS. CKII Trần Minh Quang (Chứng thư số VNPT-CA Thử nghiệm)</div>
+                  <div><strong>Thời gian ký:</strong> <span id="stampTime"></span></div>
+                  <div><strong>Mã băm toàn vẹn (SHA-256):</strong> <code id="stampHash"></code></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cột kết quả AI kiểm tra & AI tóm tắt -->
+            <div class="emr-ai-side">
+              <div class="card ai-side-card" id="emrCompletenessBox">
+                <div class="card-header-sm">
+                  <h3 class="section-h2 text-teal">Kết quả AI Kiểm tra đầy đủ</h3>
+                  <span class="badge badge-teal">Chuẩn Bộ Y tế</span>
+                </div>
+                <p class="text-sm text-muted" id="emrCompletenessPlaceholder">
+                  Bấm nút <strong>"AI Kiểm tra đầy đủ"</strong> phía trên để quét tự động các trường bắt buộc, mã ICD-10 và cảnh báo an toàn trước khi ký số.
+                </p>
+                <ul class="checklist hidden" id="emrCompletenessList"></ul>
+              </div>
+
+              <div class="card ai-side-card" id="emrSummaryBox">
+                <div class="card-header-sm">
+                  <h3 class="section-h2 text-teal">AI Tóm tắt bệnh án</h3>
+                  <span class="badge badge-warning">Cần bác sĩ kiểm chứng</span>
+                </div>
+                <p class="text-sm text-muted" id="emrSummaryPlaceholder">
+                  Bấm nút <strong>"AI Tóm tắt bệnh án"</strong> để tạo bản tóm tắt lâm sàng ngắn gọn phục vụ bàn giao ca trực hoặc giấy ra viện.
+                </p>
+                <div class="ai-summary-output hidden" id="emrSummaryOutput"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 6: QUẢN TRỊ & NHẬT KÝ ==================== -->
+      <section class="screen" id="screen-admin" aria-labelledby="adminTitle">
+        <div class="screen-scroll">
+          <div class="screen-header">
+            <div>
+              <h1 class="screen-title" id="adminTitle">Quản trị Hệ thống, Nhật ký Kiểm toán &amp; Sao lưu CSDL</h1>
+              <p class="screen-subtitle">Theo dõi nhật ký truy cập (NhatKyTruyCap), nhật ký quyết định AI ẩn danh (NhatKyAI) và quản lý Backup/Restore.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-primary" type="button" id="btnBackupDb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Backup CSDL ngay
+              </button>
+              <button class="btn btn-outline" type="button" id="btnRestoreDb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                Restore CSDL
+              </button>
+            </div>
+          </div>
+
+          <!-- Trạng thái sao lưu CSDL -->
+          <div class="card backup-banner-card">
+            <div class="backup-info">
+              <div class="backup-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <div>
+                <div class="backup-title">Trạng thái Cơ sở dữ liệu HIS (PostgreSQL + Mã hóa AES-256)</div>
+                <div class="backup-meta" id="backupStatusText">Bản sao lưu gần nhất: <strong>his_backup_20261203_0200.sql.enc</strong> (03/12/2026 02:00:00 • 2.42 GB • Kiểm tra toàn vẹn SHA-256: Đạt)</div>
+              </div>
+            </div>
+            <div class="backup-progress hidden" id="backupProgressWrap">
+              <div class="progress-bar"><div class="progress-fill" id="backupProgressFill"></div></div>
+              <span class="text-xs text-muted" id="backupProgressLabel">Đang xử lý...</span>
+            </div>
+          </div>
+
+          <!-- Bảng 1: NhatKyAI (có cột Pseudo-ID và quyết định bác sĩ) -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Bảng NhatKyAI — Kiểm toán Gợi ý AI &amp; Quyết định Bác sĩ</h2>
+                <p class="card-desc">Dữ liệu gửi tới AI chỉ sử dụng mã <strong>Pseudo-ID</strong> đã khử định danh. Mọi thao tác Xác nhận / Từ chối ở màn Khám bệnh được ghi nhận trực tiếp tại đây.</p>
+              </div>
+              <span class="badge badge-teal">Pseudo-ID Privacy</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Thời gian</th>
+                    <th>Pseudo-ID</th>
+                    <th>Tác vụ AI</th>
+                    <th>Nội dung gợi ý AI</th>
+                    <th>Bác sĩ phụ trách</th>
+                    <th>Quyết định bác sĩ</th>
+                  </tr>
+                </thead>
+                <tbody id="aiLogTableBody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bảng 2: NhatKyTruyCap -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Bảng NhatKyTruyCap — Nhật ký Truy cập &amp; Bảo mật RBAC</h2>
+                <p class="card-desc">Ghi vết toàn bộ lượt đăng nhập, xem/sửa HSBAĐT, ký số và sao lưu hệ thống.</p>
+              </div>
+              <input id="accessLogSearch" class="form-input form-input-sm" type="text" placeholder="Lọc theo tài khoản, hành động..." />
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Thời gian</th>
+                    <th>Tài khoản &amp; Vai trò</th>
+                    <th>Hành động</th>
+                    <th>Đối tượng</th>
+                    <th>Địa chỉ IP</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="accessLogTableBody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KÝ SỐ THỬ NGHIỆM ==================== -->
+  <div class="modal-backdrop hidden" id="signModal" role="dialog" aria-modal="true" aria-labelledby="signModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="signModalTitle">Ký số thử nghiệm &amp; Khóa HSBAĐT</h3>
+        <button class="modal-close" type="button" data-close-modal="signModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-sm">Bạn chuẩn bị thực hiện ký số điện tử cho hồ sơ <strong>HSBA-2026-1005</strong> (BN Nguyễn Văn An). Sau khi ký, hồ sơ sẽ bị khóa chỉnh sửa để đảm bảo tính toàn vẹn pháp lý.</p>
+        <div class="cert-card">
+          <div><span>Chứng thư số:</span> <strong>VNPT-CA Clinical Test Certificate</strong></div>
+          <div><span>Chủ thể ký:</span> <strong>BS. CKII Trần Minh Quang</strong></div>
+          <div><span>Số hiệu chứng thư:</span> <code>5401-992A-77C0-2026</code></div>
+          <div><span>Thuật toán băm:</span> <code>SHA-256 with RSA-2048</code></div>
+        </div>
+        <div class="form-group mt-12">
+          <label class="form-label" for="signPinInput">Mã PIN USB Token / SmartCA (mô phỏng)</label>
+          <input id="signPinInput" class="form-input" type="password" value="123456" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" type="button" data-close-modal="signModal">Hủy</button>
+        <button class="btn btn-confirm" type="button" id="btnConfirmDigitalSign">Xác nhận Ký số &amp; Khóa hồ sơ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL RESTORE CSDL ==================== -->
+  <div class="modal-backdrop hidden" id="restoreModal" role="dialog" aria-modal="true" aria-labelledby="restoreModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="restoreModalTitle">Phục hồi Cơ sở dữ liệu (Restore)</h3>
+        <button class="modal-close" type="button" data-close-modal="restoreModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-sm">Chọn bản sao lưu đã xác thực SHA-256 để phục hồi dữ liệu hệ thống (mô phỏng an toàn):</p>
+        <div class="form-group mt-12">
+          <label class="form-label" for="restoreSnapshotSelect">Danh sách bản sao lưu khả dụng</label>
+          <select id="restoreSnapshotSelect" class="form-select">
+            <option value="his_backup_20261203_0200.sql.enc">his_backup_20261203_0200.sql.enc (03/12/2026 02:00 • 2.42 GB)</option>
+            <option value="his_backup_20261202_0200.sql.enc">his_backup_20261202_0200.sql.enc (02/12/2026 02:00 • 2.39 GB)</option>
+            <option value="his_backup_20261201_0200.sql.enc">his_backup_20261201_0200.sql.enc (01/12/2026 02:00 • 2.35 GB)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" type="button" data-close-modal="restoreModal">Hủy</button>
+        <button class="btn btn-primary" type="button" id="btnConfirmRestore">Tiến hành Phục hồi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
