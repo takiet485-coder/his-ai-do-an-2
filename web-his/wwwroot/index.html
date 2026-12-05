@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI HIS — Hệ thống Quản lý Hồ sơ Bệnh án Điện tử tích hợp AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- ==================== SIDEBAR (DEEP ROYAL NAVY) ==================== -->
+    <aside class="sidebar" aria-label="Thanh điều hướng chính">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="9.5" y="3" width="9" height="22" rx="3" fill="currentColor" opacity="0.28"/>
+            <rect x="3" y="9.5" width="22" height="9" rx="3" fill="currentColor" opacity="0.28"/>
+            <path d="M5 14h4l2.2-5 3.6 10 2.2-5h6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">MedAI <span>HIS</span></div>
+          <div class="brand-sub">Hệ thống y tế thông minh</div>
+        </div>
+      </div>
+
+      <div class="sidebar-nav-groups">
+        <div class="sidebar-section-label">Lâm sàng</div>
+        <nav class="sidebar-nav" aria-label="Nghiệp vụ lâm sàng">
+          <button class="nav-item" data-screen="dashboard" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+              </svg>
+            </span>
+            <span class="nav-label">Tổng quan</span>
+          </button>
+
+          <button class="nav-item" data-screen="reception" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <line x1="19" y1="8" x2="19" y2="14" />
+                <line x1="22" y1="11" x2="16" y2="11" />
+              </svg>
+            </span>
+            <span class="nav-label">Tiếp đón &amp; Bệnh nhân</span>
+          </button>
+
+          <button class="nav-item active" data-screen="encounter" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+                <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+                <circle cx="20" cy="10" r="2" />
+              </svg>
+            </span>
+            <span class="nav-label">Khám bệnh &amp; Kê đơn</span>
+            <span class="nav-dot" title="Đợt khám đang mở"></span>
+          </button>
+
+          <button class="nav-item" data-screen="emr" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="m9 15 2 2 4-4" />
+              </svg>
+            </span>
+            <span class="nav-label">HSBAĐT &amp; Ký số</span>
+            <span class="nav-badge" id="sidebarEmrBadge">Chờ ký</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-section-label">Hệ thống</div>
+        <nav class="sidebar-nav" aria-label="Hệ thống">
+          <button class="nav-item" data-screen="login" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </span>
+            <span class="nav-label">Phân quyền (3 vai trò)</span>
+          </button>
+
+          <button class="nav-item" data-screen="admin" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <span class="nav-label">Nhật ký AI</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-ai-status">
+          <div class="ai-shield-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="ai-status-copy">
+            <div class="ai-status-title">Trợ lý AI Lâm sàng</div>
+            <div class="ai-status-sub" id="sidebarSqlSub">SQL Server • Đang kết nối...</div>
+          </div>
+        </div>
+
+        <button class="sidebar-user" id="sidebarUserCard" type="button" data-go-screen="login" title="Đổi vai trò làm việc">
+          <div class="user-avatar" id="sidebarUserAvatar">TK</div>
+          <div class="user-meta">
+            <div class="user-name" id="sidebarUserName">BS. Tạ Anh Kiệt</div>
+            <div class="user-role" id="sidebarUserRole">Bác sĩ khám bệnh</div>
+          </div>
+          <svg class="user-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <div class="main-wrapper">
+      <!-- Floating Top Utility Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="btnToggleSidebar" type="button" title="Thu gọn / Mở rộng menu" aria-label="Chuyển đổi menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="hospital-tag">BV Đa khoa Quốc tế MedAI</span>
+            <svg class="breadcrumb-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+            <span class="topbar-breadcrumb" id="topbarBreadcrumb">Khám bệnh &amp; Kê đơn</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="topbar-chip" id="sqlStatusChip" type="button" title="Bấm để đồng bộ lại dữ liệu từ SQL Server">
+            <span class="dot-live" id="sqlStatusDot"></span>
+            <span id="sqlStatusText">SQL: Đang kết nối...</span>
+          </button>
+          <button class="topbar-chip role-chip" id="topbarRoleChip" type="button" data-go-screen="login" title="Đổi vai trò">
+            <span id="topbarRoleLabel">Vai trò: Bác sĩ khám bệnh</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <button class="icon-btn notif-btn" id="btnRefreshSql" type="button" title="Tải lại dữ liệu mới nhất từ SQL Server">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+          </button>
+          <button class="icon-btn" type="button" title="Tài khoản &amp; Phân quyền" data-go-screen="login">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================== SCREEN 1: KHÁM BỆNH & KÊ ĐƠN (LIVE SQL SERVER) ==================== -->
+      <section class="screen active" id="screen-encounter" aria-labelledby="encounterTitle">
+        <div class="encounter-layout">
+          <!-- LEFT COLUMN: KHU VỰC KHÁM BỆNH -->
+          <div class="encounter-main">
+            <!-- Header Card: Thông tin đợt khám + Bệnh nhân + Cảnh báo dị ứng -->
+            <div class="glass-card encounter-header-card">
+              <div class="encounter-title-row">
+                <div>
+                  <div class="encounter-eyebrow">
+                    <span class="code-pill" id="encCodePill">#DK-0001</span>
+                    <span id="encMetaLine">Ngoại trú • Phòng 204</span>
+                    <select id="encSwitchSelect" class="form-select" style="width:auto;padding:3px 10px;font-size:12px;border-radius:8px;" title="Chuyển nhanh đợt khám trong SQL Server"></select>
+                  </div>
+                  <h1 class="encounter-title" id="encounterTitle">Khám bệnh &amp; Kê đơn thuốc</h1>
+                </div>
+                <div class="encounter-header-actions">
+                  <span class="status-mint-pill" id="encounterStatusBadge">
+                    <span class="dot-emerald"></span>
+                    <span>Đang khám</span>
+                  </span>
+                  <button class="btn btn-soft-outline btn-sm" type="button" data-go-screen="emr">
+                    <span>Xem &amp; Ký HSBAĐT</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="patient-strip">
+                <div class="patient-strip-info">
+                  <div class="patient-avatar-circle" id="encPatientAvatar" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <circle cx="12" cy="8.5" r="4"/>
+                      <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+                    </svg>
+                  </div>
+                  <div class="patient-identity">
+                    <div class="patient-name-line">
+                      <strong id="encPatientName">Đang tải từ SQL...</strong>
+                      <span class="patient-meta-inline" id="encPatientMeta">—</span>
+                    </div>
+                    <div class="patient-history-line">
+                      <span class="history-tag">Tiền sử:</span>
+                      <span id="encPatientHistory">Chưa ghi nhận</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Thẻ cảnh báo dị ứng cam ấm (từ DiUngBenhNhan SQL) -->
+                <div class="allergy-banner-chip hidden" id="encAllergyChip" role="alert">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.6 1.8 20.3A1.5 1.5 0 0 0 3.1 22.5h17.8a1.5 1.5 0 0 0 1.3-2.2L12 2.6Zm0 6.4c.55 0 1 .45 1 1v4.2a1 1 0 1 1-2 0V10c0-.55.45-1 1-1Zm0 8.8a1.15 1.15 0 1 1 0-2.3 1.15 1.15 0 0 1 0 2.3Z"/>
+                  </svg>
+                  <span id="encAllergyText">Dị ứng: Không</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Tabs Segmented Pill Navigation -->
+            <div class="tabs-bar" role="tablist" aria-label="Các phân mục khám bệnh">
+              <button class="tab-btn active" role="tab" aria-selected="true" data-tab="vitals" type="button">
+                <span class="tab-step">1</span>
+                <span>Lâm sàng &amp; Tóm tắt</span>
+              </button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="labs" type="button">
+                <span class="tab-step">2</span>
+                <span>Cận lâm sàng</span>
+              </button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="icd" type="button">
+                <span class="tab-step">3</span>
+                <span>Chẩn đoán ICD-10</span>
+              </button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="rx" type="button">
+                <span class="tab-step">4</span>
+                <span>Kê đơn thuốc</span>
+                <span class="tab-count-red" id="tabRxCount">0</span>
+              </button>
+            </div>
+
+            <!-- TAB 1: LÂM SÀNG & TÓM TẮT -->
+            <div class="tab-panel active" id="tab-vitals">
+              <!-- 5 Pastel Vital Signs Cards (chỉnh sửa trực tiếp & lưu SinhHieuJson SQL) -->
+              <div class="vitals-strip">
+                <div class="vital-card vital-temp">
+                  <div class="vital-head">
+                    <span class="vital-icon-badge icon-temp">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </span>
+                    <span class="vital-label">Nhiệt độ</span>
+                  </div>
+                  <div class="vital-val text-temp"><input id="vitalTemp" class="vital-inline-input text-temp" type="text" value="36.8" aria-label="Nhiệt độ" /> <small>°C</small></div>
+                </div>
+
+                <div class="vital-card vital-bp">
+                  <div class="vital-head">
+                    <span class="vital-icon-badge icon-bp">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                    </span>
+                    <span class="vital-label">Huyết áp</span>
+                  </div>
+                  <div class="vital-val"><input id="vitalBp" class="vital-inline-input vital-bp-input" type="text" value="120/80" aria-label="Huyết áp" /> <small>mmHg</small></div>
+                </div>
+
+                <div class="vital-card vital-hr">
+                  <div class="vital-head">
+                    <span class="vital-icon-badge icon-hr">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </span>
+                    <span class="vital-label">Mạch</span>
+                  </div>
+                  <div class="vital-val"><input id="vitalHr" class="vital-inline-input" type="text" value="80" aria-label="Mạch" /> <small>lần/p</small></div>
+                </div>
+
+                <div class="vital-card vital-spo2">
+                  <div class="vital-head">
+                    <span class="vital-icon-badge icon-spo2">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C12 2.5 5 10.1 5 14.5a7 7 0 0 0 14 0C19 10.1 12 2.5 12 2.5Zm0 15.5a3.5 3.5 0 0 1-3.5-3.5c0-.45.36-.8.8-.8s.8.35.8.8a1.9 1.9 0 0 0 1.9 1.9c.45 0 .8.36.8.8s-.35.8-.8.8Z"/></svg>
+                    </span>
+                    <span class="vital-label">SpO₂</span>
+                  </div>
+                  <div class="vital-val"><input id="vitalSpo2" class="vital-inline-input" type="text" value="98" aria-label="SpO2" /> <small>%</small></div>
+                </div>
+
+                <div class="vital-card vital-rr">
+                  <div class="vital-head">
+                    <span class="vital-icon-badge icon-rr">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M12 8c-3-1-7 2-7 8 0 2.2 1.2 3.5 3 3.5 1.8 0 4-1.5 4-4.5"/><path d="M12 8c3-1 7 2 7 8 0 2.2-1.2 3.5-3 3.5-1.8 0-4-1.5-4-4.5"/></svg>
+                    </span>
+                    <span class="vital-label">Nhịp thở</span>
+                  </div>
+                  <div class="vital-val"><input id="vitalRr" class="vital-inline-input" type="text" value="20" aria-label="Nhịp thở" /> <small>lần/p</small></div>
+                </div>
+              </div>
+
+              <!-- Ghi nhận Triệu chứng & Khám thực thể -->
+              <div class="glass-card section-card">
+                <div class="section-head">
+                  <div class="section-title-group">
+                    <span class="section-icon-blue">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                    </span>
+                    <h2 class="section-h2">Ghi nhận Triệu chứng &amp; Diễn tiến (SQL)</h2>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="ai-sync-pill">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9Z"/></svg>
+                      Đồng bộ AI
+                    </span>
+                    <button class="btn btn-royal btn-sm" type="button" id="btnSaveClinicalNotes">Lưu lâm sàng</button>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="soft-input-box">
+                    <label class="soft-box-label" for="symptomChief">Triệu chứng cơ năng &amp; Bệnh sử</label>
+                    <textarea id="symptomChief" class="soft-textarea" rows="3" placeholder="Nhập triệu chứng lâm sàng..."></textarea>
+                  </div>
+                  <div class="soft-input-box">
+                    <label class="soft-box-label" for="symptomExam">Diễn tiến &amp; Khám thực thể</label>
+                    <textarea id="symptomExam" class="soft-textarea" rows="3" placeholder="Nhập diễn tiến bệnh & khám thực thể..."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chẩn đoán ICD-10 hiện tại (đọc/ghi bảng ChanDoan SQL) -->
+              <div class="glass-card section-card">
+                <div class="section-head">
+                  <div class="section-title-group">
+                    <span class="section-icon-blue">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>
+                    </span>
+                    <h2 class="section-h2">Chẩn đoán ICD-10 hiện tại</h2>
+                  </div>
+                  <button class="btn-link" type="button" data-switch-tab="icd">Chi tiết chẩn đoán &rarr;</button>
+                </div>
+
+                <div class="icd-selector-row">
+                  <select id="quickIcdSelect" class="form-select">
+                    <option value="">-- Chọn mã bệnh từ DanhMucICD10 --</option>
+                  </select>
+                  <button class="btn btn-soft-outline btn-sm" type="button" id="btnAddQuickIcd">+ Thêm mã</button>
+                </div>
+
+                <div class="selected-icd-list" id="quickSelectedIcdList"></div>
+
+                <div class="ai-confirmed-banner hidden" id="recordAiConfirmedNote">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span id="recordAiConfirmedText">Đã lưu quyết định AI vào bảng NhatKyAI.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: CẬN LÂM SÀNG (đọc/ghi ChiDinhCLS SQL) -->
+            <div class="tab-panel" id="tab-labs">
+              <div class="glass-card section-card">
+                <div class="section-head">
+                  <div>
+                    <h2 class="section-h2">Kết quả Xét nghiệm &amp; CĐHA (<code>ChiDinhCLS</code>)</h2>
+                    <p class="card-desc">Dữ liệu cận lâm sàng trong SQL Server — tự động gửi sang FastAPI AI khi phân tích ICD-10.</p>
+                  </div>
+                </div>
+                <div class="rx-add-bar" style="flex-wrap:wrap;margin-bottom:12px;">
+                  <input id="clsNameInput" class="form-input" style="flex:1.4;min-width:180px;" type="text" placeholder="Tên xét nghiệm (VD: Đường huyết đói, ECG...)" />
+                  <input id="clsResultInput" class="form-input" style="flex:1.6;min-width:200px;" type="text" placeholder="Kết quả (VD: 9.4 mmol/L, HbA1c 8.1%)" />
+                  <select id="clsStatusInput" class="form-select" style="width:140px;">
+                    <option value="Tăng cao">Tăng cao</option>
+                    <option value="Bất thường">Bất thường</option>
+                    <option value="Bình thường">Bình thường</option>
+                  </select>
+                  <button class="btn btn-primary btn-sm" type="button" id="btnAddCls">+ Thêm CLS</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Tên xét nghiệm / CĐHA</th>
+                        <th>Kết quả</th>
+                        <th>Đánh giá</th>
+                      </tr>
+                    </thead>
+                    <tbody id="labsTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: CHẨN ĐOÁN ICD-10 -->
+            <div class="tab-panel" id="tab-icd">
+              <div class="glass-card section-card">
+                <div class="section-head">
+                  <div>
+                    <h2 class="section-h2">Quản lý Chẩn đoán ICD-10 (<code>ChanDoan</code>)</h2>
+                    <p class="card-desc">Chọn mã từ bảng <code>DanhMucICD10</code> hoặc bấm "Áp dụng" ở khung Trợ lý AI.</p>
+                  </div>
+                </div>
+                <div class="icd-selector-row">
+                  <select id="fullIcdSelect" class="form-select">
+                    <option value="">-- Chọn mã ICD-10 bổ sung --</option>
+                  </select>
+                  <button class="btn btn-primary btn-sm" type="button" id="btnAddFullIcd">+ Thêm chẩn đoán</button>
+                </div>
+                <div class="selected-icd-list mt-12" id="fullSelectedIcdList"></div>
+              </div>
+            </div>
+
+            <!-- TAB 4: KÊ ĐƠN THUỐC (đọc/ghi DonThuoc + ChiTietDonThuoc + kiểm tra DiUngBenhNhan & TuongTacThuoc) -->
+            <div class="tab-panel" id="tab-rx">
+              <div class="glass-card section-card">
+                <div class="section-head">
+                  <div>
+                    <h2 class="section-h2">Kê đơn thuốc &amp; Kiểm tra an toàn SQL</h2>
+                    <p class="card-desc">Đối chiếu trực tiếp bảng <code>DiUngBenhNhan</code> và <code>TuongTacThuoc</code> trên SQL Server.</p>
+                  </div>
+                  <span class="badge badge-success" id="rxAlertBadge">Đơn thuốc an toàn</span>
+                </div>
+
+                <div class="rx-add-bar" style="flex-wrap:wrap;">
+                  <select id="rxAddSelect" class="form-select" style="flex:2;min-width:220px;">
+                    <option value="">-- Chọn thuốc từ DanhMucThuoc --</option>
+                  </select>
+                  <input id="rxDoseInput" class="form-input" style="flex:1.2;min-width:160px;" type="text" value="Uống 1 viên/ngày sau ăn" placeholder="Liều dùng" />
+                  <input id="rxDaysInput" class="form-input" style="width:90px;" type="number" value="7" min="1" title="Số ngày dùng" />
+                  <button class="btn btn-primary btn-sm" type="button" id="btnAddRx">+ Thêm thuốc</button>
+                </div>
+
+                <div class="table-wrap mt-12">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Tên thuốc</th>
+                        <th>Hoạt chất</th>
+                        <th>Liều dùng</th>
+                        <th>Số ngày</th>
+                        <th>Kiểm tra SQL</th>
+                        <th class="text-right">Xóa</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fullRxTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: FLOATING WHITE CARD — TRỢ LÝ AI LÂM SÀNG -->
+          <aside class="ai-panel" aria-label="Khung Trợ lý AI Lâm sàng">
+            <div class="ai-panel-header">
+              <div class="ai-title-wrap">
+                <div class="ai-spark-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="m12 2.5 2 6.2 6.2 2-6.2 2-2 6.2-2-6.2-6.2-2 6.2-2 2-6.2Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="ai-panel-title">Trợ lý AI Lâm sàng</h2>
+                  <div class="ai-panel-sub">Ẩn danh hóa: <span class="pid-chip" id="aiPseudoIdChip">PID-0001</span></div>
+                </div>
+              </div>
+              <span class="ai-live-badge" id="aiLatencyBadge" title="Trạng thái & độ trễ phản hồi từ FastAPI AI Service">AI v2.4</span>
+            </div>
+
+            <!-- Warm Yellow Disclaimer Banner -->
+            <div class="ai-disclaimer-banner" role="note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6"/>
+                <path d="M10 22h4"/>
+                <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+              </svg>
+              <span>Nội dung gợi ý từ AI — Cần bác sĩ kiểm chứng</span>
+            </div>
+
+            <div class="ai-panel-body">
+              <!-- Gợi ý mã ICD-10 (Top 3 từ FastAPI ML) -->
+              <div class="ai-icd-section">
+                <div class="ai-card-head">
+                  <span class="ai-card-tag">Gợi ý mã ICD-10 (Top 3)</span>
+                  <button type="button" class="btn-link" id="btnRunAiNow" style="font-size:11.5px;">↻ Phân tích lại AI</button>
+                </div>
+                <div class="icd-suggest-list" id="aiIcdSuggestList"></div>
+              </div>
+
+              <!-- Cảnh báo an toàn thuốc (đồng bộ với bảng TuongTacThuoc SQL) -->
+              <div class="ai-drug-alert-card resolved" id="aiDrugAlertCard" role="alert">
+                <div class="drug-alert-top">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.6 1.8 20.3A1.5 1.5 0 0 0 3.1 22.5h17.8a1.5 1.5 0 0 0 1.3-2.2L12 2.6Zm0 6.4c.55 0 1 .45 1 1v4.2a1 1 0 1 1-2 0V10c0-.55.45-1 1-1Zm0 8.8a1.15 1.15 0 1 1 0-2.3 1.15 1.15 0 0 1 0 2.3Z"/>
+                  </svg>
+                  <span id="drugAlertPillText">AN TOÀN DƯỢC LÂM SÀNG</span>
+                </div>
+                <p class="drug-alert-headline" id="drugAlertHeadline">
+                  Đơn thuốc hiện tại chưa phát hiện cặp tương tác nguy hiểm trong SQL Server.
+                </p>
+              </div>
+
+              <!-- Trạng thái quyết định -->
+              <div class="ai-decision-status hidden" id="aiDecisionStatusBox"></div>
+            </div>
+
+            <!-- 2 nút hành động dưới cùng (ghi thẳng vào NhatKyAI SQL) -->
+            <div class="ai-panel-footer">
+              <button class="btn btn-royal" type="button" id="btnAiConfirm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg>
+                Xác nhận áp dụng
+              </button>
+              <button class="btn btn-soft-outline" type="button" id="btnAiReject">
+                Từ chối
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: TỔNG QUAN (LIVE SQL SERVER) ==================== -->
+      <section class="screen" id="screen-dashboard" aria-labelledby="dashboardTitle">
+        <div class="screen-scroll">
+          <div class="screen-header">
+            <div>
+              <h1 class="screen-title" id="dashboardTitle">Tổng quan Phòng khám</h1>
+              <p class="screen-subtitle">Số liệu trực tiếp từ SQL Server <code>HIS_AI_DB</code> (<code>DESKTOP-L6G453T\SQLEXPRESS</code>).</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-soft-outline" type="button" data-go-screen="reception">+ Tiếp đón mới</button>
+              <button class="btn btn-royal" type="button" data-go-screen="encounter">Màn hình Khám bệnh &rarr;</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-blue-bg">
+              <div class="kpi-label">Tổng bệnh nhân</div>
+              <div class="kpi-value" id="kpiTotalPatients">0</div>
+              <div class="kpi-meta">Bảng <code>BenhNhan</code></div>
+            </div>
+            <div class="kpi-card kpi-mint-bg">
+              <div class="kpi-label">Tổng đợt khám</div>
+              <div class="kpi-value text-success" id="kpiTotalEncounters">0</div>
+              <div class="kpi-meta">Bảng <code>DotKham</code></div>
+            </div>
+            <div class="kpi-card kpi-peach-bg">
+              <div class="kpi-label">HSBA chờ ký</div>
+              <div class="kpi-value text-temp" id="kpiPendingSign">0</div>
+              <div class="kpi-meta">Chưa khóa trong <code>HoSoBenhAn</code></div>
+            </div>
+            <div class="kpi-card kpi-lavender-bg">
+              <div class="kpi-label">Lượt hỗ trợ AI</div>
+              <div class="kpi-value text-purple" id="kpiAiLogsCount">0</div>
+              <div class="kpi-meta">Ghi vết bảng <code>NhatKyAI</code></div>
+            </div>
+          </div>
+
+          <div class="glass-card section-card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-h2">Danh sách Đợt khám trong SQL Server</h2>
+                <p class="card-desc">Bấm "Vào khám" để mở đúng hồ sơ bệnh nhân đó từ cơ sở dữ liệu.</p>
+              </div>
+              <div class="filter-bar">
+                <div class="search-inline">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input id="dashSearchInput" class="form-input form-input-sm" type="text" placeholder="Tìm tên bệnh nhân..." />
+                </div>
+                <select id="dashStatusFilter" class="form-select form-select-sm">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="Đang khám">Đang khám</option>
+                  <option value="Chờ khám">Chờ khám</option>
+                  <option value="Hoàn tất">Hoàn tất</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bệnh nhân</th>
+                    <th>Triệu chứng / Chẩn đoán</th>
+                    <th>Dị ứng</th>
+                    <th>Trạng thái</th>
+                    <th class="text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardQueueBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: TIẾP ĐÓN & BỆNH NHÂN (LIVE SQL SERVER) ==================== -->
+      <section class="screen" id="screen-reception" aria-labelledby="receptionTitle">
+        <div class="screen-scroll">
+          <div class="screen-header">
+            <div>
+              <h1 class="screen-title" id="receptionTitle">Tiếp đón &amp; Hồ sơ Bệnh nhân (SQL Server)</h1>
+              <p class="screen-subtitle">Tra cứu, cập nhật hoặc thêm mới bệnh nhân trực tiếp vào bảng <code>BenhNhan</code> &amp; <code>DiUngBenhNhan</code>.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-soft-outline" type="button" id="btnNewPatientMode">+ Tạo bệnh nhân mới</button>
+              <button class="btn btn-royal" type="button" id="btnSavePatient">Lưu vào SQL Server</button>
+            </div>
+          </div>
+
+          <!-- Tra cứu bệnh nhân có sẵn trong SQL -->
+          <div class="glass-card search-cccd-card">
+            <div class="cccd-search-row">
+              <div class="cccd-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="cccdSearchInput" class="form-input" type="text" placeholder="Tìm theo họ tên, số CCCD hoặc SĐT trong SQL..." />
+              </div>
+              <button class="btn btn-royal" type="button" id="btnSearchCccd">Tra cứu SQL</button>
+            </div>
+            <div class="quick-cccd-chips" id="quickPatientChips">
+              <span class="chips-label">Bệnh nhân trong SQL:</span>
+            </div>
+          </div>
+
+          <div class="reception-grid">
+            <!-- Form hành chính -->
+            <div class="glass-card section-card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-h2" id="recFormTitle">Thông tin Bệnh nhân</h2>
+                  <p class="card-desc">Mã BN: <code id="recPatientId">—</code></p>
+                </div>
+                <span class="status-mint-pill" id="recModeBadge"><span class="dot-emerald"></span>Chế độ cập nhật</span>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="recFullName">Họ và tên *</label>
+                  <input id="recFullName" class="form-input" type="text" placeholder="VD: Phạm Thị Hoa" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recCccd">Số CCCD *</label>
+                  <input id="recCccd" class="form-input font-mono" type="text" placeholder="12 chữ số CCCD" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recDob">Ngày sinh *</label>
+                  <input id="recDob" class="form-input" type="date" value="1990-01-01" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recGender">Giới tính</label>
+                  <select id="recGender" class="form-select">
+                    <option value="Nam">Nam</option>
+                    <option value="Nữ">Nữ</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recPhone">Số điện thoại</label>
+                  <input id="recPhone" class="form-input" type="text" placeholder="09xxxxxxxx" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recAddress">Địa chỉ</label>
+                  <input id="recAddress" class="form-input" type="text" placeholder="Ninh Kiều, Cần Thơ" />
+                </div>
+                <div class="form-group col-span-2">
+                  <label class="form-label" for="recHistory">Tiền sử bệnh lý nền</label>
+                  <input id="recHistory" class="form-input" type="text" placeholder="VD: Tăng huyết áp, Đái tháo đường..." />
+                </div>
+              </div>
+            </div>
+
+            <!-- Khai báo dị ứng (đọc/ghi trực tiếp DiUngBenhNhan SQL) -->
+            <div class="glass-card allergy-card">
+              <div class="section-head">
+                <div>
+                  <h2 class="allergy-title">Tiền sử Dị ứng thuốc (SQL)</h2>
+                  <p class="card-desc">Lưu bảng <code>DiUngBenhNhan</code> &amp; tự động chặn khi kê đơn.</p>
+                </div>
+              </div>
+
+              <div id="receptionAllergyList" class="allergy-tags-stack"></div>
+
+              <div class="allergy-add-form">
+                <div class="form-group">
+                  <label class="form-label" for="newAllergyName">Hoạt chất / Tên thuốc dị ứng</label>
+                  <input id="newAllergyName" class="form-input" type="text" placeholder="VD: Amoxicillin, Aspirin..." />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newAllergySeverity">Mức độ</label>
+                  <select id="newAllergySeverity" class="form-select">
+                    <option value="Nặng">Nặng</option>
+                    <option value="Trung bình">Trung bình</option>
+                    <option value="Nhẹ">Nhẹ</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-orange" id="btnAddAllergy">+ Lưu dị ứng vào SQL</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: HSBAĐT & KÝ SỐ (LIVE SQL SERVER) ==================== -->
+      <section class="screen" id="screen-emr" aria-labelledby="emrTitle">
+        <div class="screen-scroll">
+          <div class="screen-header">
+            <div>
+              <h1 class="screen-title" id="emrTitle">Hồ sơ Bệnh án Điện tử (HSBAĐT)</h1>
+              <p class="screen-subtitle">Đợt khám <code id="emrEncounterCode">#DK-0001</code> • Lưu trữ bảng <code>HoSoBenhAn</code></p>
+            </div>
+            <div class="header-actions">
+              <span class="badge badge-warning" id="emrLockStatusBadge">Chờ ký xác nhận</span>
+              <button class="btn btn-soft-outline" type="button" id="btnAiCheckComplete">✓ AI Kiểm tra đầy đủ</button>
+              <button class="btn btn-soft-outline" type="button" id="btnAiSummarizeEmr">✦ AI Tóm tắt bệnh án</button>
+              <button class="btn btn-royal" type="button" id="btnSignSimple">✓ Ký số SHA-256 &amp; Khóa hồ sơ</button>
+            </div>
+          </div>
+
+          <div class="emr-layout-grid">
+            <div class="glass-card emr-document">
+              <div class="emr-doc-header">
+                <div>
+                  <div class="emr-doc-org">BỆNH VIỆN ĐA KHOA QUỐC TẾ MEDAI</div>
+                  <h2 class="emr-doc-title">BỆNH ÁN KHÁM BỆNH NGOẠI TRÚ</h2>
+                </div>
+                <div class="emr-doc-code">
+                  <div>Đợt khám: <strong id="emrDocCode">#DK-0001</strong></div>
+                  <div>Mã BN: <strong id="emrDocPatientId">BN-0001</strong></div>
+                </div>
+              </div>
+
+              <div class="emr-section">
+                <h3>1. Thông tin bệnh nhân</h3>
+                <div class="emr-kv-grid">
+                  <div><span>Họ và tên:</span> <strong id="emrPatientName">—</strong></div>
+                  <div><span>Giới / Ngày sinh:</span> <strong id="emrPatientDob">—</strong></div>
+                  <div><span>Số điện thoại:</span> <strong class="font-mono" id="emrPatientPhone">—</strong></div>
+                  <div><span>Địa chỉ:</span> <strong id="emrPatientAddress">—</strong></div>
+                </div>
+                <div class="emr-allergy-line">
+                  <strong>Dị ứng thuốc:</strong> <span id="emrAllergyValue">Không</span>
+                </div>
+              </div>
+
+              <div class="emr-section">
+                <h3>2. Lâm sàng &amp; Cận lâm sàng</h3>
+                <p id="emrVitalsText"><strong>Sinh hiệu:</strong> —</p>
+                <p id="emrSymptomsText"><strong>Triệu chứng:</strong> —</p>
+                <p id="emrLabsText"><strong>CLS nổi bật:</strong> —</p>
+              </div>
+
+              <div class="emr-section">
+                <h3>3. Chẩn đoán &amp; Đơn thuốc</h3>
+                <div id="emrIcdSummary"></div>
+                <div class="mt-12" id="emrRxSummary"></div>
+              </div>
+
+              <div class="digital-signature-stamp hidden" id="emrSignatureStamp">
+                <div class="stamp-badge">ĐÃ KÝ &amp; KHÓA</div>
+                <div class="stamp-details">
+                  <div><strong>Bác sĩ ký:</strong> <span id="stampDoctor">BS. Tạ Anh Kiệt</span></div>
+                  <div><strong>Thời gian:</strong> <span id="stampTime"></span></div>
+                  <div><strong>Mã băm SHA-256:</strong> <code id="stampHash" style="word-break:break-all;"></code></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="glass-card section-card ai-side-card">
+                <div class="section-head">
+                  <h3 class="section-h2">AI Kiểm tra đầy đủ (AI-04)</h3>
+                  <span class="ai-live-badge" id="emrCompletenessScore">FastAPI</span>
+                </div>
+                <p class="text-sm text-muted" id="emrCompletenessPlaceholder">
+                  Bấm <strong>"AI Kiểm tra đầy đủ"</strong> để quét Sinh hiệu, Triệu chứng, ICD-10 và An toàn thuốc trước khi ký số.
+                </p>
+                <ul class="emr-checklist hidden" id="emrCompletenessList"></ul>
+              </div>
+
+              <div class="glass-card section-card ai-side-card">
+                <div class="section-head">
+                  <h3 class="section-h2">AI Tóm tắt bệnh án (AI-01)</h3>
+                  <span class="ai-live-badge" id="emrSummaryLatency">AI v2.4</span>
+                </div>
+                <p class="text-sm text-muted" id="emrSummaryPlaceholder">
+                  Bấm <strong>"AI Tóm tắt bệnh án"</strong> để gọi FastAPI AI-01 tạo bản tóm tắt bám sát hồ sơ và lưu vết vào <code>NhatKyAI</code>.
+                </p>
+                <div class="ai-summary-output hidden" id="emrSummaryOutput"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 5: PHÂN QUYỀN (3 VAI TRÒ TỪ BẢNG NguoiDung) ==================== -->
+      <section class="screen" id="screen-login" aria-labelledby="loginTitle">
+        <div class="screen-scroll">
+          <div class="screen-header">
+            <div>
+              <h1 class="screen-title" id="loginTitle">Đăng nhập &amp; Phân quyền cơ bản</h1>
+              <p class="screen-subtitle">Tài khoản đồng bộ từ bảng <code>NguoiDung</code> &amp; <code>VaiTro</code> trong SQL Server.</p>
+            </div>
+          </div>
+
+          <div class="login-grid">
+            <div class="glass-card section-card">
+              <h2 class="section-h2">Đăng nhập tài khoản</h2>
+              <form id="loginForm" class="form-stack mt-12">
+                <div class="form-group">
+                  <label class="form-label" for="loginUsername">Tên đăng nhập</label>
+                  <input id="loginUsername" class="form-input" type="text" value="bs.kiet" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="loginPassword">Mật khẩu</label>
+                  <input id="loginPassword" class="form-input" type="password" value="123456" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="loginRoleSelect">Chọn vai trò</label>
+                  <select id="loginRoleSelect" class="form-select">
+                    <option value="doctor" selected>Bác sĩ khám bệnh</option>
+                    <option value="receptionist">Lễ tân / Tiếp đón</option>
+                    <option value="admin">Quản trị viên (Admin)</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-royal btn-lg">Đăng nhập</button>
+              </form>
+            </div>
+
+            <div class="glass-card section-card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-h2">Chọn nhanh 3 Vai trò Demo</h2>
+                  <p class="card-desc">Bấm vào từng thẻ để chuyển tài khoản làm việc đang ghi log vào SQL Server.</p>
+                </div>
+              </div>
+              <div class="rbac-stack" id="rbacGrid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 6: NHẬT KÝ AI (LIVE SQL SERVER NhatKyAI) ==================== -->
+      <section class="screen" id="screen-admin" aria-labelledby="adminTitle">
+        <div class="screen-scroll">
+          <div class="screen-header">
+            <div>
+              <h1 class="screen-title" id="adminTitle">Nhật ký Gợi ý AI (<code>NhatKyAI</code>)</h1>
+              <p class="screen-subtitle">Dữ liệu thật từ bảng <code>NhatKyAI</code> trong SQL Server — tự cập nhật mỗi khi bác sĩ duyệt AI.</p>
+            </div>
+            <span class="ai-sync-pill">SQL Live • Pseudo-ID</span>
+          </div>
+
+          <div class="glass-card section-card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Thời gian</th>
+                    <th>Đợt khám / Mô-đun</th>
+                    <th>Dữ liệu ẩn danh</th>
+                    <th>Nội dung gợi ý AI</th>
+                    <th>Bác sĩ</th>
+                    <th>Quyết định</th>
+                  </tr>
+                </thead>
+                <tbody id="aiLogTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

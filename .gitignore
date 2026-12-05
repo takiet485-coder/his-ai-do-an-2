@@ -1,0 +1,19 @@
+# .NET / ASP.NET Core build outputs
+web-his/bin/
+web-his/obj/
+*.user
+*.suo
+.vs/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx

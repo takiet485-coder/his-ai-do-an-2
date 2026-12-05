@@ -1,0 +1,201 @@
+﻿DATE,PATIENT,ENCOUNTER,CODE,DESCRIPTION,VALUE,UNITS,TYPE
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,8302-2,Body Height,193.3,cm,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,2.0,{score},numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,29463-7,Body Weight,87.8,kg,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,39156-5,Body Mass Index,23.5,kg/m2,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,8462-4,Diastolic Blood Pressure,82.0,mm[Hg],numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,8480-6,Systolic Blood Pressure,119.0,mm[Hg],numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,8867-4,Heart rate,77.0,/min,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,9279-1,Respiratory rate,14.0,/min,numeric
+2011-11-17T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,ae7555a9-eaff-4c09-98a7-21bc6ed1b1fd,8310-5,Body temperature,37.1,Cel,numeric
+2010-07-27T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,dae2b7cb-1316-4b78-954f-fa610a6c6d0e,8302-2,Body Height,165.0,cm,numeric
+2010-07-27T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,dae2b7cb-1316-4b78-954f-fa610a6c6d0e,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,1.0,{score},numeric
+2010-07-27T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,dae2b7cb-1316-4b78-954f-fa610a6c6d0e,29463-7,Body Weight,64.7,kg,numeric
+2010-07-27T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,dae2b7cb-1316-4b78-954f-fa610a6c6d0e,39156-5,Body Mass Index,23.8,kg/m2,numeric
+2010-07-27T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,dae2b7cb-1316-4b78-954f-fa610a6c6d0e,59576-9,Body mass index (BMI) [Percentile] Per age and gender,71.3,%,numeric
+2010-07-27T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,dae2b7cb-1316-4b78-954f-fa610a6c6d0e,8462-4,Diastolic Blood Pressure,70.0,mm[Hg],numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.5,10*3/uL,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,8302-2,Body Height,181.0,cm,numeric
+2010-07-27T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,dae2b7cb-1316-4b78-954f-fa610a6c6d0e,8480-6,Systolic Blood Pressure,121.0,mm[Hg],numeric
+2010-07-27T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,dae2b7cb-1316-4b78-954f-fa610a6c6d0e,8867-4,Heart rate,70.0,/min,numeric
+2010-07-27T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,dae2b7cb-1316-4b78-954f-fa610a6c6d0e,9279-1,Respiratory rate,15.0,/min,numeric
+2010-07-27T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,dae2b7cb-1316-4b78-954f-fa610a6c6d0e,72166-2,Tobacco smoking status NHIS,Never smoker,,text
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,3.0,{score},numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,29463-7,Body Weight,65.8,kg,numeric
+2010-11-20T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,7ff86631-0378-4bfc-92ce-1edd697eb18e,8302-2,Body Height,169.6,cm,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,39156-5,Body Mass Index,20.1,kg/m2,numeric
+2010-11-20T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,7ff86631-0378-4bfc-92ce-1edd697eb18e,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,4.0,{score},numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,8462-4,Diastolic Blood Pressure,83.0,mm[Hg],numeric
+2010-11-20T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,7ff86631-0378-4bfc-92ce-1edd697eb18e,29463-7,Body Weight,63.8,kg,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,8480-6,Systolic Blood Pressure,107.0,mm[Hg],numeric
+2010-11-20T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,7ff86631-0378-4bfc-92ce-1edd697eb18e,39156-5,Body Mass Index,22.2,kg/m2,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,8867-4,Heart rate,87.0,/min,numeric
+2010-11-20T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,7ff86631-0378-4bfc-92ce-1edd697eb18e,59576-9,Body mass index (BMI) [Percentile] Per age and gender,81.9,%,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,9279-1,Respiratory rate,13.0,/min,numeric
+2010-11-20T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,7ff86631-0378-4bfc-92ce-1edd697eb18e,8462-4,Diastolic Blood Pressure,84.0,mm[Hg],numeric
+2010-11-20T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,7ff86631-0378-4bfc-92ce-1edd697eb18e,8480-6,Systolic Blood Pressure,108.0,mm[Hg],numeric
+2010-11-20T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,7ff86631-0378-4bfc-92ce-1edd697eb18e,8867-4,Heart rate,83.0,/min,numeric
+2010-11-20T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,7ff86631-0378-4bfc-92ce-1edd697eb18e,9279-1,Respiratory rate,13.0,/min,numeric
+2010-11-20T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,7ff86631-0378-4bfc-92ce-1edd697eb18e,72166-2,Tobacco smoking status NHIS,Never smoker,,text
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,789-8,Erythrocytes [#/volume] in Blood by Automated count,4.8,10*6/uL,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,718-7,Hemoglobin [Mass/volume] in Blood,15.1,g/dL,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,4544-3,Hematocrit [Volume Fraction] of Blood by Automated count,39.9,%,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,787-2,MCV [Entitic volume] by Automated count,86.2,fL,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,785-6,MCH [Entitic mass] by Automated count,31.4,pg,numeric
+2011-02-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,b8f76eba-7795-4dcd-a544-f27ac2ef3d46,8310-5,Body temperature,37.8,Cel,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,786-4,MCHC [Mass/volume] by Automated count,35.1,g/dL,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,21000-5,Erythrocyte distribution width [Entitic volume] by Automated count,41.3,fL,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,777-3,Platelets [#/volume] in Blood by Automated count,297.9,10*3/uL,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,32207-3,Platelet distribution width [Entitic volume] in Blood by Automated count,157.9,fL,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,32623-1,Platelet mean volume [Entitic volume] in Blood by Automated count,9.6,fL,numeric
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,72166-2,Tobacco smoking status NHIS,Former smoker,,text
+2011-04-19T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,640837d9-845a-433c-9fad-47426664a69d,8310-5,Body temperature,37.1,Cel,numeric
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,8302-2,Body Height,193.3,cm,numeric
+2011-11-26T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,1923c698-accd-4d70-ba09-e1938f6e96d1,8302-2,Body Height,175.2,cm,numeric
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,2.0,{score},numeric
+2011-11-26T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,1923c698-accd-4d70-ba09-e1938f6e96d1,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,3.0,{score},numeric
+2011-11-26T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,1923c698-accd-4d70-ba09-e1938f6e96d1,29463-7,Body Weight,81.7,kg,numeric
+2011-11-26T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,1923c698-accd-4d70-ba09-e1938f6e96d1,39156-5,Body Mass Index,26.6,kg/m2,numeric
+2011-11-26T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,1923c698-accd-4d70-ba09-e1938f6e96d1,59576-9,Body mass index (BMI) [Percentile] Per age and gender,94.6,%,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,8302-2,Body Height,162.5,cm,numeric
+2011-11-26T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,1923c698-accd-4d70-ba09-e1938f6e96d1,8462-4,Diastolic Blood Pressure,70.0,mm[Hg],numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,3.0,{score},numeric
+2011-11-26T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,1923c698-accd-4d70-ba09-e1938f6e96d1,8480-6,Systolic Blood Pressure,119.0,mm[Hg],numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,29463-7,Body Weight,77.4,kg,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.5,10*3/uL,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,39156-5,Body Mass Index,29.3,kg/m2,numeric
+2011-11-26T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,1923c698-accd-4d70-ba09-e1938f6e96d1,8867-4,Heart rate,68.0,/min,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,789-8,Erythrocytes [#/volume] in Blood by Automated count,4.2,10*6/uL,numeric
+2011-11-26T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,1923c698-accd-4d70-ba09-e1938f6e96d1,9279-1,Respiratory rate,15.0,/min,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,8462-4,Diastolic Blood Pressure,87.0,mm[Hg],numeric
+2011-11-26T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,1923c698-accd-4d70-ba09-e1938f6e96d1,72166-2,Tobacco smoking status NHIS,Never smoker,,text
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,718-7,Hemoglobin [Mass/volume] in Blood,13.3,g/dL,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,8480-6,Systolic Blood Pressure,127.0,mm[Hg],numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,4544-3,Hematocrit [Volume Fraction] of Blood by Automated count,40.0,%,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,8867-4,Heart rate,70.0,/min,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,787-2,MCV [Entitic volume] by Automated count,93.9,fL,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,9279-1,Respiratory rate,13.0,/min,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,785-6,MCH [Entitic mass] by Automated count,29.9,pg,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,2093-3,Total Cholesterol,174.1,mg/dL,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,786-4,MCHC [Mass/volume] by Automated count,34.8,g/dL,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,2571-8,Triglycerides,101.8,mg/dL,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,21000-5,Erythrocyte distribution width [Entitic volume] by Automated count,45.7,fL,numeric
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,29463-7,Body Weight,87.8,kg,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,18262-6,Low Density Lipoprotein Cholesterol,86.9,mg/dL,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,777-3,Platelets [#/volume] in Blood by Automated count,188.6,10*3/uL,numeric
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,39156-5,Body Mass Index,23.5,kg/m2,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,2085-9,High Density Lipoprotein Cholesterol,66.9,mg/dL,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,32207-3,Platelet distribution width [Entitic volume] in Blood by Automated count,495.1,fL,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.6,10*3/uL,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,32623-1,Platelet mean volume [Entitic volume] in Blood by Automated count,9.5,fL,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,789-8,Erythrocytes [#/volume] in Blood by Automated count,4.2,10*6/uL,numeric
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,72166-2,Tobacco smoking status NHIS,Never smoker,,text
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,718-7,Hemoglobin [Mass/volume] in Blood,12.3,g/dL,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,4544-3,Hematocrit [Volume Fraction] of Blood by Automated count,45.0,%,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,787-2,MCV [Entitic volume] by Automated count,86.3,fL,numeric
+2012-01-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,16300c56-a035-4126-a656-68c093da6dfc,8302-2,Body Height,175.6,cm,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,785-6,MCH [Entitic mass] by Automated count,32.4,pg,numeric
+2012-01-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,16300c56-a035-4126-a656-68c093da6dfc,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,2.0,{score},numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,786-4,MCHC [Mass/volume] by Automated count,33.9,g/dL,numeric
+2012-01-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,16300c56-a035-4126-a656-68c093da6dfc,29463-7,Body Weight,83.9,kg,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,21000-5,Erythrocyte distribution width [Entitic volume] by Automated count,45.7,fL,numeric
+2012-01-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,16300c56-a035-4126-a656-68c093da6dfc,39156-5,Body Mass Index,27.2,kg/m2,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,777-3,Platelets [#/volume] in Blood by Automated count,259.0,10*3/uL,numeric
+2012-01-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,16300c56-a035-4126-a656-68c093da6dfc,59576-9,Body mass index (BMI) [Percentile] Per age and gender,95.4,%,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,32207-3,Platelet distribution width [Entitic volume] in Blood by Automated count,440.7,fL,numeric
+2012-01-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,16300c56-a035-4126-a656-68c093da6dfc,8462-4,Diastolic Blood Pressure,82.0,mm[Hg],numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,32623-1,Platelet mean volume [Entitic volume] in Blood by Automated count,12.1,fL,numeric
+2012-01-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,16300c56-a035-4126-a656-68c093da6dfc,8480-6,Systolic Blood Pressure,118.0,mm[Hg],numeric
+2012-01-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,16300c56-a035-4126-a656-68c093da6dfc,8867-4,Heart rate,77.0,/min,numeric
+2014-07-31T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,95e23731-0629-4262-bb5b-3e1f078ac864,8302-2,Body Height,181.0,cm,numeric
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,8462-4,Diastolic Blood Pressure,88.0,mm[Hg],numeric
+2012-01-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,16300c56-a035-4126-a656-68c093da6dfc,9279-1,Respiratory rate,16.0,/min,numeric
+2014-07-31T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,95e23731-0629-4262-bb5b-3e1f078ac864,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,3.0,{score},numeric
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,8480-6,Systolic Blood Pressure,134.0,mm[Hg],numeric
+2012-01-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,16300c56-a035-4126-a656-68c093da6dfc,72166-2,Tobacco smoking status NHIS,Never smoker,,text
+2014-07-31T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,95e23731-0629-4262-bb5b-3e1f078ac864,29463-7,Body Weight,70.9,kg,numeric
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,8867-4,Heart rate,99.0,/min,numeric
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,72166-2,Tobacco smoking status NHIS,Never smoker,,text
+2011-08-02T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,c6d1442e-5c85-4a29-b80d-e2ae982cd8da,8302-2,Body Height,165.5,cm,numeric
+2014-07-31T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,95e23731-0629-4262-bb5b-3e1f078ac864,39156-5,Body Mass Index,21.7,kg/m2,numeric
+2011-08-02T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,c6d1442e-5c85-4a29-b80d-e2ae982cd8da,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,1.0,{score},numeric
+2014-07-31T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,95e23731-0629-4262-bb5b-3e1f078ac864,8462-4,Diastolic Blood Pressure,75.0,mm[Hg],numeric
+2011-08-02T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,c6d1442e-5c85-4a29-b80d-e2ae982cd8da,29463-7,Body Weight,66.1,kg,numeric
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,9279-1,Respiratory rate,14.0,/min,numeric
+2011-08-02T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,c6d1442e-5c85-4a29-b80d-e2ae982cd8da,39156-5,Body Mass Index,24.1,kg/m2,numeric
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,2093-3,Total Cholesterol,170.6,mg/dL,numeric
+2011-08-02T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,c6d1442e-5c85-4a29-b80d-e2ae982cd8da,59576-9,Body mass index (BMI) [Percentile] Per age and gender,68.1,%,numeric
+2014-07-31T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,95e23731-0629-4262-bb5b-3e1f078ac864,8480-6,Systolic Blood Pressure,110.0,mm[Hg],numeric
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,2571-8,Triglycerides,112.0,mg/dL,numeric
+2014-07-31T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,95e23731-0629-4262-bb5b-3e1f078ac864,8867-4,Heart rate,96.0,/min,numeric
+2012-12-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,d0b1aed4-bf58-49e0-ad4c-0a276ed85d53,8302-2,Body Height,178.3,cm,numeric
+2014-07-31T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,95e23731-0629-4262-bb5b-3e1f078ac864,9279-1,Respiratory rate,13.0,/min,numeric
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,18262-6,Low Density Lipoprotein Cholesterol,76.8,mg/dL,numeric
+2014-07-31T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,95e23731-0629-4262-bb5b-3e1f078ac864,72166-2,Tobacco smoking status NHIS,Never smoker,,text
+2012-12-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,d0b1aed4-bf58-49e0-ad4c-0a276ed85d53,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,4.0,{score},numeric
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,2085-9,High Density Lipoprotein Cholesterol,71.4,mg/dL,numeric
+2012-12-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,d0b1aed4-bf58-49e0-ad4c-0a276ed85d53,29463-7,Body Weight,91.0,kg,numeric
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,72166-2,Tobacco smoking status NHIS,Former smoker,,text
+2012-12-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,d0b1aed4-bf58-49e0-ad4c-0a276ed85d53,39156-5,Body Mass Index,28.6,kg/m2,numeric
+2012-12-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,d0b1aed4-bf58-49e0-ad4c-0a276ed85d53,59576-9,Body mass index (BMI) [Percentile] Per age and gender,96.3,%,numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,8302-2,Body Height,181.0,cm,numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,4.0,{score},numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,29463-7,Body Weight,75.6,kg,numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,39156-5,Body Mass Index,23.1,kg/m2,numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,8462-4,Diastolic Blood Pressure,80.0,mm[Hg],numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,8480-6,Systolic Blood Pressure,130.0,mm[Hg],numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,8867-4,Heart rate,62.0,/min,numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,9279-1,Respiratory rate,13.0,/min,numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.0,10*3/uL,numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,789-8,Erythrocytes [#/volume] in Blood by Automated count,4.4,10*6/uL,numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,718-7,Hemoglobin [Mass/volume] in Blood,16.4,g/dL,numeric
+2012-12-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,d0b1aed4-bf58-49e0-ad4c-0a276ed85d53,8462-4,Diastolic Blood Pressure,86.0,mm[Hg],numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,4544-3,Hematocrit [Volume Fraction] of Blood by Automated count,44.3,%,numeric
+2012-12-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,d0b1aed4-bf58-49e0-ad4c-0a276ed85d53,8480-6,Systolic Blood Pressure,113.0,mm[Hg],numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,787-2,MCV [Entitic volume] by Automated count,92.2,fL,numeric
+2012-12-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,d0b1aed4-bf58-49e0-ad4c-0a276ed85d53,8867-4,Heart rate,83.0,/min,numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,785-6,MCH [Entitic mass] by Automated count,31.3,pg,numeric
+2011-08-02T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,c6d1442e-5c85-4a29-b80d-e2ae982cd8da,8462-4,Diastolic Blood Pressure,85.0,mm[Hg],numeric
+2011-08-02T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,c6d1442e-5c85-4a29-b80d-e2ae982cd8da,8480-6,Systolic Blood Pressure,118.0,mm[Hg],numeric
+2011-08-02T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,c6d1442e-5c85-4a29-b80d-e2ae982cd8da,8867-4,Heart rate,79.0,/min,numeric
+2011-08-02T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,c6d1442e-5c85-4a29-b80d-e2ae982cd8da,9279-1,Respiratory rate,15.0,/min,numeric
+2011-08-02T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,c6d1442e-5c85-4a29-b80d-e2ae982cd8da,72166-2,Tobacco smoking status NHIS,Never smoker,,text
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,786-4,MCHC [Mass/volume] by Automated count,35.7,g/dL,numeric
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,8302-2,Body Height,162.5,cm,numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,21000-5,Erythrocyte distribution width [Entitic volume] by Automated count,42.7,fL,numeric
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,1.0,{score},numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,777-3,Platelets [#/volume] in Blood by Automated count,346.8,10*3/uL,numeric
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,29463-7,Body Weight,73.8,kg,numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,32207-3,Platelet distribution width [Entitic volume] in Blood by Automated count,235.5,fL,numeric
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,39156-5,Body Mass Index,28.0,kg/m2,numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,32623-1,Platelet mean volume [Entitic volume] in Blood by Automated count,11.9,fL,numeric
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,72166-2,Tobacco smoking status NHIS,Never smoker,,text
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,8462-4,Diastolic Blood Pressure,80.0,mm[Hg],numeric
+2011-08-16T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,470ccc46-0d6b-4a60-9f52-f3adaa7ac08f,8302-2,Body Height,165.5,cm,numeric
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,8480-6,Systolic Blood Pressure,127.0,mm[Hg],numeric
+2011-08-16T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,470ccc46-0d6b-4a60-9f52-f3adaa7ac08f,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,1.0,{score},numeric
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,8867-4,Heart rate,83.0,/min,numeric
+2011-08-16T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,470ccc46-0d6b-4a60-9f52-f3adaa7ac08f,29463-7,Body Weight,66.1,kg,numeric
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,9279-1,Respiratory rate,12.0,/min,numeric
+2011-08-16T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,470ccc46-0d6b-4a60-9f52-f3adaa7ac08f,39156-5,Body Mass Index,24.1,kg/m2,numeric
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,2093-3,Total Cholesterol,176.4,mg/dL,numeric
+2011-08-16T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,470ccc46-0d6b-4a60-9f52-f3adaa7ac08f,59576-9,Body mass index (BMI) [Percentile] Per age and gender,68.1,%,numeric
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,2571-8,Triglycerides,136.8,mg/dL,numeric
+2011-08-16T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,470ccc46-0d6b-4a60-9f52-f3adaa7ac08f,8462-4,Diastolic Blood Pressure,84.0,mm[Hg],numeric
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,18262-6,Low Density Lipoprotein Cholesterol,69.3,mg/dL,numeric
+2011-08-16T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,470ccc46-0d6b-4a60-9f52-f3adaa7ac08f,8480-6,Systolic Blood Pressure,121.0,mm[Hg],numeric
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,2085-9,High Density Lipoprotein Cholesterol,79.7,mg/dL,numeric
+2011-08-16T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,470ccc46-0d6b-4a60-9f52-f3adaa7ac08f,8867-4,Heart rate,98.0,/min,numeric
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,72166-2,Tobacco smoking status NHIS,Never smoker,,text
+2011-08-16T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,470ccc46-0d6b-4a60-9f52-f3adaa7ac08f,9279-1,Respiratory rate,13.0,/min,numeric
+2011-08-16T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,470ccc46-0d6b-4a60-9f52-f3adaa7ac08f,72166-2,Tobacco smoking status NHIS,Never smoker,,text
+2017-01-09T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,4607e1a1-f2bb-42c8-a2fd-8709331a935d,8302-2,Body Height,193.3,cm,numeric
+2014-08-05T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,23106584-f522-4dcf-ad01-b215160cd5b2,8302-2,Body Height,165.7,cm,numeric
+2015-12-07T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,5818152d-9893-4ed3-a02f-7099bdcedbd0,8310-5,Body temperature,37.9,Cel,numeric
+2017-01-09T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,4607e1a1-f2bb-42c8-a2fd-8709331a935d,72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,3.0,{score},numeric
+2012-12-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,d0b1aed4-bf58-49e0-ad4c-0a276ed85d53,9279-1,Respiratory rate,14.0,/min,numeric
+2017-01-09T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,4607e1a1-f2bb-42c8-a2fd-8709331a935d,29463-7,Body Weight,87.8,kg,numeric
+2012-12-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,d0b1aed4-bf58-49e0-ad4c-0a276ed85d53,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.8,10*3/uL,numeric
+2017-01-09T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,4607e1a1-f2bb-42c8-a2fd-8709331a935d,39156-5,Body Mass Index,23.5,kg/m2,numeric
+2012-12-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,d0b1aed4-bf58-49e0-ad4c-0a276ed85d53,789-8,Erythrocytes [#/volume] in Blood by Automated count,4.7,10*6/uL,numeric
+2017-01-09T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,4607e1a1-f2bb-42c8-a2fd-8709331a935d,8462-4,Diastolic Blood Pressure,78.0,mm[Hg],numeric

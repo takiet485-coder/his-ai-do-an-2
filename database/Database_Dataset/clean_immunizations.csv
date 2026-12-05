@@ -1,0 +1,201 @@
+﻿DATE,PATIENT,ENCOUNTER,CODE,DESCRIPTION,BASE_COST
+2010-07-27T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,dae2b7cb-1316-4b78-954f-fa610a6c6d0e,140,Influenza  seasonal  injectable  preservative free,140.52
+2010-11-20T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,7ff86631-0378-4bfc-92ce-1edd697eb18e,140,Influenza  seasonal  injectable  preservative free,140.52
+2012-01-23T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e88bc3a9-007c-405e-aabc-792a38f4aa2b,140,Influenza  seasonal  injectable  preservative free,140.52
+2011-11-26T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,1923c698-accd-4d70-ba09-e1938f6e96d1,140,Influenza  seasonal  injectable  preservative free,140.52
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,140,Influenza  seasonal  injectable  preservative free,140.52
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,113,Td (adult) preservative free,140.52
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,43,Hep B  adult,140.52
+2011-07-28T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,b85c339a-6076-43ed-b9d0-9cf013dec49d,114,meningococcal MCV4P,140.52
+2011-05-24T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,04f69a96-6f77-4ca6-95f5-b7a45bb9e476,140,Influenza  seasonal  injectable  preservative free,140.52
+2012-08-12T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,d3bb3a95-fd24-415b-9675-39bf616e44b3,140,Influenza  seasonal  injectable  preservative free,140.52
+2014-07-31T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,95e23731-0629-4262-bb5b-3e1f078ac864,140,Influenza  seasonal  injectable  preservative free,140.52
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,140,Influenza  seasonal  injectable  preservative free,140.52
+2015-01-26T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,e3639187-450a-4aa9-9fc9-3ea3cafa672b,113,Td (adult) preservative free,140.52
+2017-08-03T15:02:18Z,1d604da9-9a81-4ba9-80c2-de3375d59b40,de573182-8235-4b15-ae99-4c75c6a5b0d4,140,Influenza  seasonal  injectable  preservative free,140.52
+2015-08-16T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,879eac70-04cb-4cfc-b10b-4bfeae3940e0,140,Influenza  seasonal  injectable  preservative free,140.52
+2017-01-09T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,4607e1a1-f2bb-42c8-a2fd-8709331a935d,140,Influenza  seasonal  injectable  preservative free,140.52
+2014-08-05T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,23106584-f522-4dcf-ad01-b215160cd5b2,140,Influenza  seasonal  injectable  preservative free,140.52
+2014-08-05T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,23106584-f522-4dcf-ad01-b215160cd5b2,113,Td (adult) preservative free,140.52
+2014-08-05T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,23106584-f522-4dcf-ad01-b215160cd5b2,43,Hep B  adult,140.52
+2014-08-05T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,23106584-f522-4dcf-ad01-b215160cd5b2,114,meningococcal MCV4P,140.52
+2018-01-29T17:45:28Z,034e9e3b-2def-4559-bb2a-7850888ae060,1b3d7c95-f4d3-4dfb-83de-8773f5ce01f7,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-06-03T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,397988ab-1f49-4ebd-b3b3-d970b266a5c8,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-06-03T00:26:23Z,8d4c4326-e9de-4f45-9a4c-f8c36bff89ae,397988ab-1f49-4ebd-b3b3-d970b266a5c8,52,Hep A  adult,140.52
+2012-12-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,d0b1aed4-bf58-49e0-ad4c-0a276ed85d53,140,Influenza  seasonal  injectable  preservative free,140.52
+2012-12-01T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,d0b1aed4-bf58-49e0-ad4c-0a276ed85d53,114,meningococcal MCV4P,140.52
+2013-12-07T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,12a8ece0-878e-4ef8-94fa-f47d930176ba,140,Influenza  seasonal  injectable  preservative free,140.52
+2017-08-08T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,99953577-4f3c-4098-bd0c-d59a7ba1edb3,140,Influenza  seasonal  injectable  preservative free,140.52
+2014-12-13T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,e6b0ca9c-8078-4f58-bf45-b3f219516319,140,Influenza  seasonal  injectable  preservative free,140.52
+2015-12-19T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,24fb968d-006f-43d3-9634-c62f1d63dd32,140,Influenza  seasonal  injectable  preservative free,140.52
+2019-04-30T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,ae056eca-c1b1-45e5-870b-d4127c33bfa4,140,Influenza  seasonal  injectable  preservative free,140.52
+2019-05-07T12:58:08Z,10339b10-3cd1-4ac3-ac13-ec26728cb592,35ad487a-3e5b-44ad-9e04-6b628bdac9bb,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-12-22T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,827ffd6a-af59-4353-b566-3d5f5580a7c9,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-12-22T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,827ffd6a-af59-4353-b566-3d5f5580a7c9,113,Td (adult) preservative free,140.52
+2018-12-22T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,827ffd6a-af59-4353-b566-3d5f5580a7c9,43,Hep B  adult,140.52
+2018-12-22T03:04:34Z,f5dcd418-09fe-4a2f-baa0-3da800bd8c3a,827ffd6a-af59-4353-b566-3d5f5580a7c9,114,meningococcal MCV4P,140.52
+2017-07-28T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,581cace6-0cfb-44ac-a87d-e93b52ea6f06,8,Hep B  adolescent or pediatric,140.52
+2017-09-01T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,c5afceb4-df61-40bc-a067-738b24cd42f4,8,Hep B  adolescent or pediatric,140.52
+2017-11-03T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,4141a561-46c8-47b3-8847-514ffd9351c8,49,Hib (PRP-OMP),140.52
+2017-11-03T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,4141a561-46c8-47b3-8847-514ffd9351c8,119,rotavirus  monovalent,140.52
+2017-11-03T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,4141a561-46c8-47b3-8847-514ffd9351c8,10,IPV,140.52
+2017-11-03T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,4141a561-46c8-47b3-8847-514ffd9351c8,20,DTaP,140.52
+2017-11-03T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,4141a561-46c8-47b3-8847-514ffd9351c8,133,Pneumococcal conjugate PCV 13,140.52
+2010-12-04T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,2b9bc881-cce7-473a-a074-9b78e07872a2,140,Influenza  seasonal  injectable  preservative free,140.52
+2011-12-10T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,e032c21a-5a60-48ba-8357-63526d8ab4a7,140,Influenza  seasonal  injectable  preservative free,140.52
+2012-12-15T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,bb3557be-d34b-4a6e-bc8e-bbb2683e751a,140,Influenza  seasonal  injectable  preservative free,140.52
+2013-12-21T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,38b3dfe6-9105-4029-9d0a-9f3177ac12a7,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-01-05T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,16310535-07f3-4d08-ac86-d570fc0de1b6,49,Hib (PRP-OMP),140.52
+2018-01-05T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,16310535-07f3-4d08-ac86-d570fc0de1b6,119,rotavirus  monovalent,140.52
+2018-01-05T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,16310535-07f3-4d08-ac86-d570fc0de1b6,10,IPV,140.52
+2018-01-05T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,16310535-07f3-4d08-ac86-d570fc0de1b6,20,DTaP,140.52
+2018-01-05T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,16310535-07f3-4d08-ac86-d570fc0de1b6,133,Pneumococcal conjugate PCV 13,140.52
+2014-12-27T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,435c2ebc-a6c2-4fb2-b935-7d7c31999f1c,115,Tdap,140.52
+2014-12-27T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,435c2ebc-a6c2-4fb2-b935-7d7c31999f1c,140,Influenza  seasonal  injectable  preservative free,140.52
+2014-12-27T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,435c2ebc-a6c2-4fb2-b935-7d7c31999f1c,62,HPV  quadrivalent,140.52
+2014-12-27T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,435c2ebc-a6c2-4fb2-b935-7d7c31999f1c,114,meningococcal MCV4P,140.52
+2018-04-06T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,8b5418c3-ef4e-40e9-9929-af9041ad4a7d,10,IPV,140.52
+2018-04-06T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,8b5418c3-ef4e-40e9-9929-af9041ad4a7d,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-04-06T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,8b5418c3-ef4e-40e9-9929-af9041ad4a7d,20,DTaP,140.52
+2018-04-06T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,8b5418c3-ef4e-40e9-9929-af9041ad4a7d,133,Pneumococcal conjugate PCV 13,140.52
+2018-04-06T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,8b5418c3-ef4e-40e9-9929-af9041ad4a7d,8,Hep B  adolescent or pediatric,140.52
+2016-01-02T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,f34e5834-6ead-4c4b-a11e-26f763312677,140,Influenza  seasonal  injectable  preservative free,140.52
+2016-01-02T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,f34e5834-6ead-4c4b-a11e-26f763312677,62,HPV  quadrivalent,140.52
+2017-01-07T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,53f27e77-e0c5-426b-a589-eb0d02649fd6,140,Influenza  seasonal  injectable  preservative free,140.52
+2017-01-07T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,53f27e77-e0c5-426b-a589-eb0d02649fd6,62,HPV  quadrivalent,140.52
+2018-10-05T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,a5332b7b-2420-402b-a2fa-b283dff60c7d,49,Hib (PRP-OMP),140.52
+2017-11-11T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,e20a6a4d-343d-479d-9730-fbc4447364f9,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-10-05T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,a5332b7b-2420-402b-a2fa-b283dff60c7d,21,varicella,140.52
+2019-01-19T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,bb7fc5b3-1e92-486c-b382-bd54e0295e47,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-10-05T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,a5332b7b-2420-402b-a2fa-b283dff60c7d,3,MMR,140.52
+2018-10-05T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,a5332b7b-2420-402b-a2fa-b283dff60c7d,133,Pneumococcal conjugate PCV 13,140.52
+2018-10-05T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,a5332b7b-2420-402b-a2fa-b283dff60c7d,83,Hep A  ped/adol  2 dose,140.52
+2019-12-14T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,4e7ba794-f67c-45a1-ab6c-29df969ffd98,140,Influenza  seasonal  injectable  preservative free,140.52
+2019-12-14T06:21:56Z,b1e9b0b9-da6e-4f68-b603-bd896a50ca86,4e7ba794-f67c-45a1-ab6c-29df969ffd98,114,meningococcal MCV4P,140.52
+2019-01-04T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,7ac493f1-fb2b-4bc9-9583-82ec321992a8,20,DTaP,140.52
+2019-07-05T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,ffc9e147-4995-4051-8fad-00b5acfea681,140,Influenza  seasonal  injectable  preservative free,140.52
+2020-01-03T03:08:42Z,72c0b9ce-7aa4-430b-aaff-bd0ce7846e55,7776525a-7762-4a97-a705-a2f7a19ad35b,83,Hep A  ped/adol  2 dose,140.52
+2019-05-15T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,c0e77238-8dba-4f59-aef0-3067164c611a,8,Hep B  adolescent or pediatric,140.52
+2019-06-19T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,47a62056-2f39-4c39-a3bd-f12069d65a5e,8,Hep B  adolescent or pediatric,140.52
+2019-08-21T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,0cf8d22d-9a41-4369-a0de-12ed6b8b0016,49,Hib (PRP-OMP),140.52
+2019-08-21T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,0cf8d22d-9a41-4369-a0de-12ed6b8b0016,119,rotavirus  monovalent,140.52
+2019-08-21T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,0cf8d22d-9a41-4369-a0de-12ed6b8b0016,10,IPV,140.52
+2019-08-21T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,0cf8d22d-9a41-4369-a0de-12ed6b8b0016,20,DTaP,140.52
+2019-08-21T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,0cf8d22d-9a41-4369-a0de-12ed6b8b0016,133,Pneumococcal conjugate PCV 13,140.52
+2019-10-23T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,b1db8760-cdd7-4bb5-ab4e-8e5f1438dc84,49,Hib (PRP-OMP),140.52
+2019-10-23T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,b1db8760-cdd7-4bb5-ab4e-8e5f1438dc84,119,rotavirus  monovalent,140.52
+2019-10-23T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,b1db8760-cdd7-4bb5-ab4e-8e5f1438dc84,10,IPV,140.52
+2019-10-23T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,b1db8760-cdd7-4bb5-ab4e-8e5f1438dc84,20,DTaP,140.52
+2019-10-23T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,b1db8760-cdd7-4bb5-ab4e-8e5f1438dc84,133,Pneumococcal conjugate PCV 13,140.52
+2020-01-22T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,9d95e547-6c40-46f5-94ad-38768b376d64,10,IPV,140.52
+2020-01-22T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,9d95e547-6c40-46f5-94ad-38768b376d64,140,Influenza  seasonal  injectable  preservative free,140.52
+2020-01-22T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,9d95e547-6c40-46f5-94ad-38768b376d64,20,DTaP,140.52
+2020-01-22T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,9d95e547-6c40-46f5-94ad-38768b376d64,133,Pneumococcal conjugate PCV 13,140.52
+2020-01-22T06:27:24Z,01207ecd-9dff-4754-8887-4652eda231e2,9d95e547-6c40-46f5-94ad-38768b376d64,8,Hep B  adolescent or pediatric,140.52
+2010-05-22T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,f249d644-2620-45d7-8838-5177dd08d749,140,Influenza  seasonal  injectable  preservative free,140.52
+2010-05-22T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,f249d644-2620-45d7-8838-5177dd08d749,52,Hep A  adult,140.52
+2012-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,b3782078-50b5-45d9-b54f-4834a849e516,140,Influenza  seasonal  injectable  preservative free,140.52
+2012-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,b3782078-50b5-45d9-b54f-4834a849e516,113,Td (adult) preservative free,140.52
+2012-05-26T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,b3782078-50b5-45d9-b54f-4834a849e516,52,Hep A  adult,140.52
+2014-05-31T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,6dea4fe5-d4f6-4e13-a941-b1f86cad4160,140,Influenza  seasonal  injectable  preservative free,140.52
+2016-06-04T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,37d6f993-7eca-442b-a614-c371cc3417e6,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-06-09T15:35:36Z,b58731cc-2d8b-4c2d-b327-4cab771af3ef,b1c23c09-af7a-472c-afd6-3687b08201dc,140,Influenza  seasonal  injectable  preservative free,140.52
+2016-07-04T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,be9f81ca-bf30-444e-afe9-a0e2aab9d4b0,8,Hep B  adolescent or pediatric,140.52
+2016-08-08T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,a197850e-2b82-49f6-a6f0-bd38e5216afe,8,Hep B  adolescent or pediatric,140.52
+2016-10-10T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,808a7342-ccfe-4210-b96b-4a48ae065fde,49,Hib (PRP-OMP),140.52
+2016-10-10T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,808a7342-ccfe-4210-b96b-4a48ae065fde,119,rotavirus  monovalent,140.52
+2016-10-10T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,808a7342-ccfe-4210-b96b-4a48ae065fde,10,IPV,140.52
+2016-10-10T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,808a7342-ccfe-4210-b96b-4a48ae065fde,20,DTaP,140.52
+2016-10-10T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,808a7342-ccfe-4210-b96b-4a48ae065fde,133,Pneumococcal conjugate PCV 13,140.52
+2016-12-12T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,8563a749-8476-4423-89b7-10234ca011de,49,Hib (PRP-OMP),140.52
+2016-12-12T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,8563a749-8476-4423-89b7-10234ca011de,119,rotavirus  monovalent,140.52
+2016-12-12T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,8563a749-8476-4423-89b7-10234ca011de,10,IPV,140.52
+2016-12-12T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,8563a749-8476-4423-89b7-10234ca011de,20,DTaP,140.52
+2016-12-12T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,8563a749-8476-4423-89b7-10234ca011de,133,Pneumococcal conjugate PCV 13,140.52
+2017-03-13T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,c862f2c1-00ec-42a6-9973-8d736012bad3,10,IPV,140.52
+2017-03-13T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,c862f2c1-00ec-42a6-9973-8d736012bad3,140,Influenza  seasonal  injectable  preservative free,140.52
+2017-03-13T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,c862f2c1-00ec-42a6-9973-8d736012bad3,20,DTaP,140.52
+2017-03-13T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,c862f2c1-00ec-42a6-9973-8d736012bad3,133,Pneumococcal conjugate PCV 13,140.52
+2017-03-13T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,c862f2c1-00ec-42a6-9973-8d736012bad3,8,Hep B  adolescent or pediatric,140.52
+2017-09-11T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,80dd1fbc-9060-4c95-bb05-b9de758ae9ab,49,Hib (PRP-OMP),140.52
+2017-09-11T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,80dd1fbc-9060-4c95-bb05-b9de758ae9ab,21,varicella,140.52
+2017-09-11T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,80dd1fbc-9060-4c95-bb05-b9de758ae9ab,3,MMR,140.52
+2017-09-11T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,80dd1fbc-9060-4c95-bb05-b9de758ae9ab,133,Pneumococcal conjugate PCV 13,140.52
+2017-09-11T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,80dd1fbc-9060-4c95-bb05-b9de758ae9ab,83,Hep A  ped/adol  2 dose,140.52
+2017-12-11T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,063bb55e-ccaa-4877-8146-6bf94f05a546,20,DTaP,140.52
+2018-06-11T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,39d27e03-6fb8-436a-9a23-7ade4d20ca84,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-12-10T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,7d3b3e5a-0d42-448f-94fe-57085c3cf9d1,83,Hep A  ped/adol  2 dose,140.52
+2019-06-10T10:08:35Z,cfee79fc-df05-476e-b274-43e09ea345db,82cc7ca1-0f0f-4217-acb9-927fa3332105,140,Influenza  seasonal  injectable  preservative free,140.52
+2010-12-05T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,28ccd3b4-37e8-4298-996b-defb9ae4b190,140,Influenza  seasonal  injectable  preservative free,140.52
+2011-12-11T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,9a436246-3038-4ff9-b4f4-ab0bdd1906b1,140,Influenza  seasonal  injectable  preservative free,140.52
+2012-12-16T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,29807602-a6fc-4cb6-9f91-1040aa3b4b7d,140,Influenza  seasonal  injectable  preservative free,140.52
+2013-12-22T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,fff6ffb6-ea12-4a67-b7cb-93a401048fab,140,Influenza  seasonal  injectable  preservative free,140.52
+2014-12-28T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,4dbe2f2f-902a-479d-851d-4303d1fa9978,140,Influenza  seasonal  injectable  preservative free,140.52
+2016-01-03T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,833cee6a-2c84-4ca3-83d3-32f3536d6ffd,115,Tdap,140.52
+2016-01-03T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,833cee6a-2c84-4ca3-83d3-32f3536d6ffd,140,Influenza  seasonal  injectable  preservative free,140.52
+2016-01-03T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,833cee6a-2c84-4ca3-83d3-32f3536d6ffd,62,HPV  quadrivalent,140.52
+2016-01-03T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,833cee6a-2c84-4ca3-83d3-32f3536d6ffd,114,meningococcal MCV4P,140.52
+2017-01-08T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,5dbaf623-cd69-4b57-a210-e8d66c618110,140,Influenza  seasonal  injectable  preservative free,140.52
+2017-01-08T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,5dbaf623-cd69-4b57-a210-e8d66c618110,62,HPV  quadrivalent,140.52
+2018-01-14T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,2258fbcd-a69d-4a27-9436-0fc424bfb746,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-01-14T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,2258fbcd-a69d-4a27-9436-0fc424bfb746,62,HPV  quadrivalent,140.52
+2019-01-20T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,4022331c-bdd9-444c-ae0b-efc19905c024,140,Influenza  seasonal  injectable  preservative free,140.52
+2020-01-26T17:52:02Z,ad2e9916-4979-40fc-a8c0-68651a0cb5a6,ef8ec185-2387-418e-a89b-c23a7a93a41d,140,Influenza  seasonal  injectable  preservative free,140.52
+2010-09-01T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,f94ea907-b882-4f51-85e2-d1f9367748aa,140,Influenza  seasonal  injectable  preservative free,140.52
+2013-09-04T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,fcc4db6a-a6e3-4eab-8193-e44e6bc3f181,140,Influenza  seasonal  injectable  preservative free,140.52
+2013-09-04T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,fcc4db6a-a6e3-4eab-8193-e44e6bc3f181,113,Td (adult) preservative free,140.52
+2013-09-04T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,fcc4db6a-a6e3-4eab-8193-e44e6bc3f181,43,Hep B  adult,140.52
+2013-09-04T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,fcc4db6a-a6e3-4eab-8193-e44e6bc3f181,114,meningococcal MCV4P,140.52
+2016-09-07T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,7d6453c6-a813-4c30-a94c-6ef34972efce,140,Influenza  seasonal  injectable  preservative free,140.52
+2019-09-11T06:54:57Z,bfb6537b-535a-4f31-9a56-073220f96a17,adae56f4-258a-4ffd-b56c-da4f14f26037,140,Influenza  seasonal  injectable  preservative free,140.52
+2010-08-18T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,bd00bbc6-5909-48a6-8d87-b42992d3edb6,140,Influenza  seasonal  injectable  preservative free,140.52
+2010-08-18T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,bd00bbc6-5909-48a6-8d87-b42992d3edb6,113,Td (adult) preservative free,140.52
+2010-08-18T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,bd00bbc6-5909-48a6-8d87-b42992d3edb6,43,Hep B  adult,140.52
+2010-08-18T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,bd00bbc6-5909-48a6-8d87-b42992d3edb6,114,meningococcal MCV4P,140.52
+2011-08-24T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,fe470056-314a-40a4-88f9-c7f2a03e8fe4,140,Influenza  seasonal  injectable  preservative free,140.52
+2011-08-24T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,fe470056-314a-40a4-88f9-c7f2a03e8fe4,43,Hep B  adult,140.52
+2012-08-29T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,d84695f8-5e20-4916-b238-ab3ed94670c5,140,Influenza  seasonal  injectable  preservative free,140.52
+2013-09-04T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,606876bf-b73e-44a7-b472-bc9f12d4fa32,140,Influenza  seasonal  injectable  preservative free,140.52
+2014-09-10T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,86ce6efa-c30b-4ecc-a157-5ac125ac2987,140,Influenza  seasonal  injectable  preservative free,140.52
+2015-09-16T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,c1722aa8-1d1b-49eb-9fe3-d7b08699ce72,140,Influenza  seasonal  injectable  preservative free,140.52
+2016-09-21T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,048fbf43-41b0-4c3b-9796-b44223529c06,140,Influenza  seasonal  injectable  preservative free,140.52
+2017-09-27T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,d49fe084-ed1f-4c09-b496-8c8f764ac74d,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-10-03T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,7e48aeba-910b-4a62-95f4-9e38b62f009d,140,Influenza  seasonal  injectable  preservative free,140.52
+2019-10-09T23:09:32Z,83719bd7-7a41-4c87-93f9-c5de4db6a14a,9de09991-b705-4b0f-a452-1a233cec5fb7,140,Influenza  seasonal  injectable  preservative free,140.52
+2010-11-10T18:19:08Z,76982e06-f8b8-4509-9ca3-65a99c8650fe,f82e4624-71cb-4b5f-9061-9572e18f62c1,140,Influenza  seasonal  injectable  preservative free,140.52
+2013-11-13T18:19:08Z,76982e06-f8b8-4509-9ca3-65a99c8650fe,d7787e57-eabb-428c-b43e-68758c02e855,140,Influenza  seasonal  injectable  preservative free,140.52
+2013-11-13T18:19:08Z,76982e06-f8b8-4509-9ca3-65a99c8650fe,d7787e57-eabb-428c-b43e-68758c02e855,113,Td (adult) preservative free,140.52
+2016-11-16T18:19:08Z,76982e06-f8b8-4509-9ca3-65a99c8650fe,994b6dd1-e838-46fe-b1d5-52c799a105a7,140,Influenza  seasonal  injectable  preservative free,140.52
+2019-11-20T18:19:08Z,76982e06-f8b8-4509-9ca3-65a99c8650fe,544cf1e3-43f6-4a73-94d8-e183390d9468,140,Influenza  seasonal  injectable  preservative free,140.52
+2011-03-08T18:58:37Z,2ffe9369-24e4-414b-8973-258fad09313a,5b068f24-1090-4b28-9c70-1894994121a2,140,Influenza  seasonal  injectable  preservative free,140.52
+2012-03-13T18:58:37Z,2ffe9369-24e4-414b-8973-258fad09313a,7dc17fd8-4759-4070-a0bd-7e833cfc422b,140,Influenza  seasonal  injectable  preservative free,140.52
+2013-03-19T18:58:37Z,2ffe9369-24e4-414b-8973-258fad09313a,e096536f-bba2-4c95-930e-044cc4f5c3a0,140,Influenza  seasonal  injectable  preservative free,140.52
+2014-03-25T18:58:37Z,2ffe9369-24e4-414b-8973-258fad09313a,d3a9fc42-b7f5-4ea1-ba2c-28a3bec4cb53,140,Influenza  seasonal  injectable  preservative free,140.52
+2015-03-31T18:58:37Z,2ffe9369-24e4-414b-8973-258fad09313a,e2b9a616-825f-42bd-82c8-15a692bb16b6,140,Influenza  seasonal  injectable  preservative free,140.52
+2016-04-05T18:58:37Z,2ffe9369-24e4-414b-8973-258fad09313a,0978b6b3-7bea-4b77-94bc-4c6b19a42d7b,140,Influenza  seasonal  injectable  preservative free,140.52
+2017-04-11T18:58:37Z,2ffe9369-24e4-414b-8973-258fad09313a,8e3d93cb-360f-4920-bc02-09618620e5be,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-04-17T18:58:37Z,2ffe9369-24e4-414b-8973-258fad09313a,9fd64236-8082-4616-a9df-1b0705504132,140,Influenza  seasonal  injectable  preservative free,140.52
+2019-04-23T18:58:37Z,2ffe9369-24e4-414b-8973-258fad09313a,8932b4fd-535f-4a25-a489-68c455d92bb6,140,Influenza  seasonal  injectable  preservative free,140.52
+2020-04-28T18:58:37Z,2ffe9369-24e4-414b-8973-258fad09313a,b9241af9-8511-44e8-8c5b-1fde71293c0f,140,Influenza  seasonal  injectable  preservative free,140.52
+2020-04-28T18:58:37Z,2ffe9369-24e4-414b-8973-258fad09313a,b9241af9-8511-44e8-8c5b-1fde71293c0f,113,Td (adult) preservative free,140.52
+2010-11-09T02:23:54Z,e4f1bd35-93ae-418b-b8cf-d39c3fbb069c,ab94ce39-0886-4d77-876d-0a98db7a2212,140,Influenza  seasonal  injectable  preservative free,140.52
+2011-11-15T02:23:54Z,e4f1bd35-93ae-418b-b8cf-d39c3fbb069c,e554839e-5858-48aa-b55f-10983688c2db,140,Influenza  seasonal  injectable  preservative free,140.52
+2012-11-20T02:23:54Z,e4f1bd35-93ae-418b-b8cf-d39c3fbb069c,eb0030b1-f420-429b-89aa-366b5fef3b3a,140,Influenza  seasonal  injectable  preservative free,140.52
+2013-11-26T02:23:54Z,e4f1bd35-93ae-418b-b8cf-d39c3fbb069c,c31cb91b-bba1-492f-8314-17c0ed65f657,140,Influenza  seasonal  injectable  preservative free,140.52
+2014-12-02T02:23:54Z,e4f1bd35-93ae-418b-b8cf-d39c3fbb069c,1ae115bc-2dd6-433a-828a-5d76b72f666f,140,Influenza  seasonal  injectable  preservative free,140.52
+2015-12-08T02:23:54Z,e4f1bd35-93ae-418b-b8cf-d39c3fbb069c,ed05cb8b-542a-4ac5-b803-107e9b823a85,140,Influenza  seasonal  injectable  preservative free,140.52
+2016-12-13T02:23:54Z,e4f1bd35-93ae-418b-b8cf-d39c3fbb069c,8eb7a973-8aba-4ba2-bdaa-21dfbfa24f4a,140,Influenza  seasonal  injectable  preservative free,140.52
+2017-12-19T02:23:54Z,e4f1bd35-93ae-418b-b8cf-d39c3fbb069c,730dcf94-9d58-459d-a835-77e421b5e8fb,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-12-25T02:23:54Z,e4f1bd35-93ae-418b-b8cf-d39c3fbb069c,96dbf084-2762-4339-b458-ac26e658cd91,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-12-25T02:23:54Z,e4f1bd35-93ae-418b-b8cf-d39c3fbb069c,96dbf084-2762-4339-b458-ac26e658cd91,113,Td (adult) preservative free,140.52
+2019-12-31T02:23:54Z,e4f1bd35-93ae-418b-b8cf-d39c3fbb069c,a22f6476-3c37-4bf3-ba13-42a047df82b7,140,Influenza  seasonal  injectable  preservative free,140.52
+2011-01-26T02:08:27Z,86b97fc7-ae8f-4e0d-8e66-db68f36e7a76,0ac6fe9a-226f-49e7-acaf-e409a0c22546,121,zoster,140.52
+2011-01-26T02:08:27Z,86b97fc7-ae8f-4e0d-8e66-db68f36e7a76,0ac6fe9a-226f-49e7-acaf-e409a0c22546,140,Influenza  seasonal  injectable  preservative free,140.52
+2011-01-26T02:08:27Z,86b97fc7-ae8f-4e0d-8e66-db68f36e7a76,0ac6fe9a-226f-49e7-acaf-e409a0c22546,113,Td (adult) preservative free,140.52
+2012-02-01T02:08:27Z,86b97fc7-ae8f-4e0d-8e66-db68f36e7a76,e566b1fe-1e73-40b1-87af-bc6a543722c2,140,Influenza  seasonal  injectable  preservative free,140.52
+2013-02-06T02:08:27Z,86b97fc7-ae8f-4e0d-8e66-db68f36e7a76,ab608375-7cee-4b9d-8d8e-79dc7ca41d4f,140,Influenza  seasonal  injectable  preservative free,140.52
+2014-02-12T02:08:27Z,86b97fc7-ae8f-4e0d-8e66-db68f36e7a76,2e32eddd-148b-4077-8443-10ef6e78bf54,140,Influenza  seasonal  injectable  preservative free,140.52
+2015-02-18T02:08:27Z,86b97fc7-ae8f-4e0d-8e66-db68f36e7a76,bc80b99f-dc81-4edd-8bc9-3afbced19b8b,140,Influenza  seasonal  injectable  preservative free,140.52
+2016-02-24T02:08:27Z,86b97fc7-ae8f-4e0d-8e66-db68f36e7a76,374a50fc-cfaf-426b-a3ff-60d21c85f0b1,140,Influenza  seasonal  injectable  preservative free,140.52
+2017-03-01T02:08:27Z,86b97fc7-ae8f-4e0d-8e66-db68f36e7a76,19328c03-8d1d-48a0-95c9-f6ffbc363b5a,140,Influenza  seasonal  injectable  preservative free,140.52
+2018-03-07T02:08:27Z,86b97fc7-ae8f-4e0d-8e66-db68f36e7a76,5d7dc5fa-1702-4073-9a9b-af2a56ee1748,140,Influenza  seasonal  injectable  preservative free,140.52
