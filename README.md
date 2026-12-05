@@ -1,6 +1,10 @@
-# MedAI HIS — Hệ thống Quản lý Hồ sơ Bệnh án Điện tử tích hợp Trợ lý AI
+# MedAI HIS — Phần mềm Quản lý Hồ sơ Bệnh án Điện tử (HIS) tích hợp Trợ lý AI
 
-**Đồ án Cơ sở 2** — Hệ thống quản lý khám chữa bệnh & Hồ sơ Bệnh án Điện tử (**HSBAĐT**) tích hợp **Trợ lý AI Lâm sàng** (ẩn danh hóa `Pseudo-ID`, kiểm soát Human-in-the-Loop và kiểm toán `NhatKyAI`).
+- **Sinh viên thực hiện:** Tạ Anh Kiệt — MSSV: `235022`
+- **Giảng viên hướng dẫn:** ThS. Võ Văn Phúc
+- **Công nghệ:** ASP.NET Core 9.0 + Dapper, SQL Server (`HIS_AI_DB`), Python FastAPI + scikit-learn, chuẩn liên thông HL7 FHIR R4.
+
+Hệ thống quản lý khám chữa bệnh & Hồ sơ Bệnh án Điện tử (**HSBAĐT**) tích hợp **Trợ lý AI Lâm sàng** (ẩn danh hóa `Pseudo-ID`, kiểm soát Human-in-the-Loop và kiểm toán `NhatKyAI`).
 
 ---
 
