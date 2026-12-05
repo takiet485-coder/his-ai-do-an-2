@@ -1,6 +1,23 @@
-# G4.3 — Hướng dẫn Triển khai Thử nghiệm (Deploy Local) & Kịch bản Quay Video Demo
+# G4.3 — Triển khai Thử nghiệm (Deploy) & Video Demo Luồng Web + AI Thực tế
 
-## 1. Kiến trúc Triển khai Hệ thống (3 tầng thực tế)
+## 1. Sản phẩm Đầu ra Đã Hoàn thiện
+
+- **Video Demo thực tế (HD 1366×768, H.264 MP4, có phụ đề tiếng Việt 7 bước):**
+  - Tệp video: `demo/MedAI_HIS_Demo_G4_3.mp4` (~3 MB, phát trực tiếp trên Windows Media Player / PowerPoint / Google Drive)
+  - Mã nguồn tái lập quay tự động: `demo/record_demo.py`
+- **6 ảnh chụp màn hình sắc nét phục vụ báo cáo Word & Slide bảo vệ:**
+  1. `demo/screenshots/01_fastapi_swagger.png` — Swagger REST API FastAPI (`AI-01`..`AI-04`)
+  2. `demo/screenshots/02_dashboard_sql.png` — Tổng quan phòng khám kết nối trực tiếp SQL Server
+  3. `demo/screenshots/03_encounter_ai_icd10.png` — Khám bệnh, 5 thẻ sinh hiệu & FastAPI AI-02 gợi ý Top-1 `J18.9`
+  4. `demo/screenshots/04_rx_allergy_interaction.png` — Kê đơn thuốc: chặn dị ứng `Amoxicillin` & cảnh báo `Warfarin + Aspirin` mức CAO
+  5. `demo/screenshots/05_emr_ai_summary_sign.png` — HSBAĐT: AI-04 Kiểm tra đầy đủ (`75% • 5ms`) & AI-01 Tóm tắt bệnh án (`FastAPI • 8ms`)
+  6. `demo/screenshots/06_nhatky_ai_sql.png` — Kiểm toán bảng `NhatKyAI` lưu vết thực trong SQL Server
+- **Gói Triển khai (Deploy) đa phương án:**
+  - **Local Production Release:** Bản biên dịch Release tại `deploy/web-his-release/` + tệp khởi chạy 1-click `deploy/Chay_Deploy_Release.bat`.
+  - **Container Docker:** `docker-compose.yml`, `web-his/Dockerfile`, `ai-service/Dockerfile`.
+  - **Cloud Deploy (Render Blueprint):** `render.yaml` (triển khai dịch vụ FastAPI AI trực tiếp từ GitHub).
+
+## 2. Kiến trúc Triển khai Hệ thống (3 tầng thực tế)
 
 | Thành phần | Công nghệ | Địa chỉ / Cổng | Thư mục nguồn |
 | :--- | :--- | :--- | :--- |

@@ -1,6 +1,7 @@
 # .NET / ASP.NET Core build outputs
 web-his/bin/
 web-his/obj/
+deploy/web-his-release/
 *.user
 *.suo
 .vs/

@@ -74,7 +74,8 @@
     isNewPatientMode: false,
     aiAnalysis: null,
     aiLatencyMs: null,
-    aiSource: 'FastAPI-ML'
+    aiSource: 'FastAPI-ML',
+    liveSummaryByDk: {}
   };
 
   state.currentRole = state.roles[0];
@@ -776,8 +777,14 @@
       stamp.classList.add('hidden');
     }
 
+    const liveSummaryHtml = state.liveSummaryByDk[dkId];
     const tomTat = g(enc, 'NoiDungTomTat');
-    if (tomTat) {
+    if (liveSummaryHtml) {
+      document.getElementById('emrSummaryPlaceholder').classList.add('hidden');
+      const out = document.getElementById('emrSummaryOutput');
+      out.classList.remove('hidden');
+      out.innerHTML = liveSummaryHtml;
+    } else if (tomTat) {
       document.getElementById('emrSummaryPlaceholder').classList.add('hidden');
       const out = document.getElementById('emrSummaryOutput');
       out.classList.remove('hidden');
@@ -1252,7 +1259,7 @@
         document.getElementById('emrSummaryPlaceholder').classList.add('hidden');
         const out = document.getElementById('emrSummaryOutput');
         out.classList.remove('hidden');
-        out.innerHTML = `
+        const summaryHtml = `
           <div style="margin-bottom:8px;padding:6px 10px;border-radius:8px;background:#FFF9E6;color:#92400E;font-size:11.5px;font-weight:700;">
             ${esc(d.nhan_kiem_chung || 'Gợi ý từ AI — Cần bác sĩ kiểm chứng')}
           </div>
@@ -1263,6 +1270,8 @@
           <p style="margin:0 0 6px;"><strong>Điều trị &amp; An toàn:</strong> ${esc(nd.dieu_tri_an_toan || '')}</p>
           <div style="margin-top:8px;font-size:11.5px;color:#047857;font-weight:600;">✓ ${esc(d.kiem_tra_trung_thuc || '')}</div>
         `;
+        state.liveSummaryByDk[dkId] = summaryHtml;
+        out.innerHTML = summaryHtml;
         showToast(`AI-01 đã tạo tóm tắt trong ${res.totalLatencyMs}ms và lưu vào NhatKyAI!`, 'success');
         await refreshFromSql();
       } catch (err) {

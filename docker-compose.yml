@@ -1,0 +1,22 @@
+services:
+  ai-service:
+    build:
+      context: ./ai-service
+    container_name: medai-fastapi
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  web-his:
+    build:
+      context: ./web-his
+    container_name: medai-web-his
+    ports:
+      - "5170:5170"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - AiService__BaseUrl=http://ai-service:8000
+      - ConnectionStrings__HisDb=Server=host.docker.internal\\SQLEXPRESS;Database=HIS_AI_DB;Trusted_Connection=False;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;
+    depends_on:
+      - ai-service
+    restart: unless-stopped
