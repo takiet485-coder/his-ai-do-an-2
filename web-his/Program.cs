@@ -630,7 +630,7 @@ app.MapGet("/api/benhnhan", async () =>
 
 app.MapPost("/api/benhnhan", async (TiepDonDto dto, HttpContext ctx) =>
 {
-    if (await RequireRoleAsync(ctx, new[] { "doctor", "receptionist" }, "TiepDonBenhNhan", "BenhNhan") is { } denied) return denied;
+    if (await RequireRoleAsync(ctx, new[] { "receptionist" }, "TiepDonBenhNhan", "BenhNhan") is { } denied) return denied;
     if (string.IsNullOrWhiteSpace(dto.HoTen) || string.IsNullOrWhiteSpace(dto.CCCD))
         return Results.BadRequest(new { thongBao = "Vui lòng nhập đầy đủ Họ tên và Số CCCD." });
 
@@ -693,7 +693,7 @@ app.MapPost("/api/benhnhan", async (TiepDonDto dto, HttpContext ctx) =>
 
 app.MapPut("/api/benhnhan/{id:int}", async (int id, CapNhatBenhNhanDto dto, HttpContext ctx) =>
 {
-    if (await RequireRoleAsync(ctx, new[] { "doctor", "receptionist" }, "CapNhatBenhNhan", "BenhNhan", id.ToString()) is { } denied) return denied;
+    if (await RequireRoleAsync(ctx, new[] { "receptionist" }, "CapNhatBenhNhan", "BenhNhan", id.ToString()) is { } denied) return denied;
     using var conn = new SqlConnection(connStr);
     await conn.OpenAsync();
     using var tx = conn.BeginTransaction();
@@ -731,7 +731,7 @@ app.MapPut("/api/benhnhan/{id:int}", async (int id, CapNhatBenhNhanDto dto, Http
 
 app.MapPost("/api/benhnhan/{id:int}/diung", async (int id, DiUngDto dto, HttpContext ctx) =>
 {
-    if (await RequireRoleAsync(ctx, new[] { "doctor", "receptionist" }, "KhaiBaoDiUng", "DiUngBenhNhan", id.ToString()) is { } denied) return denied;
+    if (await RequireRoleAsync(ctx, new[] { "receptionist" }, "KhaiBaoDiUng", "DiUngBenhNhan", id.ToString()) is { } denied) return denied;
     if (string.IsNullOrWhiteSpace(dto.HoatChatDiUng))
         return Results.BadRequest(new { thongBao = "Vui lòng nhập tên hoạt chất dị ứng." });
 
@@ -747,7 +747,7 @@ app.MapPost("/api/benhnhan/{id:int}/diung", async (int id, DiUngDto dto, HttpCon
 
 app.MapDelete("/api/diung/{maDiUng:int}", async (int maDiUng, HttpContext ctx) =>
 {
-    if (await RequireRoleAsync(ctx, new[] { "doctor", "receptionist" }, "XoaDiUng", "DiUngBenhNhan", maDiUng.ToString()) is { } denied) return denied;
+    if (await RequireRoleAsync(ctx, new[] { "receptionist" }, "XoaDiUng", "DiUngBenhNhan", maDiUng.ToString()) is { } denied) return denied;
     using var conn = new SqlConnection(connStr);
     await conn.ExecuteAsync("DELETE FROM DiUngBenhNhan WHERE MaDiUng = @maDiUng", new { maDiUng });
     return Results.Ok(new { thongBao = "Đã xóa dị ứng khỏi SQL Server." });
@@ -1028,7 +1028,7 @@ app.MapPost("/api/dotkham/{id:int}/kyso", async (int id, KySoDto dto, HttpContex
 
 app.MapGet("/api/nhatky-ai", async (HttpContext ctx) =>
 {
-    if (await RequireRoleAsync(ctx, new[] { "doctor", "admin" }, "XemNhatKyAI", "NhatKyAI") is { } denied) return denied;
+    if (await RequireRoleAsync(ctx, new[] { "admin" }, "XemNhatKyAI", "NhatKyAI") is { } denied) return denied;
     using var conn = new SqlConnection(connStr);
     var rows = await conn.QueryAsync(@"
         SELECT TOP 50 ai.*, ISNULL(nd.HoTen, N'Bác sĩ') AS TenBacSi
@@ -1061,8 +1061,9 @@ app.MapPost("/api/nhatky-ai", async (GhiNhatKyAiDto dto, HttpContext ctx) =>
     return Results.Ok(new { maNhatKyAI = newId, thongBao = "Đã lưu vết quyết định AI vào bảng NhatKyAI." });
 });
 
-app.MapGet("/api/nhatky-truycap", async () =>
+app.MapGet("/api/nhatky-truycap", async (HttpContext ctx) =>
 {
+    if (await RequireRoleAsync(ctx, new[] { "admin" }, "XemNhatKyTruyCap", "NhatKyTruyCap") is { } denied) return denied;
     using var conn = new SqlConnection(connStr);
     var rows = await conn.QueryAsync("SELECT TOP 50 * FROM NhatKyTruyCap ORDER BY MaNhatKy DESC");
     return Results.Ok(rows.Select(r => (IDictionary<string, object>)r));

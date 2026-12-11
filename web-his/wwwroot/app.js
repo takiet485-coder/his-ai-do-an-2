@@ -25,10 +25,10 @@
       user: 'BS. Tạ Anh Kiệt',
       username: 'bs.kiet',
       avatar: 'TK',
-      scope: 'Toàn quyền lâm sàng: Khám bệnh, CLS, ICD-10, Kê đơn thuốc, Duyệt gợi ý AI và Ký số HSBAĐT.',
-      perms: ['Khám bệnh', 'ICD-10', 'Kê đơn', 'Duyệt AI', 'Ký HSBAĐT'],
-      deniedPerms: [],
-      allowedScreens: ['dashboard', 'reception', 'encounter', 'emr', 'login', 'admin'],
+      scope: 'Chuyên môn lâm sàng: Khám bệnh, CLS, ICD-10, Kê đơn thuốc, Duyệt gợi ý AI và Ký số HSBAĐT. KHÔNG tiếp đón hành chính thay Lễ tân và KHÔNG mở Nhật ký kiểm toán của Admin.',
+      perms: ['Tổng quan', 'Khám & Kê đơn', 'Duyệt AI', 'Ký số HSBAĐT'],
+      deniedPerms: ['Tiếp đón BN', 'Nhật ký AI'],
+      allowedScreens: ['dashboard', 'encounter', 'emr', 'login'],
       defaultScreen: 'encounter'
     },
     {
@@ -310,7 +310,9 @@
     if (dashReceptionBtn) {
       const canRec = canAccessScreen('reception');
       dashReceptionBtn.classList.toggle('btn-rbac-locked', !canRec);
-      dashReceptionBtn.title = canRec ? 'Tiếp đón bệnh nhân mới' : 'Bị chặn (RBAC): Admin không trực tiếp tiếp đón bệnh nhân';
+      dashReceptionBtn.title = canRec
+        ? 'Tiếp đón bệnh nhân mới'
+        : 'Bị chặn (RBAC): Chỉ Nhân viên / Lễ tân mới có quyền tiếp đón bệnh nhân';
     }
     if (dashEncounterBtn) {
       const canEnc = canAccessScreen('encounter');

@@ -209,11 +209,12 @@ def main() -> None:
         return "Chặn kê Amoxicillin cho BN dị ứng (HTTP 400) & tự ghi log NhatKyAI"
 
     def tc16():
-        r = client.get(f"{WEB_URL}/api/nhatky-ai")
+        hdr = {"X-User-Id": "2", "X-User-Role": "admin"}
+        r = client.get(f"{WEB_URL}/api/nhatky-ai", headers=hdr)
         assert r.status_code == 200
         logs = r.json()
         assert len(logs) >= 3
-        return f"Bảng NhatKyAI trong SQL Server đã ghi nhận {len(logs)} bản ghi thật"
+        return f"Admin truy xuất thành công {len(logs)} bản ghi thật từ bảng NhatKyAI"
 
     def tc17():
         # Nhân viên / Lễ tân (lt.mai, MaNguoiDung=4) thử kê đơn & chẩn đoán -> phải bị chặn 403 RBAC
@@ -230,6 +231,18 @@ def main() -> None:
         r2 = client.post(f"{WEB_URL}/api/dotkham/1/thuoc", headers=hdr, json={"maThuoc": 1, "lieuDung": "1v", "soNgayDung": 5})
         assert r1.status_code == 403 and r2.status_code == 403
         return "Chặn Admin khám lâm sàng & kê đơn thuốc (HTTP 403) + ghi vết NhatKyTruyCap"
+
+    def tc19():
+        # Bác sĩ (bs.kiet, MaNguoiDung=1) thử tiếp đón BN mới (Lễ tân) & xem Nhật ký AI (Admin) -> phải bị chặn 403 RBAC
+        hdr = {"X-User-Id": "1", "X-User-Role": "doctor"}
+        r1 = client.post(
+            f"{WEB_URL}/api/benhnhan",
+            headers=hdr,
+            json={"cccd": "099999999999", "hoTen": "Test RBAC", "ngaySinh": "1995-01-01", "gioiTinh": "Nam"},
+        )
+        r2 = client.get(f"{WEB_URL}/api/nhatky-ai", headers=hdr)
+        assert r1.status_code == 403 and r2.status_code == 403
+        return "Chặn Bác sĩ tiếp đón bệnh nhân & xem Nhật ký AI (HTTP 403) + ghi vết NhatKyTruyCap"
 
     run_tc("TC-01", "SQL & Hệ thống", "Kiểm tra kết nối SQL Server HIS_AI_DB", "Kết nối thành công, đủ >= 17 bảng", tc01)
     run_tc("TC-02", "AI Service (G3.2)", "Kiểm tra trạng thái FastAPI & nạp file trọng số .joblib", "Online = true, nạp icd10_model.joblib", tc02)
@@ -249,6 +262,7 @@ def main() -> None:
     run_tc("TC-16", "Kiểm toán AI", "Xác minh dữ liệu lưu thật vào bảng NhatKyAI trên SQL Server", "Có >= 3 bản ghi lưu vết", tc16)
     run_tc("TC-17", "Phân quyền RBAC", "Chặn vai trò Nhân viên/Lễ tân chẩn đoán & ký số HSBAĐT", "HTTP 403 Forbidden + log NhatKyTruyCap", tc17)
     run_tc("TC-18", "Phân quyền RBAC", "Chặn vai trò Admin khám lâm sàng & kê đơn thuốc", "HTTP 403 Forbidden + log NhatKyTruyCap", tc18)
+    run_tc("TC-19", "Phân quyền RBAC", "Chặn vai trò Bác sĩ tiếp đón bệnh nhân & xem Nhật ký AI", "HTTP 403 Forbidden + log NhatKyTruyCap", tc19)
 
     # ---------- BENCHMARK HIỆU NĂNG & TỐI ƯU ĐỘ TRỄ (G4.2) ----------
     sample_payload = {
