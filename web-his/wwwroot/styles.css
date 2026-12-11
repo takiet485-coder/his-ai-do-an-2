@@ -1680,6 +1680,25 @@ code {
 .rbac-scope { font-size: 12.5px; color: var(--text-muted); }
 .rbac-perms { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
 .perm-chip { font-size: 11px; padding: 2px 9px; border-radius: 6px; background: #FFFFFF; color: var(--royal-dark); font-weight: 600; }
+.perm-chip-denied { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+
+.nav-item.nav-locked {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.nav-item.nav-locked:hover {
+  background: rgba(239, 68, 68, 0.14);
+  color: #FCA5A5;
+}
+.nav-lock-icon {
+  font-size: 11px;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+.btn-rbac-locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
 
 /* ==================== TOASTS ==================== */
 .toast-container {

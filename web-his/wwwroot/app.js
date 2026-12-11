@@ -25,19 +25,23 @@
       user: 'BS. Tạ Anh Kiệt',
       username: 'bs.kiet',
       avatar: 'TK',
-      scope: 'Khám lâm sàng, chọn mã ICD-10, kê đơn thuốc, duyệt gợi ý AI và ký xác nhận HSBAĐT.',
+      scope: 'Toàn quyền lâm sàng: Khám bệnh, CLS, ICD-10, Kê đơn thuốc, Duyệt gợi ý AI và Ký số HSBAĐT.',
       perms: ['Khám bệnh', 'ICD-10', 'Kê đơn', 'Duyệt AI', 'Ký HSBAĐT'],
+      deniedPerms: [],
+      allowedScreens: ['dashboard', 'reception', 'encounter', 'emr', 'login', 'admin'],
       defaultScreen: 'encounter'
     },
     {
       id: 'receptionist',
-      name: 'Lễ tân / Tiếp đón',
+      name: 'Nhân viên / Lễ tân',
       maNguoiDung: 4,
       user: 'LT. Trần Ngọc Mai',
       username: 'lt.mai',
       avatar: 'TM',
-      scope: 'Tra cứu bệnh nhân theo CCCD, tạo hồ sơ tiếp đón mới và khai báo tiền sử dị ứng.',
-      perms: ['Tra cứu SQL', 'Tiếp đón mới', 'Khai báo dị ứng'],
+      scope: 'Chỉ tiếp đón: Tra cứu bệnh nhân, tạo hồ sơ hành chính và khai báo tiền sử dị ứng. KHÔNG được khám bệnh, kê đơn hay ký số.',
+      perms: ['Tổng quan', 'Tiếp đón mới', 'Khai báo dị ứng'],
+      deniedPerms: ['Khám & Kê đơn', 'Ký số HSBAĐT', 'Nhật ký AI'],
+      allowedScreens: ['dashboard', 'reception', 'login'],
       defaultScreen: 'reception'
     },
     {
@@ -47,8 +51,10 @@
       user: 'Quản trị Hệ thống',
       username: 'admin',
       avatar: 'AD',
-      scope: 'Quản lý tài khoản người dùng và theo dõi bảng Nhật ký AI (NhatKyAI) trong SQL Server.',
-      perms: ['Phân quyền', 'Xem NhatKyAI', 'Quản trị SQL'],
+      scope: 'Quản trị phân quyền & kiểm toán Nhật ký AI (NhatKyAI). KHÔNG được trực tiếp khám bệnh, kê đơn hay ký số thay bác sĩ.',
+      perms: ['Tổng quan', 'Phân quyền', 'Xem NhatKyAI'],
+      deniedPerms: ['Tiếp đón BN', 'Khám & Kê đơn', 'Ký số HSBAĐT'],
+      allowedScreens: ['dashboard', 'login', 'admin'],
       defaultScreen: 'admin'
     }
   ];
@@ -78,7 +84,8 @@
     liveSummaryByDk: {}
   };
 
-  state.currentRole = state.roles[0];
+  const savedRoleId = sessionStorage.getItem('medai_role_id');
+  state.currentRole = state.roles.find((r) => r.id === savedRoleId) || state.roles[0];
 
   // ---------- 1. TIỆN ÍCH ----------
   function esc(str) {
@@ -128,11 +135,19 @@
     }, 3400);
   }
 
-  async function apiFetch(url, options) {
-    const res = await fetch(url, options);
+  async function apiFetch(url, options = {}) {
+    const headers = Object.assign(
+      {
+        'X-User-Id': String(state.currentRole?.maNguoiDung || 1),
+        'X-User-Role': state.currentRole?.id || 'doctor'
+      },
+      options.headers || {}
+    );
+    const res = await fetch(url, { ...options, headers });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       const err = new Error(data.thongBao || `Lỗi máy chủ (${res.status})`);
+      err.status = res.status;
       err.data = data;
       throw err;
     }
@@ -263,8 +278,55 @@
     });
   }
 
-  // ---------- 4. ĐIỀU HƯỚNG ----------
+  // ---------- 4. ĐIỀU HƯỚNG & KIỂM SOÁT PHÂN QUYỀN RBAC ----------
+  function canAccessScreen(screenId) {
+    const allowed = state.currentRole?.allowedScreens || ['dashboard', 'login'];
+    return allowed.includes(screenId);
+  }
+
+  function updateSidebarRbacLocks() {
+    document.querySelectorAll('.nav-item[data-screen]').forEach((btn) => {
+      const sc = btn.dataset.screen;
+      const allowed = canAccessScreen(sc);
+      btn.classList.toggle('nav-locked', !allowed);
+      btn.title = allowed
+        ? SCREEN_TITLES[sc] || ''
+        : `Bị khóa (RBAC): Vai trò "${state.currentRole.name}" không có quyền vào "${SCREEN_TITLES[sc]}"`;
+
+      let lockBadge = btn.querySelector('.nav-lock-icon');
+      if (!allowed && !lockBadge) {
+        lockBadge = document.createElement('span');
+        lockBadge.className = 'nav-lock-icon';
+        lockBadge.textContent = '🔒';
+        btn.appendChild(lockBadge);
+      } else if (allowed && lockBadge) {
+        lockBadge.remove();
+      }
+    });
+
+    // Cập nhật nút trên header Dashboard theo đúng quyền
+    const dashReceptionBtn = document.querySelector('#screen-dashboard [data-go-screen="reception"]');
+    const dashEncounterBtn = document.querySelector('#screen-dashboard [data-go-screen="encounter"]');
+    if (dashReceptionBtn) {
+      const canRec = canAccessScreen('reception');
+      dashReceptionBtn.classList.toggle('btn-rbac-locked', !canRec);
+      dashReceptionBtn.title = canRec ? 'Tiếp đón bệnh nhân mới' : 'Bị chặn (RBAC): Admin không trực tiếp tiếp đón bệnh nhân';
+    }
+    if (dashEncounterBtn) {
+      const canEnc = canAccessScreen('encounter');
+      dashEncounterBtn.classList.toggle('btn-rbac-locked', !canEnc);
+      dashEncounterBtn.title = canEnc ? 'Mở màn hình khám bệnh' : 'Bị chặn (RBAC): Chỉ Bác sĩ mới được khám bệnh & kê đơn';
+    }
+  }
+
   function switchScreen(screenId) {
+    if (!canAccessScreen(screenId)) {
+      showToast(
+        `Bị chặn (RBAC): Vai trò "${state.currentRole.name}" không có quyền truy cập "${SCREEN_TITLES[screenId] || screenId}"!`,
+        'danger'
+      );
+      return false;
+    }
     document.querySelectorAll('.screen').forEach((el) => {
       el.classList.toggle('active', el.id === 'screen-' + screenId);
     });
@@ -275,6 +337,7 @@
     const suffix = screenId === 'encounter' && enc ? ` (#DK-${g(enc, 'MaDotKham')})` : '';
     document.getElementById('topbarBreadcrumb').textContent = (SCREEN_TITLES[screenId] || '') + suffix;
     if (screenId === 'emr') renderEmr();
+    return true;
   }
 
   function switchEncounterTab(tabId) {
@@ -598,6 +661,11 @@
             : `<span class="text-muted text-xs">Không</span>`;
           const isCurrent = dkId === state.activeDotKhamId;
 
+          const canExamine = canAccessScreen('encounter');
+          const actionHtml = canExamine
+            ? `<button class="btn ${isCurrent ? 'btn-royal' : 'btn-soft-outline'} btn-sm" type="button" data-open-dk="${dkId}">Vào khám &rarr;</button>`
+            : `<button class="btn btn-soft-outline btn-sm btn-rbac-locked" type="button" data-open-dk="${dkId}" title="Chỉ Bác sĩ mới có quyền khám bệnh">🔒 Chỉ Bác sĩ</button>`;
+
           return `
             <tr>
               <td>
@@ -612,11 +680,7 @@
               <td>${esc(g(d, 'TrieuChung') || 'Chưa nhập triệu chứng')}</td>
               <td>${allergyHtml}</td>
               <td><span class="status-pill ${statusCls}">${esc(st)}</span></td>
-              <td class="text-right">
-                <button class="btn ${isCurrent ? 'btn-royal' : 'btn-soft-outline'} btn-sm" type="button" data-open-dk="${dkId}">
-                  Vào khám &rarr;
-                </button>
-              </td>
+              <td class="text-right">${actionHtml}</td>
             </tr>
           `;
         }).join('')
@@ -624,6 +688,10 @@
 
     tbody.querySelectorAll('[data-open-dk]').forEach((btn) => {
       btn.addEventListener('click', async () => {
+        if (!canAccessScreen('encounter')) {
+          showToast(`Bị chặn (RBAC): Vai trò "${state.currentRole.name}" không có quyền thăm khám bệnh nhân!`, 'danger');
+          return;
+        }
         state.activeDotKhamId = Number(btn.dataset.openDk);
         renderEncounter();
         renderDashboard();
@@ -808,14 +876,14 @@
         </div>
         <div class="rbac-scope">${esc(role.scope)}</div>
         <div class="rbac-perms">
-          ${role.perms.map((p) => `<span class="perm-chip">${esc(p)}</span>`).join('')}
+          ${role.perms.map((p) => `<span class="perm-chip">✓ ${esc(p)}</span>`).join('')}
+          ${(role.deniedPerms || []).map((p) => `<span class="perm-chip perm-chip-denied">🔒 ${esc(p)}</span>`).join('')}
         </div>
       `;
       card.addEventListener('click', () => {
         document.getElementById('loginRoleSelect').value = role.id;
         document.getElementById('loginUsername').value = role.username;
-        applyRole(role.id, false);
-        showToast(`Đã chuyển tài khoản SQL: ${role.user}`, 'success');
+        applyRole(role.id, true);
       });
       grid.appendChild(card);
     });
@@ -824,14 +892,22 @@
   function applyRole(roleId, navigate) {
     const found = state.roles.find((r) => r.id === roleId) || state.roles[0];
     state.currentRole = found;
+    sessionStorage.setItem('medai_role_id', found.id);
     document.getElementById('sidebarUserAvatar').textContent = found.avatar;
     document.getElementById('sidebarUserName').textContent = found.user;
     document.getElementById('sidebarUserRole').textContent = found.name;
     document.getElementById('topbarRoleLabel').textContent = `Vai trò: ${found.name}`;
+    document.getElementById('loginRoleSelect').value = found.id;
+    document.getElementById('loginUsername').value = found.username;
+    updateSidebarRbacLocks();
     renderRbacMatrix();
+    renderDashboard();
     if (navigate) {
-      showToast(`Đăng nhập thành công: ${found.user} (${found.name})`, 'success');
+      showToast(`Đã áp dụng quyền: ${found.user} (${found.name})`, 'success');
       switchScreen(found.defaultScreen);
+      if (found.id === 'doctor' && state.activeDotKhamId) {
+        runLiveAiAnalysis(state.activeDotKhamId);
+      }
     }
   }
 
@@ -1165,7 +1241,7 @@
           state.activeDotKhamId = res.maDotKham;
           showToast(`Đã tạo BN #${res.maBenhNhan} & Đợt khám #DK-${res.maDotKham} trong SQL Server!`, 'success');
           await refreshFromSql();
-          switchScreen('encounter');
+          switchScreen(canAccessScreen('encounter') ? 'encounter' : 'dashboard');
         } else {
           await apiFetch(`/api/benhnhan/${state.activePatientId}`, {
             method: 'PUT',
@@ -1320,8 +1396,8 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ tenDangNhap, matKhau })
         });
-        const roleId = document.getElementById('loginRoleSelect').value;
-        applyRole(roleId, true);
+        const realRoleId = res.roleKey || document.getElementById('loginRoleSelect').value;
+        applyRole(realRoleId, true);
         showToast(`Xác thực SQL thành công: ${res.hoTen} (${res.tenVaiTro})`, 'success');
       } catch (err) {
         showToast(err.message || 'Đăng nhập thất bại!', 'danger');
@@ -1333,8 +1409,9 @@
   document.addEventListener('DOMContentLoaded', async () => {
     bindEvents();
     await refreshFromSql(true);
-    switchScreen('encounter');
-    if (state.activeDotKhamId) {
+    const startScreen = canAccessScreen(state.currentRole.defaultScreen) ? state.currentRole.defaultScreen : 'dashboard';
+    switchScreen(startScreen);
+    if (state.currentRole.id === 'doctor' && state.activeDotKhamId) {
       await runLiveAiAnalysis(state.activeDotKhamId);
     }
   });
