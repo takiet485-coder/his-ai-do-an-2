@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261211-rbac" />
+  <link rel="stylesheet" href="styles.css?v=20261211-luxury" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -376,10 +376,10 @@
                     <p class="card-desc">Dữ liệu cận lâm sàng trong SQL Server — tự động gửi sang FastAPI AI khi phân tích ICD-10.</p>
                   </div>
                 </div>
-                <div class="rx-add-bar" style="flex-wrap:wrap;margin-bottom:12px;">
-                  <input id="clsNameInput" class="form-input" style="flex:1.4;min-width:180px;" type="text" placeholder="Tên xét nghiệm (VD: Đường huyết đói, ECG...)" />
-                  <input id="clsResultInput" class="form-input" style="flex:1.6;min-width:200px;" type="text" placeholder="Kết quả (VD: 9.4 mmol/L, HbA1c 8.1%)" />
-                  <select id="clsStatusInput" class="form-select" style="width:140px;">
+                <div class="cls-add-bar">
+                  <input id="clsNameInput" class="form-input" type="text" placeholder="Tên xét nghiệm (VD: Đường huyết, ECG...)" />
+                  <input id="clsResultInput" class="form-input" type="text" placeholder="Kết quả (VD: 9.4 mmol/L, HbA1c 8.1%)" />
+                  <select id="clsStatusInput" class="form-select">
                     <option value="Tăng cao">Tăng cao</option>
                     <option value="Bất thường">Bất thường</option>
                     <option value="Bình thường">Bình thường</option>
@@ -431,12 +431,12 @@
                   <span class="badge badge-success" id="rxAlertBadge">Đơn thuốc an toàn</span>
                 </div>
 
-                <div class="rx-add-bar" style="flex-wrap:wrap;">
-                  <select id="rxAddSelect" class="form-select" style="flex:2;min-width:220px;">
-                    <option value="">-- Chọn thuốc từ DanhMucThuoc --</option>
+                <div class="rx-add-bar">
+                  <select id="rxAddSelect" class="form-select">
+                    <option value="">-- Chọn thuốc kê đơn --</option>
                   </select>
-                  <input id="rxDoseInput" class="form-input" style="flex:1.2;min-width:160px;" type="text" value="Uống 1 viên/ngày sau ăn" placeholder="Liều dùng" />
-                  <input id="rxDaysInput" class="form-input" style="width:90px;" type="number" value="7" min="1" title="Số ngày dùng" />
+                  <input id="rxDoseInput" class="form-input" type="text" value="Uống 1 viên/ngày sau ăn" placeholder="Liều dùng" />
+                  <input id="rxDaysInput" class="form-input" type="number" value="7" min="1" title="Số ngày dùng" />
                   <button class="btn btn-primary btn-sm" type="button" id="btnAddRx">+ Thêm thuốc</button>
                 </div>
 
@@ -880,6 +880,6 @@
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=20261211-rbac"></script>
+  <script src="app.js?v=20261211-luxury"></script>
 </body>
 </html>

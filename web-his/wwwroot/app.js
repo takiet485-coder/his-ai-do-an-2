@@ -319,8 +319,16 @@
     }
   }
 
-  function switchScreen(screenId) {
+  function triggerShake(el) {
+    if (!el) return;
+    el.classList.remove('rbac-shake');
+    void el.offsetWidth;
+    el.classList.add('rbac-shake');
+  }
+
+  function switchScreen(screenId, triggerEl) {
     if (!canAccessScreen(screenId)) {
+      triggerShake(triggerEl || document.querySelector(`.nav-item[data-screen="${screenId}"]`));
       showToast(
         `Bị chặn (RBAC): Vai trò "${state.currentRole.name}" không có quyền truy cập "${SCREEN_TITLES[screenId] || screenId}"!`,
         'danger'
@@ -476,7 +484,9 @@
   async function runLiveAiAnalysis(dkId, bypassCache = false, showNotice = false) {
     if (!dkId) return;
     const badge = document.getElementById('aiLatencyBadge');
+    const aiPanel = document.querySelector('.ai-panel');
     if (badge) badge.textContent = 'Đang phân tích...';
+    if (aiPanel) aiPanel.classList.add('is-analyzing');
     try {
       const res = await apiFetch(`/api/ai/analyze/${dkId}?bypassCache=${bypassCache ? 'true' : 'false'}`, {
         method: 'POST'
@@ -499,6 +509,8 @@
     } catch (err) {
       if (badge) badge.textContent = 'AI Offline';
       if (showNotice) showToast('Lỗi gọi dịch vụ AI: ' + err.message, 'warning');
+    } finally {
+      if (aiPanel) setTimeout(() => aiPanel.classList.remove('is-analyzing'), 220);
     }
   }
 
@@ -689,6 +701,7 @@
     tbody.querySelectorAll('[data-open-dk]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         if (!canAccessScreen('encounter')) {
+          triggerShake(btn);
           showToast(`Bị chặn (RBAC): Vai trò "${state.currentRole.name}" không có quyền thăm khám bệnh nhân!`, 'danger');
           return;
         }
@@ -936,10 +949,10 @@
   // ---------- 6. GẮN SỰ KIỆN ----------
   function bindEvents() {
     document.querySelectorAll('.nav-item[data-screen]').forEach((btn) => {
-      btn.addEventListener('click', () => switchScreen(btn.dataset.screen));
+      btn.addEventListener('click', () => switchScreen(btn.dataset.screen, btn));
     });
     document.querySelectorAll('[data-go-screen]').forEach((btn) => {
-      btn.addEventListener('click', () => switchScreen(btn.dataset.goScreen));
+      btn.addEventListener('click', () => switchScreen(btn.dataset.goScreen, btn));
     });
 
     document.getElementById('btnToggleSidebar').addEventListener('click', () => {
