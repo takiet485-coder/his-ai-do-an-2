@@ -1603,3 +1603,713 @@ code {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   LUXURY OBSIDIAN MEDICAL DARK MODE (DEFAULT)
+   Deep Sapphire Obsidian • Bioluminescent Aurora • High-Contrast Clinical UI
+   ========================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Deepest Obsidian Sapphire Sidebar */
+  --sidebar-top: #040914;
+  --sidebar-mid: #081326;
+  --sidebar-bottom: #030712;
+
+  /* Luminous Sapphire & Cyan Brand Accents */
+  --royal: #60A5FA;
+  --royal-light: #93C5FD;
+  --royal-dark: #93C5FD;
+  --royal-soft: rgba(59, 130, 246, 0.16);
+  --royal-border: rgba(96, 165, 250, 0.30);
+
+  /* Bioluminescent Clinical Emerald-Teal */
+  --teal: #14B8A6;
+  --teal-deep: #5EEAD4;
+  --teal-bright: #2DD4BF;
+  --teal-soft: rgba(20, 184, 166, 0.16);
+  --teal-bg: rgba(13, 148, 136, 0.14);
+
+  /* Jewel-Toned Translucent Vital Gradients */
+  --temp-bg: linear-gradient(145deg, rgba(234, 88, 12, 0.18) 0%, rgba(124, 45, 18, 0.14) 100%);
+  --temp-accent: #FB923C;
+  --bp-bg: linear-gradient(145deg, rgba(37, 99, 235, 0.22) 0%, rgba(30, 58, 138, 0.16) 100%);
+  --bp-accent: #60A5FA;
+  --hr-bg: linear-gradient(145deg, rgba(16, 185, 129, 0.18) 0%, rgba(6, 78, 59, 0.14) 100%);
+  --hr-accent: #34D399;
+  --spo2-bg: linear-gradient(145deg, rgba(139, 92, 246, 0.20) 0%, rgba(76, 29, 149, 0.15) 100%);
+  --spo2-accent: #C084FC;
+  --rr-bg: linear-gradient(145deg, rgba(6, 182, 212, 0.18) 0%, rgba(22, 78, 99, 0.15) 100%);
+  --rr-accent: #22D3EE;
+
+  /* High-Contrast Semantic Statuses */
+  --confirm: #34D399;
+  --confirm-bg: rgba(16, 185, 129, 0.14);
+  --confirm-border: rgba(52, 211, 153, 0.32);
+
+  --danger: #F87171;
+  --danger-deep: #FECACA;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --danger-border: rgba(248, 113, 113, 0.34);
+
+  --orange-bg: rgba(249, 115, 22, 0.15);
+  --orange-border: rgba(251, 146, 60, 0.35);
+  --orange-text: #FDBA74;
+
+  --warning: #FBBF24;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(251, 191, 36, 0.32);
+
+  /* Obsidian Smoked Glass Surfaces & Ink */
+  --bg-surface: rgba(15, 23, 42, 0.78);
+  --bg-surface-strong: rgba(12, 20, 38, 0.90);
+  --bg-soft-blue: rgba(30, 41, 59, 0.62);
+  --border: rgba(148, 163, 184, 0.13);
+  --border-strong: rgba(148, 163, 184, 0.24);
+
+  --text-main: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-faint: #64748B;
+
+  /* Deep Ambient Elevation */
+  --shadow-card:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 14px 36px -10px rgba(0, 0, 0, 0.55),
+    0 2px 10px -2px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover:
+    0 1px 0 rgba(255, 255, 255, 0.10) inset,
+    0 20px 44px -10px rgba(37, 99, 235, 0.28),
+    0 4px 14px -2px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 6px 20px -4px rgba(0, 0, 0, 0.42);
+  --shadow-blue: 0 8px 24px -6px rgba(37, 99, 235, 0.55);
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: #060C1A;
+  color: var(--text-main);
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.42);
+}
+
+/* Deep Obsidian Aurora Canvas */
+html[data-theme="dark"] .app-shell {
+  background: radial-gradient(circle at 18% 12%, #0F1D3A 0%, #081022 48%, #050A16 100%);
+}
+html[data-theme="dark"] .app-shell::before {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, transparent 70%);
+}
+html[data-theme="dark"] .app-shell::after {
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.16) 0%, transparent 70%);
+}
+
+/* Sidebar */
+html[data-theme="dark"] .sidebar {
+  box-shadow: 10px 0 38px rgba(0, 0, 0, 0.55);
+  border-right: 1px solid rgba(148, 197, 255, 0.09);
+}
+
+/* Floating Obsidian Topbar */
+html[data-theme="dark"] .topbar {
+  background: rgba(12, 20, 38, 0.80);
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme="dark"] .icon-btn {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(148, 163, 184, 0.16);
+  color: var(--text-secondary);
+}
+html[data-theme="dark"] .icon-btn:hover {
+  background: rgba(59, 130, 246, 0.20);
+  border-color: var(--royal-border);
+  color: #93C5FD;
+}
+
+html[data-theme="dark"] .topbar-chip {
+  background: rgba(30, 41, 59, 0.76);
+  border-color: rgba(148, 163, 184, 0.16);
+  color: var(--text-secondary);
+}
+html[data-theme="dark"] .role-chip {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.24) 0%, rgba(29, 78, 216, 0.18) 100%);
+  border-color: rgba(96, 165, 250, 0.32);
+  color: #BFDBFE;
+}
+html[data-theme="dark"] .role-chip:hover {
+  background: rgba(37, 99, 235, 0.34);
+}
+
+/* Smoked Frosted Glass Cards */
+html[data-theme="dark"] .glass-card,
+html[data-theme="dark"] .ai-panel {
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+html[data-theme="dark"] .section-icon-blue {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.26) 0%, rgba(59, 130, 246, 0.16) 100%);
+  color: #93C5FD;
+}
+
+/* Buttons */
+html[data-theme="dark"] .btn-soft-outline {
+  background: rgba(30, 41, 59, 0.75);
+  color: var(--text-main);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+html[data-theme="dark"] .btn-soft-outline:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.20);
+  border-color: rgba(96, 165, 250, 0.55);
+  color: #BFDBFE;
+}
+
+/* Badges & Status Pills */
+html[data-theme="dark"] .badge-gray {
+  background: rgba(51, 65, 85, 0.75);
+  color: #CBD5E1;
+}
+html[data-theme="dark"] .status-mint-pill {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6EE7B7;
+  border: 1px solid rgba(52, 211, 153, 0.28);
+}
+html[data-theme="dark"] .status-active {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93C5FD;
+}
+html[data-theme="dark"] .status-lab {
+  background: rgba(245, 158, 11, 0.16);
+  color: #FCD34D;
+}
+html[data-theme="dark"] .status-wait {
+  background: rgba(51, 65, 85, 0.7);
+  color: #CBD5E1;
+}
+
+/* Inputs, Selects & Textareas */
+html[data-theme="dark"] .form-input,
+html[data-theme="dark"] .form-select {
+  background: rgba(15, 23, 42, 0.88);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: var(--text-main);
+}
+html[data-theme="dark"] .form-input::placeholder,
+html[data-theme="dark"] .soft-textarea::placeholder {
+  color: #64748B;
+}
+html[data-theme="dark"] .form-input:hover,
+html[data-theme="dark"] .form-select:hover {
+  border-color: rgba(96, 165, 250, 0.45);
+}
+html[data-theme="dark"] .form-input:focus,
+html[data-theme="dark"] .form-select:focus {
+  background: rgba(15, 23, 42, 0.98);
+  border-color: #60A5FA;
+  box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.24);
+}
+html[data-theme="dark"] .form-select option {
+  background: #0F172A;
+  color: #F1F5F9;
+}
+
+/* Tables */
+html[data-theme="dark"] .data-table th {
+  background: rgba(30, 41, 59, 0.78);
+  color: #94A3B8;
+}
+html[data-theme="dark"] .data-table tbody tr:hover td {
+  background: rgba(59, 130, 246, 0.11);
+}
+html[data-theme="dark"] .row-danger td {
+  background: rgba(239, 68, 68, 0.14) !important;
+}
+
+/* Segmented Tabs Bar */
+html[data-theme="dark"] .tabs-bar {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(148, 163, 184, 0.14);
+}
+html[data-theme="dark"] .tab-btn:hover {
+  background: rgba(30, 41, 59, 0.75);
+  color: #93C5FD;
+}
+html[data-theme="dark"] .tab-btn.active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.28) 0%, rgba(30, 58, 138, 0.34) 100%);
+  color: #BFDBFE;
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.24);
+}
+html[data-theme="dark"] .tab-step {
+  background: rgba(51, 65, 85, 0.85);
+  color: #CBD5E1;
+}
+html[data-theme="dark"] .tab-btn.active .tab-step {
+  background: #3B82F6;
+  color: #FFFFFF;
+}
+
+/* Vital Cards & KPI Cards */
+html[data-theme="dark"] .vital-card,
+html[data-theme="dark"] .kpi-card {
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"] .vital-icon-badge {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+html[data-theme="dark"] .vital-inline-input:hover,
+html[data-theme="dark"] .vital-inline-input:focus {
+  background: rgba(15, 23, 42, 0.78);
+  box-shadow: 0 0 0 2.5px rgba(96, 165, 250, 0.35);
+}
+
+/* Allergy Banner & Soft Input Boxes */
+html[data-theme="dark"] .allergy-banner-chip {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.20) 0%, rgba(194, 65, 12, 0.16) 100%);
+  border-color: rgba(251, 146, 60, 0.38);
+  color: #FDBA74;
+}
+html[data-theme="dark"] .soft-input-box {
+  background: rgba(30, 41, 59, 0.58);
+  border-color: rgba(148, 163, 184, 0.15);
+}
+html[data-theme="dark"] .soft-input-box:focus-within {
+  background: rgba(15, 23, 42, 0.92);
+  border-color: #60A5FA;
+  box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.22);
+}
+
+/* Right AI Copilot Panel */
+html[data-theme="dark"] .ai-disclaimer-banner {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.30);
+  color: #FDE68A;
+}
+html[data-theme="dark"] .icd-suggest-item {
+  background: rgba(30, 41, 59, 0.56);
+  border-color: rgba(148, 163, 184, 0.13);
+}
+html[data-theme="dark"] .icd-suggest-item:hover {
+  border-color: rgba(96, 165, 250, 0.34);
+  background: rgba(30, 41, 59, 0.80);
+}
+html[data-theme="dark"] .icd-suggest-item.applied {
+  background: rgba(13, 148, 136, 0.18);
+  border-color: rgba(45, 212, 191, 0.42);
+}
+html[data-theme="dark"] .ai-panel.is-analyzing .icd-suggest-item {
+  background: linear-gradient(90deg, rgba(30, 41, 59, 0.6) 25%, rgba(20, 184, 166, 0.22) 50%, rgba(30, 41, 59, 0.6) 75%);
+  background-size: 220% 100%;
+}
+html[data-theme="dark"] .icd-code-badge {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93C5FD;
+}
+html[data-theme="dark"] .icd-bar-track {
+  background: rgba(51, 65, 85, 0.85);
+}
+html[data-theme="dark"] .ai-drug-alert-card {
+  background: linear-gradient(145deg, rgba(239, 68, 68, 0.18) 0%, rgba(153, 27, 27, 0.16) 100%);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+html[data-theme="dark"] .ai-drug-alert-card.resolved {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.18) 0%, rgba(6, 95, 70, 0.15) 100%);
+  border-color: rgba(52, 211, 153, 0.34);
+}
+html[data-theme="dark"] .ai-drug-alert-card.resolved .drug-alert-headline {
+  color: #A7F3D0;
+}
+html[data-theme="dark"] .ai-decision-status.confirmed {
+  color: #A7F3D0;
+}
+html[data-theme="dark"] .ai-decision-status.rejected {
+  background: rgba(51, 65, 85, 0.65);
+  color: #CBD5E1;
+}
+html[data-theme="dark"] .ai-panel-footer {
+  background: rgba(8, 15, 30, 0.78);
+  border-top-color: rgba(148, 163, 184, 0.14);
+}
+
+/* Reception & Allergy Panel */
+html[data-theme="dark"] .chip-btn {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(148, 163, 184, 0.16);
+  color: #CBD5E1;
+}
+html[data-theme="dark"] .chip-btn:hover {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93C5FD;
+  border-color: rgba(96, 165, 250, 0.38);
+}
+html[data-theme="dark"] .allergy-card {
+  background: linear-gradient(180deg, rgba(124, 45, 18, 0.24) 0%, rgba(15, 23, 42, 0.84) 100%);
+  border-color: rgba(251, 146, 60, 0.32);
+}
+html[data-theme="dark"] .allergy-tag-row {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(251, 146, 60, 0.30);
+}
+
+/* HSBAĐT & Digital Signature Stamp */
+html[data-theme="dark"] .stamp-badge {
+  background: rgba(6, 78, 59, 0.45);
+  color: #6EE7B7;
+  border-color: #34D399;
+}
+html[data-theme="dark"] .stamp-details {
+  color: #A7F3D0;
+}
+
+/* RBAC Cards */
+html[data-theme="dark"] .rbac-item {
+  background: rgba(30, 41, 59, 0.56);
+  border-color: rgba(148, 163, 184, 0.14);
+}
+html[data-theme="dark"] .rbac-item:hover {
+  background: rgba(30, 41, 59, 0.86);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+html[data-theme="dark"] .rbac-item.selected {
+  background: rgba(37, 99, 235, 0.18);
+  border-color: #60A5FA;
+  box-shadow: 0 0 0 1.5px rgba(96, 165, 250, 0.55), var(--shadow-soft);
+}
+html[data-theme="dark"] .perm-chip {
+  background: rgba(15, 23, 42, 0.78);
+  color: #93C5FD;
+  border: 1px solid rgba(96, 165, 250, 0.20);
+}
+html[data-theme="dark"] .perm-chip-denied {
+  background: rgba(239, 68, 68, 0.16);
+  color: #FCA5A5;
+  border-color: rgba(248, 113, 113, 0.32);
+}
+
+/* Toast Notifications on Dark */
+html[data-theme="dark"] .toast {
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-left: 4px solid #38BDF8;
+}
+html[data-theme="dark"] .toast.toast-success { border-left-color: #34D399; }
+html[data-theme="dark"] .toast.toast-danger { background: rgba(127, 29, 29, 0.96); border-left-color: #FCA5A5; }
+html[data-theme="dark"] .toast.toast-warning { background: rgba(120, 53, 15, 0.96); border-left-color: #FCD34D; }
+
+/* Theme Toggle Button Glow */
+.theme-toggle-btn {
+  position: relative;
+}
+html[data-theme="dark"] .theme-toggle-btn {
+  color: #FCD34D;
+}
+html[data-theme="dark"] .theme-toggle-btn:hover {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.38);
+  color: #FDE68A;
+}
+
+/* ==========================================================================
+   LIVING PHYSIOLOGICAL ANIMATIONS — LOGO ECG, 5 VITAL CARDS & LIVE ECG MONITOR
+   ========================================================================== */
+@keyframes brandEcgSweep {
+  0% { stroke-dashoffset: 56; opacity: 0.4; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { stroke-dashoffset: -56; opacity: 0.35; }
+}
+
+@keyframes brandGlowPulse {
+  0%, 100% { box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+  50% { box-shadow: 0 8px 28px rgba(56, 189, 248, 0.72), 0 0 14px rgba(45, 212, 191, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+}
+
+@keyframes thermalPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(251, 146, 60, 0)); }
+  50% { transform: scale(1.12); filter: drop-shadow(0 0 6px rgba(251, 146, 60, 0.85)); }
+}
+
+@keyframes bpSystole {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.18) translateY(-1px); }
+  36% { transform: scale(0.95); }
+  52% { transform: scale(1.07); }
+  75% { transform: scale(1); }
+}
+
+@keyframes spo2Float {
+  0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 0 rgba(192, 132, 252, 0)); }
+  50% { transform: translateY(-2px) scale(1.09); filter: drop-shadow(0 0 7px rgba(192, 132, 252, 0.8)); }
+}
+
+@keyframes lungsBreathe {
+  0%, 100% { transform: scale(0.92); opacity: 0.85; }
+  45% { transform: scale(1.16); opacity: 1; filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.7)); }
+  75% { transform: scale(0.96); opacity: 0.9; }
+}
+
+@keyframes waveFlow {
+  0% { stroke-dashoffset: 180; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes ecgBpmPop {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.14); text-shadow: 0 0 14px rgba(52, 211, 153, 0.9); }
+  100% { transform: scale(1); text-shadow: 0 0 6px rgba(52, 211, 153, 0.35); }
+}
+
+/* 1. Animated Brand Logo ECG */
+.brand-logo {
+  animation: brandGlowPulse 2.6s ease-in-out infinite;
+}
+.brand-ecg-pulse {
+  stroke-dasharray: 28 32;
+  stroke-dashoffset: 56;
+  animation: brandEcgSweep 1.9s linear infinite;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
+}
+
+/* 2. Living Physiological Icons & Micro-Waves inside the 5 Vital Cards */
+.vital-card {
+  overflow: hidden;
+  padding-bottom: 10px;
+}
+
+.icon-temp {
+  animation: thermalPulse var(--temp-duration, 2.2s) ease-in-out infinite;
+}
+.vital-temp.is-fever {
+  border-color: rgba(251, 146, 60, 0.55) !important;
+  box-shadow: 0 0 18px -4px rgba(234, 88, 12, 0.42), var(--shadow-soft);
+}
+.icon-bp {
+  animation: bpSystole var(--hr-duration, 0.85s) ease-in-out infinite;
+}
+.icon-hr {
+  animation: heartBeat var(--hr-duration, 0.8s) ease-in-out infinite;
+}
+.icon-spo2 {
+  animation: spo2Float 2.6s ease-in-out infinite;
+}
+.icon-rr {
+  animation: lungsBreathe var(--rr-duration, 2.8s) ease-in-out infinite;
+}
+
+.vital-wave {
+  margin-top: 6px;
+  height: 20px;
+  width: 100%;
+  overflow: hidden;
+  opacity: 0.88;
+}
+
+.wave-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wave-svg path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 120 60;
+  animation: waveFlow 3.2s linear infinite;
+}
+
+.wave-temp path {
+  stroke: var(--temp-accent);
+  animation-duration: var(--temp-duration, 3.4s);
+  filter: drop-shadow(0 0 4px rgba(251, 146, 60, 0.55));
+}
+.wave-bp path {
+  stroke: var(--bp-accent);
+  animation-duration: calc(var(--hr-duration, 0.8s) * 2.8);
+  filter: drop-shadow(0 0 4px rgba(96, 165, 250, 0.55));
+}
+.wave-hr path {
+  stroke: var(--hr-accent);
+  animation-duration: calc(var(--hr-duration, 0.8s) * 2.2);
+  filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.7));
+}
+.wave-spo2 path {
+  stroke: var(--spo2-accent);
+  animation-duration: 2.8s;
+  filter: drop-shadow(0 0 4px rgba(192, 132, 252, 0.6));
+}
+.wave-rr path {
+  stroke: var(--rr-accent);
+  animation-duration: var(--rr-duration, 3.0s);
+  filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.6));
+}
+
+/* 3. Live Hospital-Grade ECG Monitor Card (Lead II Oscilloscope) */
+.ecg-monitor-card {
+  background: linear-gradient(180deg, #06101F 0%, #040B16 100%);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  border-radius: 18px;
+  padding: 10px 14px 11px;
+  box-shadow:
+    inset 0 1px 0 rgba(52, 211, 153, 0.14),
+    0 10px 26px -8px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ecg-monitor-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ecg-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ecg-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.9);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.ecg-live-dot.beat {
+  transform: scale(1.5);
+  background: #A7F3D0;
+  box-shadow: 0 0 16px #34D399;
+}
+
+.ecg-monitor-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #34D399;
+}
+
+.ecg-rhythm-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.30);
+  color: #6EE7B7;
+}
+.ecg-rhythm-pill.is-alert {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.40);
+  color: #FCD34D;
+}
+
+.ecg-scale-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #64748B;
+}
+
+.ecg-readouts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ecg-bpm-readout {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+}
+
+.ecg-mini-heart {
+  width: 13px;
+  height: 13px;
+  color: #34D399;
+  align-self: center;
+  transition: transform 0.12s ease;
+}
+.ecg-mini-heart.beat {
+  transform: scale(1.38);
+  color: #A7F3D0;
+  filter: drop-shadow(0 0 6px #34D399);
+}
+
+.ecg-bpm-num {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 800;
+  color: #34D399;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ecg-bpm-num.beat {
+  animation: ecgBpmPop 0.28s ease;
+}
+
+.ecg-bpm-unit {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #6EE7B7;
+}
+
+.ecg-ctrl-btn {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(30, 41, 59, 0.72);
+  color: #CBD5E1;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.ecg-ctrl-btn:hover {
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6EE7B7;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.ecg-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 72px;
+  border-radius: 11px;
+  overflow: hidden;
+  background-color: #030912;
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.09) 1px, transparent 1px),
+    linear-gradient(to right, rgba(16, 185, 129, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.18) 1px, transparent 1px);
+  background-size: 14px 14px, 14px 14px, 70px 70px, 70px 70px;
+  border: 1px solid rgba(16, 185, 129, 0.14);
+}
+
+#liveEcgCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

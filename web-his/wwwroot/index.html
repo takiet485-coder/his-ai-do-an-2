@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261211-rbac-strict" />
+  <link rel="stylesheet" href="styles.css?v=20261212-ecg" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -16,9 +16,10 @@
       <div class="sidebar-brand">
         <div class="brand-logo" aria-hidden="true">
           <svg viewBox="0 0 28 28" fill="none">
-            <rect x="9.5" y="3" width="9" height="22" rx="3" fill="currentColor" opacity="0.28"/>
-            <rect x="3" y="9.5" width="22" height="9" rx="3" fill="currentColor" opacity="0.28"/>
-            <path d="M5 14h4l2.2-5 3.6 10 2.2-5h6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="9.5" y="3" width="9" height="22" rx="3" fill="currentColor" opacity="0.24"/>
+            <rect x="3" y="9.5" width="22" height="9" rx="3" fill="currentColor" opacity="0.24"/>
+            <path class="brand-ecg-track" d="M3 14h5.2l2.1-5.8 3.4 11.6 2.3-5.8H25" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="brand-ecg-pulse" d="M3 14h5.2l2.1-5.8 3.4 11.6 2.3-5.8H25" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="brand-text">
@@ -160,6 +161,15 @@
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
+          <button class="icon-btn theme-toggle-btn" id="btnToggleTheme" type="button" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện Sáng / Tối">
+            <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
           <button class="icon-btn notif-btn" id="btnRefreshSql" type="button" title="Tải lại dữ liệu mới nhất từ SQL Server">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"/>
@@ -256,39 +266,62 @@
 
             <!-- TAB 1: LÂM SÀNG & TÓM TẮT -->
             <div class="tab-panel active" id="tab-vitals">
-              <!-- 5 Pastel Vital Signs Cards (chỉnh sửa trực tiếp & lưu SinhHieuJson SQL) -->
-              <div class="vitals-strip">
-                <div class="vital-card vital-temp">
+              <!-- 5 Living Physiological Vital Signs Cards (chỉnh sửa trực tiếp & lưu SinhHieuJson SQL) -->
+              <div class="vitals-strip" id="vitalsStrip">
+                <div class="vital-card vital-temp" id="vitalCardTemp">
                   <div class="vital-head">
                     <span class="vital-icon-badge icon-temp">
-                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                        <circle class="temp-mercury-bulb" cx="11.5" cy="17.5" r="2" fill="currentColor" stroke="none"/>
+                        <line class="temp-mercury-col" x1="11.5" y1="15.5" x2="11.5" y2="8.5" stroke="currentColor" stroke-width="2.2"/>
+                      </svg>
                     </span>
                     <span class="vital-label">Nhiệt độ</span>
                   </div>
                   <div class="vital-val text-temp"><input id="vitalTemp" class="vital-inline-input text-temp" type="text" value="36.8" aria-label="Nhiệt độ" /> <small>°C</small></div>
+                  <div class="vital-wave" aria-hidden="true">
+                    <svg class="wave-svg wave-temp" viewBox="0 0 160 22" preserveAspectRatio="none">
+                      <path d="M0 15 Q 20 8, 40 14 T 80 12 T 120 14 T 160 11" />
+                    </svg>
+                  </div>
                 </div>
 
-                <div class="vital-card vital-bp">
+                <div class="vital-card vital-bp" id="vitalCardBp">
                   <div class="vital-head">
                     <span class="vital-icon-badge icon-bp">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                      </svg>
                     </span>
                     <span class="vital-label">Huyết áp</span>
                   </div>
                   <div class="vital-val"><input id="vitalBp" class="vital-inline-input vital-bp-input" type="text" value="120/80" aria-label="Huyết áp" /> <small>mmHg</small></div>
+                  <div class="vital-wave" aria-hidden="true">
+                    <svg class="wave-svg wave-bp" viewBox="0 0 160 22" preserveAspectRatio="none">
+                      <path d="M0 17 L10 17 L16 5 L22 13 L26 10 L34 17 L50 17 L56 5 L62 13 L66 10 L74 17 L90 17 L96 5 L102 13 L106 10 L114 17 L130 17 L136 5 L142 13 L146 10 L160 17" />
+                    </svg>
+                  </div>
                 </div>
 
-                <div class="vital-card vital-hr">
+                <div class="vital-card vital-hr" id="vitalCardHr">
                   <div class="vital-head">
                     <span class="vital-icon-badge icon-hr">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                      </svg>
                     </span>
                     <span class="vital-label">Mạch</span>
                   </div>
                   <div class="vital-val"><input id="vitalHr" class="vital-inline-input" type="text" value="80" aria-label="Mạch" /> <small>lần/p</small></div>
+                  <div class="vital-wave" aria-hidden="true">
+                    <svg class="wave-svg wave-hr" viewBox="0 0 160 22" preserveAspectRatio="none">
+                      <path d="M0 14 L18 14 L22 11 L25 14 L28 16 L32 3 L36 20 L39 14 L44 12 L49 14 L78 14 L82 11 L85 14 L88 16 L92 3 L96 20 L99 14 L104 12 L109 14 L160 14" />
+                    </svg>
+                  </div>
                 </div>
 
-                <div class="vital-card vital-spo2">
+                <div class="vital-card vital-spo2" id="vitalCardSpo2">
                   <div class="vital-head">
                     <span class="vital-icon-badge icon-spo2">
                       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C12 2.5 5 10.1 5 14.5a7 7 0 0 0 14 0C19 10.1 12 2.5 12 2.5Zm0 15.5a3.5 3.5 0 0 1-3.5-3.5c0-.45.36-.8.8-.8s.8.35.8.8a1.9 1.9 0 0 0 1.9 1.9c.45 0 .8.36.8.8s-.35.8-.8.8Z"/></svg>
@@ -296,9 +329,14 @@
                     <span class="vital-label">SpO₂</span>
                   </div>
                   <div class="vital-val"><input id="vitalSpo2" class="vital-inline-input" type="text" value="98" aria-label="SpO2" /> <small>%</small></div>
+                  <div class="vital-wave" aria-hidden="true">
+                    <svg class="wave-svg wave-spo2" viewBox="0 0 160 22" preserveAspectRatio="none">
+                      <path d="M0 16 C12 16, 16 4, 24 4 C32 4, 36 16, 48 16 C60 16, 64 4, 72 4 C80 4, 84 16, 96 16 C108 16, 112 4, 120 4 C128 4, 132 16, 144 16 L160 16" />
+                    </svg>
+                  </div>
                 </div>
 
-                <div class="vital-card vital-rr">
+                <div class="vital-card vital-rr" id="vitalCardRr">
                   <div class="vital-head">
                     <span class="vital-icon-badge icon-rr">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M12 8c-3-1-7 2-7 8 0 2.2 1.2 3.5 3 3.5 1.8 0 4-1.5 4-4.5"/><path d="M12 8c3-1 7 2 7 8 0 2.2-1.2 3.5-3 3.5-1.8 0-4-1.5-4-4.5"/></svg>
@@ -306,6 +344,34 @@
                     <span class="vital-label">Nhịp thở</span>
                   </div>
                   <div class="vital-val"><input id="vitalRr" class="vital-inline-input" type="text" value="20" aria-label="Nhịp thở" /> <small>lần/p</small></div>
+                  <div class="vital-wave" aria-hidden="true">
+                    <svg class="wave-svg wave-rr" viewBox="0 0 160 22" preserveAspectRatio="none">
+                      <path d="M0 14 Q 20 3, 40 14 T 80 14 T 120 14 T 160 14" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Real-Time Clinical ECG Monitor (Lead II • Synced to Patient BPM & Rhythm) -->
+              <div class="ecg-monitor-card" id="ecgMonitorCard" aria-label="Monitor Điện tâm đồ thời gian thực">
+                <div class="ecg-monitor-top">
+                  <div class="ecg-title-group">
+                    <span class="ecg-live-dot" id="ecgBeatDot"></span>
+                    <span class="ecg-monitor-label">ECG • LEAD II</span>
+                    <span class="ecg-rhythm-pill" id="ecgRhythmBadge">Nhịp xoang đều</span>
+                    <span class="ecg-scale-tag">25 mm/s • 10 mm/mV</span>
+                  </div>
+                  <div class="ecg-readouts">
+                    <div class="ecg-bpm-readout">
+                      <svg class="ecg-mini-heart" id="ecgMiniHeart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                      <span class="ecg-bpm-num" id="ecgBpmValue">94</span>
+                      <span class="ecg-bpm-unit">BPM</span>
+                    </div>
+                    <button type="button" class="ecg-ctrl-btn" id="btnToggleEcg" title="Tạm dừng / Tiếp tục sóng điện tâm đồ">❚❚ Tạm dừng</button>
+                  </div>
+                </div>
+                <div class="ecg-canvas-wrap">
+                  <canvas id="liveEcgCanvas" width="760" height="72"></canvas>
                 </div>
               </div>
 
@@ -880,6 +946,6 @@
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=20261211-rbac-strict"></script>
+  <script src="app.js?v=20261212-ecg"></script>
 </body>
 </html>

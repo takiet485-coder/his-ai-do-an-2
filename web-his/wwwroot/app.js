@@ -431,6 +431,7 @@
     document.getElementById('vitalHr').value = sh.mach ?? '80';
     document.getElementById('vitalSpo2').value = sh.spo2 ?? '98';
     document.getElementById('vitalRr').value = sh.nhipTho ?? '20';
+    syncLivingVitals();
 
     document.getElementById('symptomChief').value = g(enc, 'TrieuChung') || '';
     document.getElementById('symptomExam').value = g(enc, 'DienTienBenh') || '';
@@ -772,7 +773,7 @@
       ? allergies.map((a) => `
           <div class="allergy-tag-row">
             <div>
-              <strong style="color:#C2410C;">${esc(g(a, 'HoatChatDiUng'))}</strong>
+              <strong style="color:var(--orange-text);">${esc(g(a, 'HoatChatDiUng'))}</strong>
               <span class="badge badge-orange" style="margin-left:6px;">${esc(g(a, 'MucDo') || 'Trung bình')}</span>
             </div>
             <button type="button" class="btn btn-danger-ghost" data-del-allergy="${g(a, 'MaDiUng')}">Xóa</button>
@@ -960,6 +961,33 @@
     document.getElementById('btnToggleSidebar').addEventListener('click', () => {
       document.getElementById('appShell').classList.toggle('sidebar-collapsed');
     });
+
+    // Giao diện Tối / Sáng (mặc định: Tối — Obsidian Dark Mode)
+    function applyTheme(theme) {
+      const mode = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', mode);
+      localStorage.setItem('medai_theme', mode);
+      const sun = document.getElementById('themeIconSun');
+      const moon = document.getElementById('themeIconMoon');
+      const btn = document.getElementById('btnToggleTheme');
+      if (sun && moon) {
+        sun.classList.toggle('hidden', mode === 'light');
+        moon.classList.toggle('hidden', mode === 'dark');
+      }
+      if (btn) {
+        btn.title = mode === 'dark' ? 'Đang dùng giao diện Tối — Bấm để chuyển sang Sáng' : 'Đang dùng giao diện Sáng — Bấm để chuyển sang Tối';
+      }
+    }
+    applyTheme(localStorage.getItem('medai_theme') || 'dark');
+    const themeBtn = document.getElementById('btnToggleTheme');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'dark' ? 'Đã chuyển sang giao diện Tối (Obsidian Dark)' : 'Đã chuyển sang giao diện Sáng (Silk Light)', 'info');
+      });
+    }
 
     document.getElementById('sqlStatusChip').addEventListener('click', () => refreshFromSql(false));
     document.getElementById('btnRefreshSql').addEventListener('click', () => refreshFromSql(false));
@@ -1351,7 +1379,7 @@
         const out = document.getElementById('emrSummaryOutput');
         out.classList.remove('hidden');
         const summaryHtml = `
-          <div style="margin-bottom:8px;padding:6px 10px;border-radius:8px;background:#FFF9E6;color:#92400E;font-size:11.5px;font-weight:700;">
+          <div style="margin-bottom:8px;padding:6px 10px;border-radius:8px;background:var(--warning-bg);border:1px solid var(--warning-border);color:var(--warning);font-size:11.5px;font-weight:700;">
             ${esc(d.nhan_kiem_chung || 'Gợi ý từ AI — Cần bác sĩ kiểm chứng')}
           </div>
           <p style="margin:0 0 6px;"><strong>Hành chính ẩn danh:</strong> ${esc(nd.hanh_chinh_an_danh || '')}</p>
@@ -1359,7 +1387,7 @@
           <p style="margin:0 0 6px;"><strong>Cận lâm sàng:</strong> ${esc(nd.can_lam_sang || '')}</p>
           <p style="margin:0 0 6px;"><strong>Chẩn đoán:</strong> ${esc(nd.chan_doan || '')}</p>
           <p style="margin:0 0 6px;"><strong>Điều trị &amp; An toàn:</strong> ${esc(nd.dieu_tri_an_toan || '')}</p>
-          <div style="margin-top:8px;font-size:11.5px;color:#047857;font-weight:600;">✓ ${esc(d.kiem_tra_trung_thuc || '')}</div>
+          <div style="margin-top:8px;font-size:11.5px;color:var(--confirm);font-weight:600;">✓ ${esc(d.kiem_tra_trung_thuc || '')}</div>
         `;
         state.liveSummaryByDk[dkId] = summaryHtml;
         out.innerHTML = summaryHtml;
@@ -1420,10 +1448,230 @@
     });
   }
 
+  // ---------- 6B. MONITOR ĐIỆN TÂM ĐỒ (ECG LEAD II) & SINH HIỆU CHUYỂN ĐỘNG ----------
+  const ecgEngine = {
+    bpm: 94,
+    rr: 20,
+    temp: 36.8,
+    isAfib: false,
+    paused: false,
+    started: false,
+    x: 0,
+    phase: 0,
+    beatJitter: 1,
+    lastTime: 0,
+    prevY: null,
+    lastBeatTriggered: false,
+    points: []
+  };
+
+  function pulseEcgBeatIndicator() {
+    const dot = document.getElementById('ecgBeatDot');
+    const heart = document.getElementById('ecgMiniHeart');
+    const num = document.getElementById('ecgBpmValue');
+    [dot, heart, num].forEach((el) => {
+      if (!el) return;
+      el.classList.add('beat');
+      setTimeout(() => el.classList.remove('beat'), 160);
+    });
+  }
+
+  function sampleEcgVoltage(phase, isAfib) {
+    // Tổng hợp sóng điện tâm đồ chuẩn Lead II (P - Q - R - S - T)
+    const gauss = (x, mu, sigma, amp) => amp * Math.exp(-0.5 * Math.pow((x - mu) / sigma, 2));
+    let v = 0;
+    if (isAfib) {
+      // Rung nhĩ: mất sóng P, thay bằng sóng f rung lăn tăn nhẹ trên đường đẳng điện
+      v += 0.045 * Math.sin(phase * Math.PI * 18) + 0.025 * Math.cos(phase * Math.PI * 29);
+    } else {
+      // Sóng P bình thường
+      v += gauss(phase, 0.16, 0.028, 0.16);
+    }
+    // Phức bộ QRS sắc nét
+    v += gauss(phase, 0.275, 0.010, -0.14); // Sóng Q
+    v += gauss(phase, 0.305, 0.011, 1.00);  // Đỉnh R
+    v += gauss(phase, 0.335, 0.012, -0.26); // Sóng S
+    // Sóng T tái cực
+    v += gauss(phase, 0.54, 0.048, 0.30);
+    return v;
+  }
+
+  function syncLivingVitals() {
+    const tempVal = parseFloat(document.getElementById('vitalTemp')?.value) || 36.8;
+    const hrVal = Math.max(40, Math.min(180, parseFloat(document.getElementById('vitalHr')?.value) || 80));
+    const rrVal = Math.max(8, Math.min(45, parseFloat(document.getElementById('vitalRr')?.value) || 20));
+
+    const enc = getActiveEncounter();
+    const dkId = enc ? Number(g(enc, 'MaDotKham')) : null;
+    const icds = dkId ? getIcdsByEncounter(dkId) : [];
+    const clinicalText = `${g(enc, 'TienSuBenh')} ${g(enc, 'DienTienBenh')} ${g(enc, 'TrieuChung')}`.toLowerCase();
+    const isAfib = /rung nhĩ|afib|nhịp không đều/.test(clinicalText) || icds.some((c) => String(g(c, 'MaICD10')).startsWith('I48'));
+
+    ecgEngine.bpm = Math.round(hrVal);
+    ecgEngine.rr = Math.round(rrVal);
+    ecgEngine.temp = tempVal;
+    ecgEngine.isAfib = isAfib;
+
+    // Đồng bộ tốc độ chuyển động của 5 thẻ Sinh hiệu theo chỉ số thật
+    const strip = document.getElementById('vitalsStrip');
+    if (strip) {
+      strip.style.setProperty('--hr-duration', `${(60 / hrVal).toFixed(3)}s`);
+      strip.style.setProperty('--rr-duration', `${(60 / rrVal).toFixed(3)}s`);
+      strip.style.setProperty('--temp-duration', tempVal >= 37.5 ? '1.25s' : '2.4s');
+    }
+
+    const tempCard = document.getElementById('vitalCardTemp');
+    if (tempCard) tempCard.classList.toggle('is-fever', tempVal >= 37.5);
+
+    const bpmEl = document.getElementById('ecgBpmValue');
+    if (bpmEl) bpmEl.textContent = String(Math.round(hrVal));
+
+    const rhythmEl = document.getElementById('ecgRhythmBadge');
+    if (rhythmEl) {
+      if (isAfib) {
+        rhythmEl.textContent = 'Rung nhĩ (AFib)';
+        rhythmEl.classList.add('is-alert');
+      } else if (hrVal > 100) {
+        rhythmEl.textContent = 'Nhịp nhanh xoang';
+        rhythmEl.classList.add('is-alert');
+      } else if (hrVal < 60) {
+        rhythmEl.textContent = 'Nhịp chậm xoang';
+        rhythmEl.classList.add('is-alert');
+      } else {
+        rhythmEl.textContent = 'Nhịp xoang đều';
+        rhythmEl.classList.remove('is-alert');
+      }
+    }
+  }
+
+  function startLiveEcgMonitor() {
+    if (ecgEngine.started) return;
+    const canvas = document.getElementById('liveEcgCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ecgEngine.started = true;
+    const W = canvas.width;
+    const H = canvas.height;
+    const baseY = H * 0.62;
+    const ampPx = H * 0.48;
+    const speedPxPerSec = 145; // tốc độ quét chuẩn monitor 25mm/s
+
+    // Vẽ sẵn 1 dải sóng ban đầu để màn hình sống động ngay lập tức
+    ecgEngine.points = new Array(W).fill(null);
+    let initPhase = 0;
+    const beatsPerPx = (ecgEngine.bpm / 60) / speedPxPerSec;
+    for (let px = 0; px < W - 26; px++) {
+      initPhase = (initPhase + beatsPerPx) % 1;
+      ecgEngine.points[px] = baseY - sampleEcgVoltage(initPhase, ecgEngine.isAfib) * ampPx;
+    }
+    ecgEngine.x = W - 26;
+    ecgEngine.phase = initPhase;
+
+    function renderFrame(ts) {
+      if (!ecgEngine.lastTime) ecgEngine.lastTime = ts;
+      const dt = Math.min(0.05, (ts - ecgEngine.lastTime) / 1000);
+      ecgEngine.lastTime = ts;
+
+      if (!ecgEngine.paused && canvas.offsetParent !== null) {
+        const steps = Math.max(1, Math.round(speedPxPerSec * dt));
+        const effBpm = ecgEngine.isAfib ? ecgEngine.bpm * ecgEngine.beatJitter : ecgEngine.bpm;
+        const phaseStep = (effBpm / 60) / speedPxPerSec;
+
+        for (let s = 0; s < steps; s++) {
+          ecgEngine.x = (ecgEngine.x + 1) % W;
+          const prevPhase = ecgEngine.phase;
+          ecgEngine.phase += phaseStep;
+          if (ecgEngine.phase >= 1) {
+            ecgEngine.phase -= 1;
+            ecgEngine.lastBeatTriggered = false;
+            // Rung nhĩ có khoảng R-R biến thiên nhẹ tự nhiên
+            ecgEngine.beatJitter = 0.84 + Math.random() * 0.34;
+          }
+          if (!ecgEngine.lastBeatTriggered && prevPhase < 0.305 && ecgEngine.phase >= 0.305) {
+            ecgEngine.lastBeatTriggered = true;
+            pulseEcgBeatIndicator();
+          }
+
+          const y = baseY - sampleEcgVoltage(ecgEngine.phase, ecgEngine.isAfib) * ampPx;
+          ecgEngine.points[ecgEngine.x] = y;
+
+          // Tạo khoảng xóa phosphor phía trước đầu quét (giống máy monitor bệnh viện)
+          for (let gIdx = 1; gIdx <= 22; gIdx++) {
+            ecgEngine.points[(ecgEngine.x + gIdx) % W] = null;
+          }
+        }
+      }
+
+      // Vẽ lại khung sóng neon-emerald + đầu quét phát sáng
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      // Lớp hào quang mềm (glow)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.35)';
+      ctx.lineWidth = 4.2;
+      ctx.beginPath();
+      let startedPath = false;
+      for (let i = 0; i < W; i++) {
+        const py = ecgEngine.points[i];
+        if (py === null) {
+          startedPath = false;
+        } else {
+          if (!startedPath) { ctx.moveTo(i, py); startedPath = true; }
+          else ctx.lineTo(i, py);
+        }
+      }
+      ctx.stroke();
+
+      // Lớp nét điện tâm đồ sắc nét
+      ctx.strokeStyle = '#34D399';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      // Chấm sáng phosphor tại đầu quét hiện tại
+      const headY = ecgEngine.points[ecgEngine.x];
+      if (headY !== null) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(ecgEngine.x, headY, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = '#ECFDF5';
+        ctx.shadowColor = '#34D399';
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(renderFrame);
+    }
+
+    requestAnimationFrame(renderFrame);
+  }
+
   // ---------- 7. KHỞI TẠO ----------
   document.addEventListener('DOMContentLoaded', async () => {
     bindEvents();
+
+    // Cập nhật ngay tốc độ nhịp tim / nhịp thở / nhiệt độ khi bác sĩ chỉnh trực tiếp ô sinh hiệu
+    ['vitalTemp', 'vitalBp', 'vitalHr', 'vitalSpo2', 'vitalRr'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', syncLivingVitals);
+    });
+
+    const btnToggleEcg = document.getElementById('btnToggleEcg');
+    if (btnToggleEcg) {
+      btnToggleEcg.addEventListener('click', () => {
+        ecgEngine.paused = !ecgEngine.paused;
+        btnToggleEcg.textContent = ecgEngine.paused ? '▶ Tiếp tục' : '❚❚ Tạm dừng';
+      });
+    }
+
     await refreshFromSql(true);
+    syncLivingVitals();
+    startLiveEcgMonitor();
     const startScreen = canAccessScreen(state.currentRole.defaultScreen) ? state.currentRole.defaultScreen : 'dashboard';
     switchScreen(startScreen);
     if (state.currentRole.id === 'doctor' && state.activeDotKhamId) {
