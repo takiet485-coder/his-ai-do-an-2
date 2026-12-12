@@ -458,17 +458,23 @@ def main() -> None:
 
 ---
 
-## 1. Các lỗi tích hợp đã phát hiện và khắc phục
+## 1. Các lỗi tích hợp & bảo mật đã phát hiện và khắc phục
 
-1. **Khóa ngoại `FK_ChanDoan_DanhMucICD10` khi áp dụng gợi ý AI:**
-   - *Nguyên nhân:* Dữ liệu seed ban đầu chỉ có 6 mã ICD-10 trong khi mô hình AI gợi ý trên 11 mã bệnh phổ biến (thiếu `J20.9`, `K21.9`, `N39.0`, `M54.5`, `A97`).
-   - *Khắc phục:* Bổ sung cơ chế tự đồng bộ đủ 11 mã chuẩn vào `DanhMucICD10` trong `EnsureReferenceDataAsync()` tại `web-his/Program.cs`.
+1. **Khóa ngoại `FK_ChanDoan_DanhMucICD10` khi áp dụng gợi ý AI (mở rộng 11 → 25 mã ICD-10):**
+   - *Nguyên nhân:* Dữ liệu seed ban đầu chỉ có 6 mã ICD-10 trong khi mô hình AI gợi ý trên danh mục rộng hơn (nay nâng cấp lên 25 nhóm bệnh phòng khám phổ biến).
+   - *Khắc phục:* Bổ sung cơ chế tự đồng bộ đủ **25 mã chuẩn** vào `DanhMucICD10` trong `EnsureReferenceDataAsync()` tại `web-his/Program.cs`.
 2. **Lệch vai trò tài khoản `admin` và `lt.mai` trong bảng `NguoiDung`:**
    - *Nguyên nhân:* Bảng `VaiTro` lưu tên không dấu (`QuanTriVien`, `TiepDon`) khiến truy vấn khớp chữ có dấu cũ gán nhầm sang `BacSi`.
    - *Khắc phục:* Tự động cập nhật chuẩn `MaVaiTro` cho tài khoản `admin` và `lt.mai`, đồng thời bổ sung API xác thực thật `POST /api/auth/login` kiểm tra mật khẩu băm SHA-256.
-3. **Khả năng chịu lỗi khi dịch vụ Python AI tạm ngưng (Timeout / Fallback):**
-   - *Khắc phục:* Cấu hình `HttpClient` timeout 4 giây trong `web-his/Program.cs` kèm cơ chế `Fallback-Offline` an toàn, đảm bảo bác sĩ vẫn khám bệnh và lưu hồ sơ xuống SQL Server bình thường ngay cả khi FastAPI chưa bật.
-4. **Rò rỉ định danh cá nhân (PII) khi gửi dữ liệu sang AI:**
+3. **Phân quyền RBAC tách biệt tuyệt đối 3 vai trò (Separation of Duties):**
+   - *Nguyên nhân:* Phiên bản đầu cho phép vai trò Bác sĩ mở cả màn hình Tiếp đón & Nhật ký AI, chưa tách bạch trách nhiệm nghiệp vụ giữa 3 nhóm người dùng.
+   - *Khắc phục:* Siết chặt đồng thời cả Frontend (khóa 🔒 Sidebar & nút thao tác) lẫn Backend (`RequireRoleAsync` trả về `HTTP 403 Forbidden` và tự ghi log `BI_CHAN_RBAC` vào bảng `NhatKyTruyCap`) cho cả 3 vai trò (**Lễ tân**, **Bác sĩ**, **Admin**) — đã kiểm chứng PASS ở `TC-17`, `TC-18`, `TC-19`.
+4. **Chống lưu đệm (Browser Cache) tệp tĩnh & giữ nguyên kết quả Tóm tắt AI-01:**
+   - *Nguyên nhân:* Trình duyệt Edge/Chrome lưu đệm `app.js` / `styles.css` khiến thay đổi RBAC & giao diện không hiện ngay; ngoài ra kết quả tóm tắt AI-01 bị ghi đè khi đồng bộ lại SQL.
+   - *Khắc phục:* Bổ sung `Cache-Control: no-cache, no-store, must-revalidate` trong `UseStaticFiles()` kèm tham số cache-busting `?v=...` và lưu đệm kết quả tóm tắt AI-01 theo mã đợt khám (`liveSummaryByDk`).
+5. **Khả năng chịu lỗi khi dịch vụ Python AI tạm ngưng & Cảnh báo ngoài phạm vi:**
+   - *Khắc phục:* Cấu hình `HttpClient` timeout 4 giây kèm chế độ `Fallback-Offline`; đồng thời bổ sung ngưỡng **Độ tin cậy thấp (`< 22%`)** trong `ai-service/app.py` để cảnh báo rõ khi gặp ca bệnh ngoài 25 nhóm đã huấn luyện (kiểm chứng PASS ở `TC-22`).
+6. **Rò rỉ định danh cá nhân (PII) khi gửi dữ liệu sang AI:**
    - *Khắc phục:* Xây dựng hàm `BuildAnonymizedEncounterPayloadAsync()` lọc sạch `HoTen`, `CCCD`, `SoDienThoai`, `DiaChi` trước khi gửi sang FastAPI, chỉ dùng `Pseudo-ID` (`PID-xxxx`), đồng thời bật lớp kiểm tra `PII Guard` tại FastAPI (đã kiểm chứng PASS ở `TC-06`).
 
 ---
