@@ -192,39 +192,53 @@ def ensure_no_pii(raw_dict: dict[str, Any]) -> None:
         )
 
 
-def run_ai02_icd10(text: str, top_k: int = 3, bypass_cache: bool = False) -> tuple[list[dict[str, Any]], bool]:
+LOW_CONFIDENCE_THRESHOLD = 0.22
+
+
+def run_ai02_icd10(text: str, top_k: int = 3, bypass_cache: bool = False) -> tuple[list[dict[str, Any]], bool, bool, str | None]:
     normalized = " ".join((text or "").strip().lower().split())
-    if not normalized:
-        # Trả về mặc định an toàn nếu chưa nhập triệu chứng
+    if not normalized or len(normalized) < 4:
+        # Trả về mặc định an toàn kèm cảnh báo độ tin cậy thấp nếu chưa nhập đủ triệu chứng
+        default_items = [
+            {"ma_icd10": "I10", "ten_benh": ICD_CATALOG["I10"], "xac_suat_goc": 0.04, "do_tin_cay": 18.0},
+            {"ma_icd10": "J06.9", "ten_benh": ICD_CATALOG["J06.9"], "xac_suat_goc": 0.04, "do_tin_cay": 14.0},
+            {"ma_icd10": "K29.7", "ten_benh": ICD_CATALOG["K29.7"], "xac_suat_goc": 0.04, "do_tin_cay": 10.0},
+        ][:top_k]
         return (
-            [
-                {"ma_icd10": "I10", "ten_benh": ICD_CATALOG["I10"], "do_tin_cay": 50.0},
-                {"ma_icd10": "J06.9", "ten_benh": ICD_CATALOG["J06.9"], "do_tin_cay": 35.0},
-                {"ma_icd10": "K29.7", "ten_benh": ICD_CATALOG["K29.7"], "do_tin_cay": 20.0},
-            ][:top_k],
+            default_items,
             False,
+            True,
+            f"Chưa có đủ mô tả triệu chứng lâm sàng — bác sĩ hãy nhập triệu chứng cụ thể để AI phân tích trong {len(ICD_CATALOG)} nhóm bệnh.",
         )
 
     cache_key = hashlib.sha256(f"{normalized}|{top_k}".encode("utf-8")).hexdigest()
     if not bypass_cache:
         cached = icd_cache.get(cache_key)
         if cached is not None:
-            return cached, True
+            return cached["items"], True, cached["low_conf"], cached["warning"]
 
     proba = ICD_PIPELINE.predict_proba([normalized])[0]
     classes = ICD_PIPELINE.named_steps["clf"].classes_
     top_idx = np.argsort(proba)[::-1][:top_k]
 
-    # Chuẩn hóa điểm tin cậy trực quan cho bác sĩ (thang %)
     raw_scores = [float(proba[i]) for i in top_idx]
-    max_raw = max(raw_scores) if raw_scores else 1.0
+    max_raw = max(raw_scores) if raw_scores else 0.0
+    low_conf = max_raw < LOW_CONFIDENCE_THRESHOLD
+    warning = (
+        f"Độ tin cậy thấp ({round(max_raw * 100, 1)}%) — triệu chứng chưa đủ rõ hoặc có thể nằm ngoài {len(ICD_CATALOG)} nhóm bệnh đã huấn luyện. Cần bác sĩ tự đánh giá & chọn mã ICD-10."
+        if low_conf
+        else None
+    )
 
     results = []
     for rank, idx in enumerate(top_idx):
         code = str(classes[idx])
         p = float(proba[idx])
-        # Hiển thị phần trăm dựa trên xác suất mô hình kết hợp tương quan thứ hạng
-        pct = round(min(97.0, max(12.0, p * 100.0 if p >= 0.45 else (p / max_raw) * (88.0 - rank * 14.0))), 1)
+        if low_conf:
+            # Không phóng đại % giả tạo khi ngoài phạm vi đã huấn luyện
+            pct = round(min(32.0, max(5.0, p * 120.0)), 1)
+        else:
+            pct = round(min(97.0, max(12.0, p * 100.0 if p >= 0.42 else (p / max_raw) * (84.0 - rank * 15.0))), 1)
         results.append(
             {
                 "ma_icd10": code,
@@ -234,8 +248,8 @@ def run_ai02_icd10(text: str, top_k: int = 3, bypass_cache: bool = False) -> tup
             }
         )
 
-    icd_cache.set(cache_key, results)
-    return results, False
+    icd_cache.set(cache_key, {"items": results, "low_conf": low_conf, "warning": warning})
+    return results, False, low_conf, warning
 
 
 def run_ai03_drug_safety(
@@ -452,12 +466,15 @@ async def api_ai02_icd10(req: Icd10Request, raw_request: Request):
         ensure_no_pii(raw_body)
 
     combined = " ".join([req.trieu_chung, req.dien_tien, req.tien_su, " ".join(req.can_lam_sang)])
-    suggestions, from_cache = run_ai02_icd10(combined, top_k=req.top_k, bypass_cache=req.bypass_cache)
+    suggestions, from_cache, low_conf, scope_warning = run_ai02_icd10(combined, top_k=req.top_k, bypass_cache=req.bypass_cache)
     return {
         "module": "AI-02",
         "pseudo_id": req.pseudo_id,
         "nhan_kiem_chung": "Nội dung gợi ý từ AI — Cần bác sĩ kiểm chứng",
         "model_version": MODEL_VERSION,
+        "so_nhom_benh": len(ICD_CATALOG),
+        "do_tin_cay_thap": low_conf,
+        "canh_bao_pham_vi": scope_warning,
         "from_cache": from_cache,
         "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
         "goi_y": suggestions,
@@ -505,7 +522,7 @@ async def api_ai01_summarize(req: EncounterPayload, raw_request: Request):
         ensure_no_pii(raw_body)
 
     combined = " ".join([req.trieu_chung, req.dien_tien, req.tien_su, " ".join(req.can_lam_sang)])
-    suggestions, _ = run_ai02_icd10(combined, top_k=3, bypass_cache=req.bypass_cache)
+    suggestions, _, _, _ = run_ai02_icd10(combined, top_k=3, bypass_cache=req.bypass_cache)
     safety = run_ai03_drug_safety(req.don_thuoc, req.di_ung_hoat_chat, req.tuong_tac_db)
     summary = run_ai01_summarize(req, suggestions, safety)
     return {
@@ -524,13 +541,16 @@ async def api_analyze_encounter(req: EncounterPayload, raw_request: Request):
         ensure_no_pii(raw_body)
 
     combined = " ".join([req.trieu_chung, req.dien_tien, req.tien_su, " ".join(req.can_lam_sang)])
-    suggestions, from_cache = run_ai02_icd10(combined, top_k=req.top_k, bypass_cache=req.bypass_cache)
+    suggestions, from_cache, low_conf, scope_warning = run_ai02_icd10(combined, top_k=req.top_k, bypass_cache=req.bypass_cache)
     safety = run_ai03_drug_safety(req.don_thuoc, req.di_ung_hoat_chat, req.tuong_tac_db)
     completeness = run_ai04_completeness(req, safety)
 
     return {
         "pseudo_id": req.pseudo_id,
         "model_version": MODEL_VERSION,
+        "so_nhom_benh": len(ICD_CATALOG),
+        "do_tin_cay_thap": low_conf,
+        "canh_bao_pham_vi": scope_warning,
         "from_cache": from_cache,
         "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
         "nhan_kiem_chung": "Nội dung gợi ý từ AI — Cần bác sĩ kiểm chứng",

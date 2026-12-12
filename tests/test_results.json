@@ -1,7 +1,7 @@
 {
-  "timestamp": "11/12/2026 21:05:19",
-  "passed": 19,
-  "total": 19,
+  "timestamp": "12/12/2026 15:38:11",
+  "passed": 22,
+  "total": 22,
   "results": [
     {
       "id": "TC-01",
@@ -10,16 +10,16 @@
       "expected": "Kết nối thành công, đủ >= 17 bảng",
       "actual": "Kết nối HIS_AI_DB thành công (18 bảng)",
       "status": "PASS",
-      "latency_ms": 237.28
+      "latency_ms": 31.66
     },
     {
       "id": "TC-02",
       "group": "AI Service (G3.2)",
       "name": "Kiểm tra trạng thái FastAPI & nạp file trọng số .joblib",
       "expected": "Online = true, nạp icd10_model.joblib",
-      "actual": "FastAPI online, model 2.4.0-sklearn, file icd10_model.joblib (244.58 KB)",
+      "actual": "FastAPI online, model 2.5.0-sklearn-25icd, file icd10_model.joblib (1275.96 KB)",
       "status": "PASS",
-      "latency_ms": 78.59
+      "latency_ms": 7.44
     },
     {
       "id": "TC-03",
@@ -28,7 +28,7 @@
       "expected": "HTTP 200, trả thông tin bác sĩ",
       "actual": "Đăng nhập thành công: BS. Tạ Anh Kiệt (BacSi)",
       "status": "PASS",
-      "latency_ms": 97.23
+      "latency_ms": 14.47
     },
     {
       "id": "TC-04",
@@ -37,16 +37,16 @@
       "expected": "HTTP 401 Unauthorized",
       "actual": "Chặn đăng nhập sai mật khẩu (HTTP 401)",
       "status": "PASS",
-      "latency_ms": 3.9
+      "latency_ms": 1.59
     },
     {
       "id": "TC-05",
       "group": "Web API (G3.1)",
       "name": "Tải dữ liệu tổng hợp /api/bootstrap từ SQL Server",
-      "expected": "Trả đủ BenhNhan, DotKham, 11 ICD-10",
-      "actual": "Tải 6 BN, 6 ĐK, 11 ICD-10 (SQL 37 ms)",
+      "expected": "Trả đủ BenhNhan, DotKham, 25 ICD-10",
+      "actual": "Tải 7 BN, 7 ĐK, 25 ICD-10 (SQL 15 ms)",
       "status": "PASS",
-      "latency_ms": 57.75
+      "latency_ms": 18.82
     },
     {
       "id": "TC-06",
@@ -55,43 +55,43 @@
       "expected": "HTTP 400 từ PII Guard",
       "actual": "PII Guard từ chối đúng yêu cầu chứa PII (HTTP 400)",
       "status": "PASS",
-      "latency_ms": 3.76
+      "latency_ms": 3.52
     },
     {
       "id": "TC-07",
       "group": "AI-02 (ICD-10)",
       "name": "Dự đoán ca Viêm phổi (sốt cao, đờm vàng, mờ đáy phổi)",
       "expected": "Top-1 = J18.9",
-      "actual": "Top-1: J18.9 (67.3%)",
+      "actual": "Top-1: J18.9 (91.2%)",
       "status": "PASS",
-      "latency_ms": 8.79
+      "latency_ms": 9.29
     },
     {
       "id": "TC-08",
       "group": "AI-02 (ICD-10)",
       "name": "Dự đoán ca Tăng huyết áp (đau đầu chẩm, HA 165/95)",
       "expected": "Top-1 = I10",
-      "actual": "Top-1: I10 (70.6%)",
+      "actual": "Top-1: I10 (87.4%)",
       "status": "PASS",
-      "latency_ms": 6.47
+      "latency_ms": 4.31
     },
     {
       "id": "TC-09",
       "group": "AI-02 (ICD-10)",
       "name": "Dự đoán ca Đái tháo đường Type 2 (đường huyết 9.8, HbA1c 8.2%)",
       "expected": "Top-1 = E11",
-      "actual": "Top-1: E11 (72.7%)",
+      "actual": "Top-1: E11 (94.0%)",
       "status": "PASS",
-      "latency_ms": 4.8
+      "latency_ms": 4.75
     },
     {
       "id": "TC-10",
       "group": "AI-02 (ICD-10)",
       "name": "Dự đoán ca Sốt xuất huyết Dengue (chấm xuất huyết, TC giảm)",
       "expected": "Top-1 = A97",
-      "actual": "Top-1: A97 (72.3%)",
+      "actual": "Top-1: A97 (95.2%)",
       "status": "PASS",
-      "latency_ms": 4.42
+      "latency_ms": 5.58
     },
     {
       "id": "TC-11",
@@ -100,7 +100,7 @@
       "expected": "Đủ 3 loại cảnh báo",
       "actual": "Phát hiện đủ 3 nhóm cảnh báo (4 cảnh báo, mức cao nhất: CAO)",
       "status": "PASS",
-      "latency_ms": 3.11
+      "latency_ms": 2.7
     },
     {
       "id": "TC-12",
@@ -109,43 +109,43 @@
       "expected": "san_sang_ky_so = false",
       "actual": "Điểm đầy đủ 75%, phát hiện thiếu: Chưa chốt mã chẩn đoán ICD-10",
       "status": "PASS",
-      "latency_ms": 2.52
+      "latency_ms": 3.02
     },
     {
       "id": "TC-13",
       "group": "AI-01 (Tóm tắt)",
       "name": "Tích hợp Web → FastAPI AI-01 tóm tắt bệnh án & ghi SQL",
       "expected": "Tóm tắt khớp chỉ số gốc & lưu NhatKyAI",
-      "actual": "Tạo tóm tắt AI-01 (45 ms) — Khớp 3/3 chỉ số gốc (100% bám sát hồ sơ)",
+      "actual": "Tạo tóm tắt AI-01 (12 ms) — Khớp 3/3 chỉ số gốc (100% bám sát hồ sơ)",
       "status": "PASS",
-      "latency_ms": 91.17
+      "latency_ms": 17.64
     },
     {
       "id": "TC-14",
       "group": "Tích hợp (G3.3)",
       "name": "Tích hợp Web → FastAPI /api/ai/analyze/1 (gộp 3 mô-đun)",
       "expected": "Source = FastAPI-ML, đủ Top-3 ICD-10",
-      "actual": "Tích hợp Web→FastAPI thành công (6 ms), Top-1=J18.9",
+      "actual": "Tích hợp Web→FastAPI thành công (4 ms), Top-1=J18.9",
       "status": "PASS",
-      "latency_ms": 11.5
+      "latency_ms": 6.64
     },
     {
       "id": "TC-15",
       "group": "An toàn thuốc SQL",
-      "name": "Chặn kê Amoxicillin cho BN dị ứng Amoxicillin",
+      "name": "Chặn kê thuốc trùng hoạt chất dị ứng của bệnh nhân",
       "expected": "HTTP 400 blocked=true + lưu NhatKyAI",
-      "actual": "Chặn kê Amoxicillin cho BN dị ứng (HTTP 400) & tự ghi log NhatKyAI",
+      "actual": "Chặn kê Aspirin trên #DK-2 cho BN dị ứng (HTTP 400) & tự ghi log NhatKyAI",
       "status": "PASS",
-      "latency_ms": 46.41
+      "latency_ms": 38.53
     },
     {
       "id": "TC-16",
       "group": "Kiểm toán AI",
       "name": "Xác minh dữ liệu lưu thật vào bảng NhatKyAI trên SQL Server",
       "expected": "Có >= 3 bản ghi lưu vết",
-      "actual": "Admin truy xuất thành công 22 bản ghi thật từ bảng NhatKyAI",
+      "actual": "Admin truy xuất thành công 30 bản ghi thật từ bảng NhatKyAI",
       "status": "PASS",
-      "latency_ms": 14.62
+      "latency_ms": 7.21
     },
     {
       "id": "TC-17",
@@ -154,7 +154,7 @@
       "expected": "HTTP 403 Forbidden + log NhatKyTruyCap",
       "actual": "Chặn Nhân viên/Lễ tân chẩn đoán & ký số (HTTP 403) + ghi vết NhatKyTruyCap",
       "status": "PASS",
-      "latency_ms": 22.88
+      "latency_ms": 9.0
     },
     {
       "id": "TC-18",
@@ -163,7 +163,7 @@
       "expected": "HTTP 403 Forbidden + log NhatKyTruyCap",
       "actual": "Chặn Admin khám lâm sàng & kê đơn thuốc (HTTP 403) + ghi vết NhatKyTruyCap",
       "status": "PASS",
-      "latency_ms": 12.21
+      "latency_ms": 5.46
     },
     {
       "id": "TC-19",
@@ -172,30 +172,57 @@
       "expected": "HTTP 403 Forbidden + log NhatKyTruyCap",
       "actual": "Chặn Bác sĩ tiếp đón bệnh nhân & xem Nhật ký AI (HTTP 403) + ghi vết NhatKyTruyCap",
       "status": "PASS",
-      "latency_ms": 20.17
+      "latency_ms": 5.5
+    },
+    {
+      "id": "TC-20",
+      "group": "AI-02 Mở rộng (25 bệnh)",
+      "name": "Dự đoán ca Tiêu chảy cấp (ngôn ngữ đời thường: ỉa chảy, đau quặn bụng)",
+      "expected": "Top-1 = A09",
+      "actual": "Top-1: A09 — Tiêu chảy và viêm dạ dày - ruột nghi do nhiễm trùng (93.6%)",
+      "status": "PASS",
+      "latency_ms": 5.35
+    },
+    {
+      "id": "TC-21",
+      "group": "AI-02 Mở rộng (25 bệnh)",
+      "name": "Dự đoán ca Bệnh Gút cấp (sưng đỏ ngón chân cái, acid uric tăng)",
+      "expected": "Top-1 = M10",
+      "actual": "Top-1: M10 — Bệnh Gút (Gout) (97.0%)",
+      "status": "PASS",
+      "latency_ms": 5.04
+    },
+    {
+      "id": "TC-22",
+      "group": "AI-02 An toàn phạm vi",
+      "name": "Cảnh báo độ tin cậy thấp khi gặp ca bệnh ngoài 25 nhóm đã huấn luyện",
+      "expected": "do_tin_cay_thap = true + cảnh báo phạm vi",
+      "actual": "Kích hoạt đúng cảnh báo độ tin cậy thấp cho ca bệnh ngoài 25 nhóm đã huấn luyện",
+      "status": "PASS",
+      "latency_ms": 5.09
     }
   ],
   "benchmark": {
     "before_3_calls_no_cache": {
-      "avg_ms": 10.12,
-      "p50_ms": 9.6,
-      "p95_ms": 13.42
+      "avg_ms": 9.99,
+      "p50_ms": 9.82,
+      "p95_ms": 13.72
     },
     "after_unified_with_lru_cache": {
-      "avg_ms": 2.5,
-      "p50_ms": 2.35,
-      "p95_ms": 3.91
+      "avg_ms": 1.97,
+      "p50_ms": 1.93,
+      "p95_ms": 2.85
     },
     "e2e_web_sql_fastapi": {
-      "avg_ms": 7.28,
-      "p50_ms": 7.27,
-      "p95_ms": 12.44
+      "avg_ms": 5.87,
+      "p50_ms": 5.17,
+      "p95_ms": 13.76
     },
     "web_homepage_load": {
-      "avg_ms": 2.33,
-      "p50_ms": 1.56,
-      "p95_ms": 12.24
+      "avg_ms": 1.96,
+      "p50_ms": 1.8,
+      "p95_ms": 3.18
     },
-    "latency_reduction_pct": 75.3
+    "latency_reduction_pct": 80.3
   }
 }

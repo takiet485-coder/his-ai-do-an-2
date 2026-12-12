@@ -1,6 +1,6 @@
 # G4.2 — Báo cáo Sửa lỗi Tích hợp & Tối ưu Tốc độ Web + API AI
 
-- **Ngày đo đạc:** 11/12/2026 21:05:19
+- **Ngày đo đạc:** 12/12/2026 15:38:11
 
 ---
 
@@ -29,9 +29,9 @@
 
 | Kịch bản đo đạc | Trung bình (Avg) | Trung vị (P50) | Phân vị 95% (P95) |
 | :--- | :---: | :---: | :---: |
-| **Trước tối ưu:** 3 lời gọi API rời rạc (không Cache) | 10.12 ms | 9.6 ms | 13.42 ms |
-| **Sau tối ưu:** 1 lời gọi gộp `analyze-encounter` + LRU Cache | **2.5 ms** | **2.35 ms** | **3.91 ms** |
-| **Luồng End-to-End (Web → SQL → FastAPI → Web)** | 7.28 ms | 7.27 ms | 12.44 ms |
-| **Tốc độ tải trang chủ Web (`GET /`)** | 2.33 ms | 1.56 ms | 12.24 ms |
+| **Trước tối ưu:** 3 lời gọi API rời rạc (không Cache) | 9.99 ms | 9.82 ms | 13.72 ms |
+| **Sau tối ưu:** 1 lời gọi gộp `analyze-encounter` + LRU Cache | **1.97 ms** | **1.93 ms** | **2.85 ms** |
+| **Luồng End-to-End (Web → SQL → FastAPI → Web)** | 5.87 ms | 5.17 ms | 13.76 ms |
+| **Tốc độ tải trang chủ Web (`GET /`)** | 1.96 ms | 1.8 ms | 3.18 ms |
 
-- **Mức giảm độ trễ API AI sau tối ưu:** **Giảm 75.3%** (vượt xa mục tiêu phản hồi < 1000 ms cho trải nghiệm thời gian thực).
+- **Mức giảm độ trễ API AI sau tối ưu:** **Giảm 80.3%** (vượt xa mục tiêu phản hồi < 1000 ms cho trải nghiệm thời gian thực).

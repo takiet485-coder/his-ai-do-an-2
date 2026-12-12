@@ -40,7 +40,7 @@ static string Sha256Hex(string raw) =>
     Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(raw)));
 
 // =========================================================================
-// KHỞI TẠO DỮ LIỆU DANH MỤC ĐỒNG BỘ GIỮA SQL SERVER & MÔ HÌNH AI (11 MÃ ICD-10)
+// KHỞI TẠO DỮ LIỆU DANH MỤC ĐỒNG BỘ GIỮA SQL SERVER & MÔ HÌNH AI (25 MÃ ICD-10)
 // =========================================================================
 async Task EnsureReferenceDataAsync()
 {
@@ -61,7 +61,21 @@ async Task EnsureReferenceDataAsync()
             ("K29.7", "Viêm dạ dày không đặc hiệu", "Tiêu hóa"),
             ("N39.0", "Nhiễm khuẩn đường tiết niệu", "Tiết niệu"),
             ("M54.5", "Đau vùng thắt lưng", "Cơ xương khớp"),
-            ("A97",   "Sốt xuất huyết Dengue", "Truyền nhiễm")
+            ("A97",   "Sốt xuất huyết Dengue", "Truyền nhiễm"),
+            ("A09",   "Tiêu chảy và viêm dạ dày - ruột nghi do nhiễm trùng", "Tiêu hóa"),
+            ("J02.9", "Viêm họng cấp, không đặc hiệu", "Hô hấp"),
+            ("J01.9", "Viêm xoang cấp, không đặc hiệu", "Hô hấp"),
+            ("J11",   "Cúm do virus không định danh", "Truyền nhiễm"),
+            ("J45",   "Hen phế quản", "Hô hấp"),
+            ("I20.9", "Cơn đau thắt ngực, không đặc hiệu", "Tim mạch"),
+            ("E78.5", "Rối loạn chuyển hóa lipoprotein (Mỡ máu cao)", "Nội tiết"),
+            ("M10",   "Bệnh Gút (Gout)", "Cơ xương khớp"),
+            ("N20.0", "Sỏi thận", "Tiết niệu"),
+            ("R51",   "Đau đầu / Rối loạn tiền đình", "Thần kinh"),
+            ("L23.9", "Viêm da tiếp xúc dị ứng / Mày đay", "Da liễu"),
+            ("H10.9", "Viêm kết mạc (Đau mắt đỏ)", "Mắt"),
+            ("D64.9", "Thiếu máu, không đặc hiệu", "Huyết học"),
+            ("K35.8", "Viêm ruột thừa cấp", "Ngoại tiêu hóa")
         };
 
         foreach (var item in icdSeeds)

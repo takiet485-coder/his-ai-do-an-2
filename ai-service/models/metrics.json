@@ -1,12 +1,12 @@
 {
-  "model_version": "2.4.0-sklearn",
-  "trained_at": "2026-12-05 14:29:19",
-  "train_duration_sec": 2.631,
+  "model_version": "2.5.0-sklearn-25icd",
+  "trained_at": "2026-12-12 15:27:24",
+  "train_duration_sec": 6.599,
   "dataset": {
-    "total_samples": 132,
-    "train_samples": 99,
-    "test_samples": 33,
-    "num_classes": 11,
+    "total_samples": 300,
+    "train_samples": 225,
+    "test_samples": 75,
+    "num_classes": 25,
     "classes": [
       "J18.9",
       "J20.9",
@@ -18,61 +18,89 @@
       "K29.7",
       "N39.0",
       "M54.5",
-      "A97"
+      "A97",
+      "A09",
+      "J02.9",
+      "J01.9",
+      "J11",
+      "J45",
+      "I20.9",
+      "E78.5",
+      "M10",
+      "N20.0",
+      "R51",
+      "L23.9",
+      "H10.9",
+      "D64.9",
+      "K35.8"
     ]
   },
   "hyperparameter_tuning": {
-    "best_C": 1.0,
-    "best_cv_f1_macro": 1.0,
+    "best_C": 6.0,
+    "best_cv_f1_macro": 0.9712,
     "candidates": [
       {
         "C": 1.0,
-        "cv_f1_macro": 1.0
+        "cv_f1_macro": 0.9616
       },
       {
         "C": 2.5,
-        "cv_f1_macro": 1.0
+        "cv_f1_macro": 0.9616
       },
       {
         "C": 4.0,
-        "cv_f1_macro": 1.0
+        "cv_f1_macro": 0.9616
       },
       {
         "C": 6.0,
-        "cv_f1_macro": 1.0
+        "cv_f1_macro": 0.9712
       },
       {
         "C": 10.0,
-        "cv_f1_macro": 1.0
+        "cv_f1_macro": 0.9669
       }
     ]
   },
   "test_evaluation": {
-    "top1_accuracy": 1.0,
+    "top1_accuracy": 0.9867,
     "top3_accuracy": 1.0,
-    "macro_f1": 1.0,
-    "weighted_f1": 1.0
+    "macro_f1": 0.9863,
+    "weighted_f1": 0.9863
   },
   "inference_latency_ms": {
-    "avg_ms": 1.193,
-    "p50_ms": 1.088,
-    "p95_ms": 1.624
+    "avg_ms": 0.897,
+    "p50_ms": 0.857,
+    "p95_ms": 1.042
   },
   "artifact": {
     "path": "D:\\DoAnCS2\\HIS_AI_GitHub_Upload\\ai-service\\models\\icd10_model.joblib",
-    "size_kb": 244.58
+    "size_kb": 1275.96
   },
   "per_class_f1": {
     "J18.9": 1.0,
     "J20.9": 1.0,
     "J06.9": 1.0,
-    "I10": 1.0,
+    "I10": 0.8571,
     "I48": 1.0,
     "E11": 1.0,
     "K21.9": 1.0,
     "K29.7": 1.0,
     "N39.0": 1.0,
     "M54.5": 1.0,
-    "A97": 1.0
+    "A97": 1.0,
+    "A09": 1.0,
+    "J02.9": 1.0,
+    "J01.9": 1.0,
+    "J11": 1.0,
+    "J45": 1.0,
+    "I20.9": 1.0,
+    "E78.5": 1.0,
+    "M10": 1.0,
+    "N20.0": 1.0,
+    "R51": 0.8,
+    "L23.9": 1.0,
+    "H10.9": 1.0,
+    "D64.9": 1.0,
+    "K35.8": 1.0
   }
 }

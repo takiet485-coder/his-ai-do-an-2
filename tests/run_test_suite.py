@@ -91,7 +91,7 @@ def main() -> None:
         r = client.get(f"{WEB_URL}/api/bootstrap")
         assert r.status_code == 200
         d = r.json()
-        assert len(d["benhNhan"]) >= 3 and len(d["danhMuc"]["icd10"]) >= 11
+        assert len(d["benhNhan"]) >= 3 and len(d["danhMuc"]["icd10"]) >= 25
         return f"Tải {len(d['benhNhan'])} BN, {len(d['dotKham'])} ĐK, {len(d['danhMuc']['icd10'])} ICD-10 (SQL {d['db']['queryMs']} ms)"
 
     def tc06():
@@ -197,16 +197,38 @@ def main() -> None:
         return f"Tích hợp Web→FastAPI thành công ({d['totalLatencyMs']} ms), Top-1={top1['ma_icd10']}"
 
     def tc15():
-        # Lấy MaThuoc của Amoxicillin từ danh mục SQL
-        dm = client.get(f"{WEB_URL}/api/danhmuc").json()
-        amox = next(t for t in dm["thuoc"] if "amoxicillin" in str(t.get("HoatChat", t.get("hoatChat", ""))).lower())
-        ma_thuoc = amox.get("MaThuoc", amox.get("maThuoc"))
+        # Tự tìm đợt khám chưa khóa có tiền sử dị ứng trùng hoạt chất trong DanhMucThuoc
+        bs = client.get(f"{WEB_URL}/api/bootstrap").json()
+        thuoc_list = bs["danhMuc"]["thuoc"]
+        diung_list = bs["diUng"]
+        target = None
+        for dk in bs["dotKham"]:
+            if dk.get("DaKhoa") or dk.get("daKhoa"):
+                continue
+            bn_id = dk.get("MaBenhNhan", dk.get("maBenhNhan"))
+            dk_id = dk.get("MaDotKham", dk.get("maDotKham"))
+            for du in diung_list:
+                if du.get("MaBenhNhan", du.get("maBenhNhan")) != bn_id:
+                    continue
+                hc = str(du.get("HoatChatDiUng", du.get("hoatChatDiUng", ""))).strip().lower()
+                matched_drug = next(
+                    (t for t in thuoc_list if hc and hc in str(t.get("HoatChat", t.get("hoatChat", ""))).lower()),
+                    None,
+                )
+                if matched_drug:
+                    target = (dk_id, matched_drug, du.get("HoatChatDiUng", du.get("hoatChatDiUng", "")))
+                    break
+            if target:
+                break
+        assert target is not None, "Không có đợt khám mở nào có dị ứng trùng DanhMucThuoc"
+        dk_id, drug, allergy_name = target
+        ma_thuoc = drug.get("MaThuoc", drug.get("maThuoc"))
         r = client.post(
-            f"{WEB_URL}/api/dotkham/1/thuoc",
+            f"{WEB_URL}/api/dotkham/{dk_id}/thuoc",
             json={"maThuoc": ma_thuoc, "lieuDung": "1 viên x 3 lần", "soNgayDung": 5, "maBacSi": 1},
         )
         assert r.status_code == 400 and r.json().get("blocked") is True
-        return "Chặn kê Amoxicillin cho BN dị ứng (HTTP 400) & tự ghi log NhatKyAI"
+        return f"Chặn kê {allergy_name} trên #DK-{dk_id} cho BN dị ứng (HTTP 400) & tự ghi log NhatKyAI"
 
     def tc16():
         hdr = {"X-User-Id": "2", "X-User-Role": "admin"}
@@ -244,11 +266,43 @@ def main() -> None:
         assert r1.status_code == 403 and r2.status_code == 403
         return "Chặn Bác sĩ tiếp đón bệnh nhân & xem Nhật ký AI (HTTP 403) + ghi vết NhatKyTruyCap"
 
+    def tc20():
+        r = client.post(
+            f"{AI_URL}/api/ai/icd10",
+            json={"pseudo_id": "PID-0005", "trieu_chung": "Bệnh nhân ỉa chảy, đi ngoài phân lỏng 6 lần/ngày, đau quặn bụng quanh rốn, buồn nôn"},
+        )
+        assert r.status_code == 200
+        d = r.json()
+        top = d["goi_y"]
+        assert top[0]["ma_icd10"] == "A09" and d["do_tin_cay_thap"] is False
+        return f"Top-1: {top[0]['ma_icd10']} — {top[0]['ten_benh']} ({top[0]['do_tin_cay']}%)"
+
+    def tc21():
+        r = client.post(
+            f"{AI_URL}/api/ai/icd10",
+            json={"pseudo_id": "PID-0006", "trieu_chung": "Sưng nóng đỏ đau dữ dội khớp ngón chân cái về đêm, acid uric máu tăng 580 umol/L"},
+        )
+        assert r.status_code == 200
+        d = r.json()
+        top = d["goi_y"]
+        assert top[0]["ma_icd10"] == "M10" and d["do_tin_cay_thap"] is False
+        return f"Top-1: {top[0]['ma_icd10']} — {top[0]['ten_benh']} ({top[0]['do_tin_cay']}%)"
+
+    def tc22():
+        r = client.post(
+            f"{AI_URL}/api/ai/icd10",
+            json={"pseudo_id": "PID-0007", "trieu_chung": "Gãy xương đùi do tai nạn xe máy"},
+        )
+        assert r.status_code == 200
+        d = r.json()
+        assert d["do_tin_cay_thap"] is True and bool(d.get("canh_bao_pham_vi"))
+        return "Kích hoạt đúng cảnh báo độ tin cậy thấp cho ca bệnh ngoài 25 nhóm đã huấn luyện"
+
     run_tc("TC-01", "SQL & Hệ thống", "Kiểm tra kết nối SQL Server HIS_AI_DB", "Kết nối thành công, đủ >= 17 bảng", tc01)
     run_tc("TC-02", "AI Service (G3.2)", "Kiểm tra trạng thái FastAPI & nạp file trọng số .joblib", "Online = true, nạp icd10_model.joblib", tc02)
     run_tc("TC-03", "Xác thực (G3.1)", "Đăng nhập đúng tài khoản SQL (bs.kiet / 123456)", "HTTP 200, trả thông tin bác sĩ", tc03)
     run_tc("TC-04", "Xác thực (G3.1)", "Từ chối đăng nhập sai mật khẩu", "HTTP 401 Unauthorized", tc04)
-    run_tc("TC-05", "Web API (G3.1)", "Tải dữ liệu tổng hợp /api/bootstrap từ SQL Server", "Trả đủ BenhNhan, DotKham, 11 ICD-10", tc05)
+    run_tc("TC-05", "Web API (G3.1)", "Tải dữ liệu tổng hợp /api/bootstrap từ SQL Server", "Trả đủ BenhNhan, DotKham, 25 ICD-10", tc05)
     run_tc("TC-06", "Bảo mật PII", "Chặn payload chứa PII (Họ tên, CCCD) gửi sang AI", "HTTP 400 từ PII Guard", tc06)
     run_tc("TC-07", "AI-02 (ICD-10)", "Dự đoán ca Viêm phổi (sốt cao, đờm vàng, mờ đáy phổi)", "Top-1 = J18.9", tc07)
     run_tc("TC-08", "AI-02 (ICD-10)", "Dự đoán ca Tăng huyết áp (đau đầu chẩm, HA 165/95)", "Top-1 = I10", tc08)
@@ -258,11 +312,14 @@ def main() -> None:
     run_tc("TC-12", "AI-04 (Đầy đủ)", "Cảnh báo hồ sơ thiếu mã chẩn đoán ICD-10", "san_sang_ky_so = false", tc12)
     run_tc("TC-13", "AI-01 (Tóm tắt)", "Tích hợp Web → FastAPI AI-01 tóm tắt bệnh án & ghi SQL", "Tóm tắt khớp chỉ số gốc & lưu NhatKyAI", tc13)
     run_tc("TC-14", "Tích hợp (G3.3)", "Tích hợp Web → FastAPI /api/ai/analyze/1 (gộp 3 mô-đun)", "Source = FastAPI-ML, đủ Top-3 ICD-10", tc14)
-    run_tc("TC-15", "An toàn thuốc SQL", "Chặn kê Amoxicillin cho BN dị ứng Amoxicillin", "HTTP 400 blocked=true + lưu NhatKyAI", tc15)
+    run_tc("TC-15", "An toàn thuốc SQL", "Chặn kê thuốc trùng hoạt chất dị ứng của bệnh nhân", "HTTP 400 blocked=true + lưu NhatKyAI", tc15)
     run_tc("TC-16", "Kiểm toán AI", "Xác minh dữ liệu lưu thật vào bảng NhatKyAI trên SQL Server", "Có >= 3 bản ghi lưu vết", tc16)
     run_tc("TC-17", "Phân quyền RBAC", "Chặn vai trò Nhân viên/Lễ tân chẩn đoán & ký số HSBAĐT", "HTTP 403 Forbidden + log NhatKyTruyCap", tc17)
     run_tc("TC-18", "Phân quyền RBAC", "Chặn vai trò Admin khám lâm sàng & kê đơn thuốc", "HTTP 403 Forbidden + log NhatKyTruyCap", tc18)
     run_tc("TC-19", "Phân quyền RBAC", "Chặn vai trò Bác sĩ tiếp đón bệnh nhân & xem Nhật ký AI", "HTTP 403 Forbidden + log NhatKyTruyCap", tc19)
+    run_tc("TC-20", "AI-02 Mở rộng (25 bệnh)", "Dự đoán ca Tiêu chảy cấp (ngôn ngữ đời thường: ỉa chảy, đau quặn bụng)", "Top-1 = A09", tc20)
+    run_tc("TC-21", "AI-02 Mở rộng (25 bệnh)", "Dự đoán ca Bệnh Gút cấp (sưng đỏ ngón chân cái, acid uric tăng)", "Top-1 = M10", tc21)
+    run_tc("TC-22", "AI-02 An toàn phạm vi", "Cảnh báo độ tin cậy thấp khi gặp ca bệnh ngoài 25 nhóm đã huấn luyện", "do_tin_cay_thap = true + cảnh báo phạm vi", tc22)
 
     # ---------- BENCHMARK HIỆU NĂNG & TỐI ƯU ĐỘ TRỄ (G4.2) ----------
     sample_payload = {

@@ -532,7 +532,10 @@
       : buildAiIcdSuggestions(enc);
 
     const aiList = document.getElementById('aiIcdSuggestList');
-    aiList.innerHTML = suggestions.map((item) => {
+    const lowConfBanner = liveData?.do_tin_cay_thap && liveData?.canh_bao_pham_vi
+      ? `<div style="padding:8px 11px;border-radius:11px;background:var(--warning-bg);border:1px solid var(--warning-border);color:var(--warning);font-size:11.5px;font-weight:600;line-height:1.45;">⚠ ${esc(liveData.canh_bao_pham_vi)}</div>`
+      : '';
+    aiList.innerHTML = lowConfBanner + suggestions.map((item) => {
       const applied = icds.some((c) => g(c, 'MaICD10') === item.code);
       return `
         <div class="icd-suggest-item ${applied ? 'applied' : ''}">
