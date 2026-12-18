@@ -938,13 +938,26 @@
           const badgeCls = /chấp nhận|xác nhận|chặn|tóm tắt/i.test(qd)
             ? 'badge-success'
             : /từ chối/i.test(qd) ? 'badge-gray' : 'badge-warning';
+          const rawIn = String(g(log, 'DuLieuVaoAnDanhJson') || '{}');
+          let compactIn = rawIn;
+          try {
+            const parsed = JSON.parse(rawIn);
+            const pid = parsed.pseudo_id || parsed.pseudoId || '';
+            const age = parsed.tuoi ? `, ${parsed.tuoi}t` : '';
+            const sx = parsed.trieu_chung ? ` • ${String(parsed.trieu_chung).slice(0, 62)}` : '';
+            compactIn = pid ? `${pid}${age}${sx}${rawIn.length > 90 ? '…' : ''}` : rawIn.slice(0, 95) + (rawIn.length > 95 ? '…' : '');
+          } catch {
+            compactIn = rawIn.length > 95 ? rawIn.slice(0, 95) + '…' : rawIn;
+          }
+          const rawOut = String(g(log, 'KetQuaGoiYJson') || '');
+          const compactOut = rawOut.length > 135 ? rawOut.slice(0, 135) + '…' : rawOut;
           return `
             <tr>
-              <td class="text-xs font-mono">${esc(fmtDateTime(g(log, 'ThoiGian')))}</td>
-              <td><strong>#DK-${esc(g(log, 'MaDotKham'))}</strong> <span class="badge badge-gray">${esc(g(log, 'MaMoDunAI'))}</span></td>
-              <td style="max-width:220px;word-break:break-word;font-size:12px;"><code>${esc(g(log, 'DuLieuVaoAnDanhJson'))}</code></td>
-              <td style="max-width:260px;word-break:break-word;">${esc(g(log, 'KetQuaGoiYJson'))}</td>
-              <td>${esc(g(log, 'TenBacSi'))}</td>
+              <td class="text-xs font-mono" style="white-space:nowrap;">${esc(fmtDateTime(g(log, 'ThoiGian')))}</td>
+              <td style="white-space:nowrap;"><strong>#DK-${esc(g(log, 'MaDotKham'))}</strong> <span class="badge badge-gray">${esc(g(log, 'MaMoDunAI'))}</span></td>
+              <td style="max-width:240px;font-size:12px;" title="${esc(rawIn)}"><code>${esc(compactIn)}</code></td>
+              <td style="max-width:280px;" title="${esc(rawOut)}">${esc(compactOut)}</td>
+              <td style="white-space:nowrap;">${esc(g(log, 'TenBacSi'))}</td>
               <td><span class="badge ${badgeCls}">${esc(qd)}</span></td>
             </tr>
           `;
